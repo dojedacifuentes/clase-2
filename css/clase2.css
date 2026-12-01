@@ -140,7 +140,60 @@
 .hk8-t{font:400 21px/1.25 var(--titulo);color:#fff}
 .hk8-h{margin-top:auto;font:600 14px/1.3 var(--cuerpo);color:var(--ce-claro)}
 
+/* =====================================================================
+   DISEÑO MÁS CREATIVO (01-12-2026, «está muy plana y cuadrada»)
+   ===================================================================== */
+
+/* Hacks: texto a la izquierda, pantallazo real o foto del curso en un marco inclinado a la derecha */
+.hk-l{padding:46px 64px 70px}
+.hk-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr);gap:38px;align-items:center}
+.hk-col h1{font-size:36px;line-height:1.12;margin-top:8px}
+.hk-lead{margin-top:10px;font:400 18.5px/1.45 var(--cuerpo);color:var(--tx-2)}
+.hk-pasos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+.hk-pasos li{display:flex;gap:14px;align-items:flex-start;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.hk-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 var(--titulo);color:#fff;background:linear-gradient(135deg,var(--fu),var(--ce));box-shadow:0 0 16px rgba(var(--fu-rgb),.45)}
+.hk-pasos p{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hk-pasos b{font:600 16.5px/1.3 var(--cuerpo);color:#fff}
+.hk-pasos span{font:400 14.5px/1.4 var(--cuerpo);color:var(--tx-2)}
+.hk-tip{margin-top:14px;display:flex;gap:10px;align-items:flex-start;padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(var(--fu-rgb),.18),rgba(var(--ce-rgb),.10));border:1px solid rgba(var(--fu-rgb),.45);font:400 15px/1.45 var(--cuerpo);color:var(--tx)}
+.hk-tip b{color:#fff}
+.hk-visual{margin:0;position:relative;perspective:1400px}
+.hk-visual::before{content:"";position:absolute;inset:-40px -30px;z-index:-1;background:radial-gradient(closest-side at 55% 45%,rgba(var(--fu-rgb),.32),transparent),radial-gradient(closest-side at 30% 75%,rgba(var(--ce-rgb),.28),transparent)}
+.hk-marco{border-radius:14px;overflow:hidden;background:#15181E;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 50px rgba(var(--ce-rgb),.22);transform:rotateY(-7deg) rotateX(2deg) rotate(.8deg);transform-origin:30% 50%}
+.hk-barra{display:flex;align-items:center;gap:7px;padding:8px 12px;background:#262B33;font:500 12px/1 var(--cuerpo);color:#C9D1DC}
+.hk-barra i{width:9px;height:9px;border-radius:50%;background:#FF5F57}
+.hk-barra i:nth-child(2){background:#FEBC2E} .hk-barra i:nth-child(3){background:#28C840}
+.hk-barra span{margin-left:8px;padding:3px 12px;border-radius:999px;background:#1A1E25}
+.hk-marco img{display:block;width:100%;height:auto;max-height:470px;object-fit:cover;object-position:top left}
+.hk-foto .hk-marco{border-radius:24px;transform:rotate(2.2deg);border:6px solid #F3F1EC}
+.hk-foto .hk-marco img{aspect-ratio:4/3;max-height:none}
+.hk-visual figcaption{margin-top:18px;font:500 13px/1.3 var(--cuerpo);color:var(--tx-3);text-align:center}
+.hk-real{display:inline-block;margin-right:6px;padding:2px 9px;border-radius:999px;background:rgba(var(--ce-rgb),.2);color:var(--ce-claro);font-weight:700;letter-spacing:.04em}
+
+/* Tarjetas con borde de luz y un leve escalonado: menos «cuadrícula» */
+.slide .card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02)) padding-box,linear-gradient(135deg,rgba(var(--ce-rgb),.55),rgba(255,255,255,.06) 45%,rgba(var(--fu-rgb),.45)) border-box;border:1px solid transparent}
+.grid-3 > .card.tarjeta-ico:nth-child(2),.grid-4 > .card.tarjeta-ico:nth-child(even){transform:translateY(16px)}
+.tarjeta-ico .pipe-ico{background:linear-gradient(135deg,rgba(var(--ce-rgb),.35),rgba(var(--fu-rgb),.3));box-shadow:0 0 18px rgba(var(--ce-rgb),.3)}
+
+/* «Tu entrega»: la consigna como una hoja del aula sobre la mesa, la rúbrica como sellos */
+.slide[data-titulo^="Tu entrega"] .dos-col{align-items:center}
+.slide[data-titulo^="Tu entrega"] .dos-col > .card:first-child{position:relative;padding:30px 30px 26px;background:#F7F4EE;border:0;color:#1D2633;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.slide[data-titulo^="Tu entrega"] .dos-col > .card:first-child::before{content:"";position:absolute;top:-12px;left:42%;width:120px;height:26px;background:rgba(var(--fu-claro-rgb),.55);transform:rotate(3deg);border-radius:3px}
+.slide[data-titulo^="Tu entrega"] .dos-col > .card:first-child .mini-et{color:var(--fr)}
+.slide[data-titulo^="Tu entrega"] .dos-col > .card:first-child .entrega-txt{color:#1D2633;font-size:18.5px}
+.slide[data-titulo^="Tu entrega"] .dos-col > .card:first-child .donde-aula{color:#3B4656;padding-top:12px;border-top:1px dashed #C9C2B4}
+.slide[data-titulo^="Tu entrega"] .dos-col > .card:last-child{transform:rotate(1deg)}
+.slide[data-titulo^="Tu entrega"] .criterio{grid-template-columns:86px 1fr}
+.slide[data-titulo^="Tu entrega"] .criterio .peso{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;font-size:22px;border:2px solid currentColor;box-shadow:0 0 18px rgba(var(--ce-rgb),.35) inset}
+.slide[data-titulo^="Tu entrega"] .criterio:last-of-type .peso{width:58px;height:58px;font-size:18px;margin-left:8px}
+
+/* Hojas de los «Antes / Después» y tablas con un borde de luz */
+.tabla{box-shadow:0 24px 50px rgba(0,0,0,.35)}
+
 @media (max-width:760px) and (orientation:portrait){
+  .hk-grid{grid-template-columns:1fr}
+  .hk-marco,.hk-foto .hk-marco,.slide[data-titulo^="Tu entrega"] .dos-col > .card{transform:none}
+  .grid-3 > .card.tarjeta-ico:nth-child(2),.grid-4 > .card.tarjeta-ico:nth-child(even){transform:none}
   .temas.temas-8,.generos,.seis,.ocho .grid-4{grid-template-columns:1fr}
   .mis4-pie{flex-direction:column;align-items:flex-start}
 }
