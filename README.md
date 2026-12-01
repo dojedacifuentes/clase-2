@@ -2,7 +2,7 @@
 
 Taller 2 del curso **Inteligencia artificial (IA) generativa para entornos laborales** (Empoderatech), para el
 cliente Accenture: **módulos 2 y 3**, aprendizajes esperados 5 a 12. Lunes 7 de diciembre de 2026, de 18:00 a 22:00
-(4 horas y 65 láminas). Relator: Diego Ojeda Cifuentes.
+(4 horas y 66 láminas). Relator: Diego Ojeda Cifuentes.
 
 Publicada en https://clase-2-lac.vercel.app (Vercel despliega desde `main` de github.com/dojedacifuentes/clase-2); plantillas en https://clase-2-lac.vercel.app/plantillas/.
 
@@ -18,18 +18,18 @@ Andrés y Rosa) y fuentes salen del aula del curso (repo `curso-ia-generativa-la
 | 18:00 | Apertura: bienvenida, equipo, encargo del taller 1, gancho, curso, aprendizajes, ruta y reglas | 15 | 1–8 |
 | 18:15 | M2 · Tema 1 · Redacción y comunicación con IA | 13 | 9–13 |
 | 18:28 | M2 · Tema 2 · Prompting avanzado para textos | 13 | 14–18 |
-| 18:41 | M2 · Tema 3 · Presentaciones con IA | 12 | 19–23 |
-| 18:53 | M2 · Tema 4 · Planillas de cálculo con IA | 12 | 24–28 |
-| 19:05 | Salas 1 · Entregas del módulo 2 (una sola cuenta de 40 min) | 40 | 29–31 |
-| 19:45 | Plenaria 1 | 10 | 32 |
-| 19:55 | Receso | 15 | 33 |
-| 20:10 | M3 · Tema 1 · Herramientas de IA para investigar | 13 | 34–38 |
-| 20:23 | M3 · Tema 2 · Recopilar, validar y sintetizar | 13 | 39–43 |
-| 20:36 | M3 · Tema 3 · Organizar y presentar información | 12 | 44–48 |
-| 20:48 | M3 · Tema 4 · Análisis crítico y privacidad | 12 | 49–53 |
-| 21:00 | Salas 2 · Entregas del módulo 3 (una sola cuenta de 40 min) | 40 | 54–56 |
-| 21:40 | Plenaria 2 | 10 | 57 |
-| 21:50 | Cierre: síntesis, encargo, lo que queda en el aula, próxima clase, ticket y referencias | 10 | 58–65 |
+| 18:41 | M2 · Tema 3 · Presentaciones con IA | 12 | 19–24 |
+| 18:53 | M2 · Tema 4 · Planillas de cálculo con IA | 12 | 25–29 |
+| 19:05 | Salas 1 · Entregas del módulo 2 (una sola cuenta de 40 min) | 40 | 30–32 |
+| 19:45 | Plenaria 1 | 10 | 33 |
+| 19:55 | Receso | 15 | 34 |
+| 20:10 | M3 · Tema 1 · Herramientas de IA para investigar | 13 | 35–39 |
+| 20:23 | M3 · Tema 2 · Recopilar, validar y sintetizar | 13 | 40–44 |
+| 20:36 | M3 · Tema 3 · Organizar y presentar información | 12 | 45–49 |
+| 20:48 | M3 · Tema 4 · Análisis crítico y privacidad | 12 | 50–54 |
+| 21:00 | Salas 2 · Entregas del módulo 3 (una sola cuenta de 40 min) | 40 | 55–57 |
+| 21:40 | Plenaria 2 | 10 | 58 |
+| 21:50 | Cierre: síntesis, encargo, lo que queda en el aula, próxima clase, ticket y referencias | 10 | 59–66 |
 
 El reloj de la clase sigue este plan (está en la configuración de `index.html`, que arma `datos/armar.py`).
 
@@ -54,8 +54,8 @@ teclas y lo que dice el relator están en las notas de cada lámina.
 | 5 · ¿Dónde estamos? | El curso en un vistazo: los seis módulos con sus 22 aprendizajes esperados, cada uno unido a su entrega en el aula. Hoy quedan marcados los módulos 2 y 3, y se abre primero el 2. Datos del aula al 06-11-2026. | 1 a 6 abren un módulo · Enter pasa al siguiente |
 | 11 · El mismo mensaje, tres audiencias | Las notas de Camila sobre la reunión con el Sr. Vera se convierten en correo, minuta o informe ejecutivo, según quién lee; se mueven audiencia, registro y tono, y se marcan las partes que hacen la diferencia. Textos del curso (ficticios). | ver notas de la lámina |
 | 21 · Depura la lámina | Una lámina sobrecargada, como un primer borrador (ejemplo ficticio): cada clic en un problema lo corrige en vivo y llena la nota de depuración (lo que había → lo que hice), como pide la entrega. | ver notas de la lámina |
-| 26 · El error que no avisa | «El error que no avisa»: una planilla con cálculo real; la fórmula SUMAR.SI copiada sin $ corre el rango y da un número con buen aspecto pero equivocado; con $ coincide con el cálculo a mano. Se puede cambiar un dato y ver cómo cambia el resultado. | ver notas de la lámina |
-| 50 · ¿Puede entrar a la IA? | «¿Puede entrar a la IA?»: tarjetas con información de Camila, Andrés y Rosa (ficticias) que se clasifican como pública, interna o confidencial, con sus datos personales o sensibles y si pueden entrar a una herramienta de IA gratuita. | ver notas de la lámina |
+| 27 · El error que no avisa | «El error que no avisa»: una planilla con cálculo real; la fórmula SUMAR.SI copiada sin $ corre el rango y da un número con buen aspecto pero equivocado; con $ coincide con el cálculo a mano. Se puede cambiar un dato y ver cómo cambia el resultado. | ver notas de la lámina |
+| 51 · ¿Puede entrar a la IA? | «¿Puede entrar a la IA?»: tarjetas con información de Camila, Andrés y Rosa (ficticias) que se clasifican como pública, interna o confidencial, con sus datos personales o sensibles y si pueden entrar a una herramienta de IA gratuita. | ver notas de la lámina |
 
 Además, las piezas del motor: preguntas solas al chat, votaciones y «contra el reloj» con respuesta que aparece sola,
 tarjetas que giran, paso a paso y cuentas regresivas de 40 minutos para las salas y de 15 para el receso.

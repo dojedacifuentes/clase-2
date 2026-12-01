@@ -4,7 +4,7 @@
 Van después de la entrega de su tema; al cierre, una lámina los reúne."""
 from comunes import B, notas, fuente
 
-TOTAL = 8
+TOTAL = 9  # se recalcula al final, con len(HACKS)
 
 
 def _hack(n, parte, titulo_corto, titulo, lead, pasos, tip, fte, nts):
@@ -48,6 +48,17 @@ HACKS = [
       'Muestra uno preparado antes de la clase: «Correo de seguimiento de pago» con la plantilla del tema. Es la entrega del tema convertida en herramienta de todos los días.',
       'Nada de datos reales en las instrucciones del Gem: lo que va ahí se usa en cada conversación.'],
      'Tu propio asistente', 'Gems de Gemini'),
+    (3, 'm2t3', 'Hack 3: una presentación con Canvas', 'Tu presentación, armada por Gemini en Canvas',
+     'Canvas es el espacio de trabajo de Gemini: le das tu brief y arma las láminas. Gratis.',
+     [('Elige Canvas', 'En Gemini, en la barra del chat: Canvas'),
+      ('Pide la presentación', '«Crea una presentación de 6 láminas. Mensaje clave: … Audiencia: …»'),
+      ('Llévala a Google Slides', 'Exportar a Presentaciones: ahí la depuras y la terminas')],
+     'pídele que escriba [FALTA DATO] cuando le falte algo: así no rellena con cifras inventadas.',
+     'Fuente: Google (s. f.), «Create docs, apps & more with Canvas».',
+     ['Canvas es el espacio de Gemini para crear documentos, páginas y presentaciones; está en la cuenta gratuita. Se activa en la barra del chat y se le pide «crea una presentación». La presentación se exporta a Google Slides (también a PDF).',
+      'Hazlo en vivo con el brief de Andrés (mensaje clave: con 30 cajas de reserva evitamos atrasos; audiencia: su jefatura). Después aplica la depuración del tema: títulos que dicen la conclusión, sin relleno y cada cifra con respaldo.',
+      'Es el mismo flujo de la entrega: mensaje y audiencia primero, la IA arma, tú depuras y anotas tres arreglos.'],
+     'Presentación en Canvas', 'Canvas de Gemini'),
     (3, 'm2t3', 'Hack 3: de esquema a láminas', 'De tu esquema a seis láminas en un minuto',
      'Gamma diseña las láminas a partir de un texto; tú pones el mensaje y la depuración.',
      [('Ten tu esquema listo', 'Mensaje clave y los seis títulos, ya revisados'),
@@ -113,17 +124,30 @@ HACKS = [
 ]
 
 
+# Numeración correlativa (se agregó Canvas el 01-12 como hack 3)
+import re as _re  # noqa: E402
+HACKS = [(i + 1, h[1], _re.sub(r'^Hack \d+:', f'Hack {i + 1}:', h[2])) + h[3:] for i, h in enumerate(HACKS)]
+TOTAL = len(HACKS)
+NUMERO = {7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez'}
+
+
 def hack(n):
     h = HACKS[n - 1]
     return _hack(h[0], B[h[1]], h[2], h[3], h[4], h[5], h[6], h[7], notas(*h[8]))
 
 
+def hacks_de(bloque):
+    """Las láminas de hack de un bloque del plan, en orden."""
+    return [hack(h[0]) for h in HACKS if B[h[1]] == bloque]
+
+
 def resumen():
     tarj = ''.join(f'<article class="card hk8 anim" style="--d:{k + 1}"><p class="hk8-n">⚡ {h[0]}</p><p class="hk8-t">{h[9]}</p><p class="hk8-h">{h[10]}</p></article>'
                    for k, h in enumerate(HACKS))
-    return f'''<section class="slide hack" data-titulo="Tus ocho hacks" data-parte="{B['ci']}">
-  <header class="cab"><p class="kicker"><span class="hack-chip">⚡ Hacks de IA</span> para llevar</p><h1>Tus ocho hacks para mañana</h1></header>
-  <div class="grid-4 hk8-grid crece">{tarj}</div>
+    palabra = NUMERO.get(TOTAL, str(TOTAL))
+    return f'''<section class="slide hack" data-titulo="Tus {palabra} hacks" data-parte="{B['ci']}">
+  <header class="cab"><p class="kicker"><span class="hack-chip">⚡ Hacks de IA</span> para llevar</p><h1>Tus {palabra} hacks para mañana</h1></header>
+  <div class="grid-3 hk8-grid crece">{tarj}</div>
   <div class="chat anim" style="--d:9"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Cuál vas a probar primero? Escribe su número en el chat.</span></div>
   {notas('Repaso rápido de los ocho hacks, uno por tema. Todos son gratuitos; los límites de los planes cambian, así que conviene revisarlos antes de usarlos en serio.',
          'Pide en el chat el número del que van a probar primero y comenta el más votado.')}

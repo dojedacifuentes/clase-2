@@ -24,6 +24,7 @@ REFS = [
     ('Google (s. f.)', 'Planes Google AI', 'Google. (s. f.{L}). <i>Planes Google AI</i>. Google One. https://one.google.com/intl/es-419_cl/about/google-ai-plans/'),
     ('Google (s. f.)', 'SUMAR.SI', 'Google. (s. f.{L}). <i>SUMAR.SI</i>. Ayuda de Editores de Documentos. https://support.google.com/docs/answer/3093583?hl=es'),
     ('Google (s. f.)', 'Ver fuentes relacionadas de las aplicaciones de Gemini', 'Google. (s. f.{L}). <i>Ver fuentes relacionadas de las aplicaciones de Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/14143489?hl=es'),
+    ('Google (s. f.)', 'Create docs, apps & more with Canvas', 'Google. (s. f.{L}). <i>Create docs, apps &amp; more with Canvas</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/16047321'),
     ('Google (s. f.)', 'Escribir y editar con la voz', 'Google. (s. f.{L}). <i>Escribir y editar con la voz</i>. Ayuda de Editores de Documentos de Google. https://support.google.com/docs/answer/4492226?hl=es'),
     ('Google (s. f.)', 'Generate Audio Overview in NotebookLM', 'Google. (s. f.{L}). <i>Generate Audio Overview in NotebookLM</i>. Ayuda de NotebookLM. https://support.google.com/notebooklm/answer/16212820'),
     ('Google (s. f.)', 'Get started with Gems in Gemini Apps', 'Google. (s. f.{L}). <i>Get started with Gems in Gemini Apps</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/15235603'),
