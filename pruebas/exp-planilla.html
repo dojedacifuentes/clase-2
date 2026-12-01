@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba · El error que no avisa (experiencia planilla)</title>
+<meta name="theme-color" content="#00060F">
+<link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/motor.css">
+<link rel="stylesheet" href="../css/clase.css">
+<link rel="stylesheet" href="../css/reparos.css">
+<link rel="stylesheet" href="../css/experiencias.css">
+<link rel="stylesheet" href="../css/rendimiento.css">
+<link rel="stylesheet" href="../css/exp-planilla.css">
+<script src="../js/motor.js" defer></script>
+<script src="../js/experiencias.js" defer></script>
+<script src="../js/exp-planilla.js" defer></script>
+</head>
+<body>
+<!-- Página de prueba de la experiencia «planilla» (M2 · Tema 4 · El error que no avisa).
+     Se arma con armar_prueba.py desde datos/lamina-planilla.html: no se edita a mano. -->
+<script type="application/json" id="config-clase">
+{
+  "id": "prueba-exp-planilla",
+  "titulo": "Prueba · El error que no avisa",
+  "pie": {"logo": "../img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 2"},
+  "plan": [
+    {"bloque": "Apertura", "min": 5},
+    {"bloque": "M2 · Tema 4 · Planillas de cálculo con IA", "min": 20, "color": "p2", "corto": "Tema 4"},
+    {"bloque": "Cierre", "min": 5}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Prueba de la experiencia planilla">
+<div class="escenario" id="escenario">
+
+<!-- 1 · Portada -->
+<section class="slide portada" data-titulo="Portada" data-parte="Apertura">
+  <div class="portada-txt">
+    <p class="kicker anim">Prueba · Experiencia «planilla»</p>
+    <h1 class="titulo-xl anim" style="--d:1">El error que no avisa</h1>
+    <p class="lead anim" style="--d:2">Módulo 2 · Tema 4 · Planillas de cálculo con IA</p>
+  </div>
+  <aside class="notas"><p>Portada de la página de prueba.</p></aside>
+</section>
+
+<!-- M2 · Tema 4 · El error que no avisa (experiencia «planilla»: js/exp-planilla.js y css/exp-planilla.css) -->
+<section class="slide" data-titulo="El error que no avisa" data-parte="M2 · Tema 4 · Planillas de cálculo con IA">
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Módulo 2 · Tema 4 · Ejemplo ficticio armado para la clase</p><h1>El error que no avisa</h1></header>
+    <div class="pl-orig crece">
+      <div class="pl-o-col anim" style="--d:1">
+        <p class="pl-o-et">Bodega de Andrés · datos ficticios</p>
+        <table class="pl-o-tabla pl-o-datos">
+          <thead><tr><th><span class="sr">Fila</span></th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr class="pl-o-cab"><td>1</td><td>Producto</td><td>Categoría</td><td class="n">Unidades</td></tr>
+            <tr class="pl-o-fuera"><td>2</td><td>Martillo</td><td>Herramientas</td><td class="n">9</td></tr>
+            <tr><td>3</td><td>Casco</td><td>Seguridad</td><td class="n">12</td></tr>
+            <tr><td>4</td><td>Cloro</td><td>Aseo</td><td class="n">24</td></tr>
+            <tr><td>5</td><td>Guantes</td><td>Seguridad</td><td class="n">40</td></tr>
+            <tr><td>6</td><td>Taladro</td><td>Herramientas</td><td class="n">6</td></tr>
+            <tr><td>7</td><td>Escobillón</td><td>Aseo</td><td class="n">10</td></tr>
+            <tr><td>8</td><td>Alicate</td><td>Herramientas</td><td class="n">15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pl-o-col anim" style="--d:2">
+        <p class="pl-o-et">Unidades por categoría · la fórmula va en H2 y se copia a H3 y H4</p>
+        <table class="pl-o-tabla pl-o-f">
+          <thead><tr><th>Celda</th><th>Fórmula</th><th>Resultado</th><th class="n">A mano</th></tr></thead>
+          <tbody>
+            <tr class="pl-o-grupo"><td colspan="4">Copiada sin $: el rango se mueve</td></tr>
+            <tr><td data-et="Celda">H2 · Seguridad</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1">B2:B8</span>;<span class="pl-k2">G2</span>;<span class="pl-k3">C2:C8</span>)</code></td><td data-et="Resultado"><b>52</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">52</td></tr>
+            <tr class="pl-o-mal"><td data-et="Celda">H3 · Herramientas</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1">B3:B9</span>;<span class="pl-k2">G3</span>;<span class="pl-k3">C3:C9</span>)</code></td><td data-et="Resultado"><b>21</b> <span class="pl-o-no">no coincide</span></td><td class="n" data-et="A mano">30</td></tr>
+            <tr><td data-et="Celda">H4 · Aseo</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1">B4:B10</span>;<span class="pl-k2">G4</span>;<span class="pl-k3">C4:C10</span>)</code></td><td data-et="Resultado"><b>34</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">34</td></tr>
+            <tr class="pl-o-grupo"><td colspan="4">Fijada con $: el rango queda fijo</td></tr>
+            <tr><td data-et="Celda">H2 · Seguridad</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1"><b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>8</span>;<span class="pl-k2">G2</span>;<span class="pl-k3"><b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>8</span>)</code></td><td data-et="Resultado"><b>52</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">52</td></tr>
+            <tr><td data-et="Celda">H3 · Herramientas</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1"><b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>8</span>;<span class="pl-k2">G3</span>;<span class="pl-k3"><b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>8</span>)</code></td><td data-et="Resultado"><b>30</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">30</td></tr>
+            <tr><td data-et="Celda">H4 · Aseo</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1"><b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>8</span>;<span class="pl-k2">G4</span>;<span class="pl-k3"><b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>8</span>)</code></td><td data-et="Resultado"><b>34</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">34</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banda anim" style="--d:3"><span class="ico-b">🔎</span><p><b>H3 da 21 y no avisa:</b> el rango bajó una fila y dejó fuera a Martillo (fila 2). A mano son 9 + 6 + 15 = 30. Lo que no debe moverse lleva $.</p></div>
+  </div>
+  <div class="vista-exp" data-exp="planilla">
+    <header class="cab"><p class="kicker">Módulo 2 · Tema 4 · Interactivo</p><h1>El error que no avisa</h1></header>
+  </div>
+  <p class="fuente">Fuentes: Google (s. f.-d), SUMAR.SI; Microsoft (s. f.-a), referencias relativas, absolutas y mixtas; Panko (2000).</p>
+  <aside class="notas"><p><b>El error que no avisa:</b> planilla ficticia de la bodega de Andrés; la lámina calcula SUMAR.SI de verdad y copia la fórmula como una planilla. Enter pasa al paso siguiente (si algo se está escribiendo, lo termina); 1 a 4 van a un paso; A muestra u oculta «¿Coincide con tu cálculo a mano?»; R reinicia todo. Cada paso también se abre con un clic en su número.</p><p><b>1 · La pregunta.</b> «¿Cuántas unidades hay por categoría?». Pide al chat que calcule a mano la de Seguridad y espera dos o tres respuestas. Luego haz clic en «Ver el cálculo a mano»: 12 + 40 = 52, y se marcan sus filas en la hoja.</p><p><b>2 · La fórmula de la IA.</b> Di «supón que la IA te propone esta fórmula»: es un ejemplo armado para la clase, no una respuesta real de Gemini. Se escribe sola en H2, con punto y coma, como en Hojas de cálculo de Google en español. Lee sus tres partes por color: dónde mira la categoría (B2:B8), qué categoría busca (G2) y qué suma (C2:C8). Da 52: coincide. Pregunta al chat: «¿la copiamos y listo?».</p><p><b>3 · Cópiala hacia abajo.</b> Se copia a H3 y H4 y queda elegida H3. Muestra la barra: dice B3:B9 y C3:C9. El rango bajó una fila y dejó fuera a Martillo (fila 2). Pide al chat el cálculo a mano de Herramientas (9 + 6 + 15 = 30) y presiona A: H3 da 21, un número con buen aspecto y sin ningún aviso. Toca H4: también se corrió, pero las filas que dejó fuera no son de Aseo, así que coincide de casualidad. Por eso no basta con mirar la primera celda: se lee la fórmula de una celda copiada.</p><p><b>Comprobación extra:</b> haz clic en las unidades de Martillo (C2); sube en 1. A mano, Herramientas pasa a 31 y H3 no cambia: la fórmula no está mirando esa celda. Es la prueba «cambia un dato y mira si el resultado cambia como esperabas». El botón ↺ que aparece en el pie de la hoja devuelve los datos originales.</p><p><b>4 · Fija con $.</b> Aparecen los $ en los dos rangos y la fórmula se copia de nuevo. Toca H3: el rango no se movió y solo cambió G3, que va sin $ a propósito, porque cada fila tiene que mirar su categoría. Todo coincide. Vuelve a subir Martillo: ahora H3 sí cambia.</p><p><b>Cierra con la entrega «Una fórmula para tu planilla, comprobada»:</b> este es exactamente el error que piden buscar. Con datos inventados, calculas a mano, aplicas la fórmula de la IA y buscas un error: cambias un dato o lees la fórmula de una celda copiada; si no encuentras ninguno, quitas los $, copias la fórmula, miras qué cambió y la corriges. Lo anotas en la misma hoja.</p></aside>
+</section>
+
+<!-- 3 · Cierre de la prueba -->
+<section class="slide centrada" data-titulo="Fin de la prueba" data-parte="Cierre">
+  <h1 class="anim">Fin de la prueba</h1>
+  <aside class="notas"><p>Lámina para probar salir y volver a la experiencia.</p></aside>
+</section>
+
+</div>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!--ICONOS--><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><!--/ICONOS--></svg>
+
+<noscript><p style="position:fixed;left:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:12px;background:#BE3455;color:#fff;font:600 14px Montserrat,sans-serif">Activa JavaScript para navegar la presentación.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!-- M2 · Tema 4 · El error que no avisa (experiencia «planilla»: js/exp-planilla.js y css/exp-planilla.css) -->
+<section class="slide" data-titulo="El error que no avisa" data-parte="M2 · Tema 4 · Planillas de cálculo con IA">
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Módulo 2 · Tema 4 · Ejemplo ficticio armado para la clase</p><h1>El error que no avisa</h1></header>
+    <div class="pl-orig crece">
+      <div class="pl-o-col anim" style="--d:1">
+        <p class="pl-o-et">Bodega de Andrés · datos ficticios</p>
+        <table class="pl-o-tabla pl-o-datos">
+          <thead><tr><th><span class="sr">Fila</span></th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr class="pl-o-cab"><td>1</td><td>Producto</td><td>Categoría</td><td class="n">Unidades</td></tr>
+            <tr class="pl-o-fuera"><td>2</td><td>Martillo</td><td>Herramientas</td><td class="n">9</td></tr>
+            <tr><td>3</td><td>Casco</td><td>Seguridad</td><td class="n">12</td></tr>
+            <tr><td>4</td><td>Cloro</td><td>Aseo</td><td class="n">24</td></tr>
+            <tr><td>5</td><td>Guantes</td><td>Seguridad</td><td class="n">40</td></tr>
+            <tr><td>6</td><td>Taladro</td><td>Herramientas</td><td class="n">6</td></tr>
+            <tr><td>7</td><td>Escobillón</td><td>Aseo</td><td class="n">10</td></tr>
+            <tr><td>8</td><td>Alicate</td><td>Herramientas</td><td class="n">15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pl-o-col anim" style="--d:2">
+        <p class="pl-o-et">Unidades por categoría · la fórmula va en H2 y se copia a H3 y H4</p>
+        <table class="pl-o-tabla pl-o-f">
+          <thead><tr><th>Celda</th><th>Fórmula</th><th>Resultado</th><th class="n">A mano</th></tr></thead>
+          <tbody>
+            <tr class="pl-o-grupo"><td colspan="4">Copiada sin $: el rango se mueve</td></tr>
+            <tr><td data-et="Celda">H2 · Seguridad</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1">B2:B8</span>;<span class="pl-k2">G2</span>;<span class="pl-k3">C2:C8</span>)</code></td><td data-et="Resultado"><b>52</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">52</td></tr>
+            <tr class="pl-o-mal"><td data-et="Celda">H3 · Herramientas</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1">B3:B9</span>;<span class="pl-k2">G3</span>;<span class="pl-k3">C3:C9</span>)</code></td><td data-et="Resultado"><b>21</b> <span class="pl-o-no">no coincide</span></td><td class="n" data-et="A mano">30</td></tr>
+            <tr><td data-et="Celda">H4 · Aseo</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1">B4:B10</span>;<span class="pl-k2">G4</span>;<span class="pl-k3">C4:C10</span>)</code></td><td data-et="Resultado"><b>34</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">34</td></tr>
+            <tr class="pl-o-grupo"><td colspan="4">Fijada con $: el rango queda fijo</td></tr>
+            <tr><td data-et="Celda">H2 · Seguridad</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1"><b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>8</span>;<span class="pl-k2">G2</span>;<span class="pl-k3"><b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>8</span>)</code></td><td data-et="Resultado"><b>52</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">52</td></tr>
+            <tr><td data-et="Celda">H3 · Herramientas</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1"><b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>8</span>;<span class="pl-k2">G3</span>;<span class="pl-k3"><b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>8</span>)</code></td><td data-et="Resultado"><b>30</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">30</td></tr>
+            <tr><td data-et="Celda">H4 · Aseo</td><td data-et="Fórmula"><code>=SUMAR.SI(<span class="pl-k1"><b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>B<b class="pl-dolar">$</b>8</span>;<span class="pl-k2">G4</span>;<span class="pl-k3"><b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>2:<b class="pl-dolar">$</b>C<b class="pl-dolar">$</b>8</span>)</code></td><td data-et="Resultado"><b>34</b> <span class="pl-o-si">coincide</span></td><td class="n" data-et="A mano">34</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banda anim" style="--d:3"><span class="ico-b">🔎</span><p><b>H3 da 21 y no avisa:</b> el rango bajó una fila y dejó fuera a Martillo (fila 2). A mano son 9 + 6 + 15 = 30. Lo que no debe moverse lleva $.</p></div>
+  </div>
+  <div class="vista-exp" data-exp="planilla">
+    <header class="cab"><p class="kicker">Módulo 2 · Tema 4 · Interactivo</p><h1>El error que no avisa</h1></header>
+  </div>
+  <p class="fuente">Fuentes: Google (s. f.-d), SUMAR.SI; Microsoft (s. f.-a), referencias relativas, absolutas y mixtas; Panko (2000).</p>
+  <aside class="notas"><p><b>El error que no avisa:</b> planilla ficticia de la bodega de Andrés; la lámina calcula SUMAR.SI de verdad y copia la fórmula como una planilla. Enter pasa al paso siguiente (si algo se está escribiendo, lo termina); 1 a 4 van a un paso; A muestra u oculta «¿Coincide con tu cálculo a mano?»; R reinicia todo. Cada paso también se abre con un clic en su número.</p><p><b>1 · La pregunta.</b> «¿Cuántas unidades hay por categoría?». Pide al chat que calcule a mano la de Seguridad y espera dos o tres respuestas. Luego haz clic en «Ver el cálculo a mano»: 12 + 40 = 52, y se marcan sus filas en la hoja.</p><p><b>2 · La fórmula de la IA.</b> Di «supón que la IA te propone esta fórmula»: es un ejemplo armado para la clase, no una respuesta real de Gemini. Se escribe sola en H2, con punto y coma, como en Hojas de cálculo de Google en español. Lee sus tres partes por color: dónde mira la categoría (B2:B8), qué categoría busca (G2) y qué suma (C2:C8). Da 52: coincide. Pregunta al chat: «¿la copiamos y listo?».</p><p><b>3 · Cópiala hacia abajo.</b> Se copia a H3 y H4 y queda elegida H3. Muestra la barra: dice B3:B9 y C3:C9. El rango bajó una fila y dejó fuera a Martillo (fila 2). Pide al chat el cálculo a mano de Herramientas (9 + 6 + 15 = 30) y presiona A: H3 da 21, un número con buen aspecto y sin ningún aviso. Toca H4: también se corrió, pero las filas que dejó fuera no son de Aseo, así que coincide de casualidad. Por eso no basta con mirar la primera celda: se lee la fórmula de una celda copiada.</p><p><b>Comprobación extra:</b> haz clic en las unidades de Martillo (C2); sube en 1. A mano, Herramientas pasa a 31 y H3 no cambia: la fórmula no está mirando esa celda. Es la prueba «cambia un dato y mira si el resultado cambia como esperabas». El botón ↺ que aparece en el pie de la hoja devuelve los datos originales.</p><p><b>4 · Fija con $.</b> Aparecen los $ en los dos rangos y la fórmula se copia de nuevo. Toca H3: el rango no se movió y solo cambió G3, que va sin $ a propósito, porque cada fila tiene que mirar su categoría. Todo coincide. Vuelve a subir Martillo: ahora H3 sí cambia.</p><p><b>Cierra con la entrega «Una fórmula para tu planilla, comprobada»:</b> este es exactamente el error que piden buscar. Con datos inventados, calculas a mano, aplicas la fórmula de la IA y buscas un error: cambias un dato o lees la fórmula de una celda copiada; si no encuentras ninguno, quitas los $, copias la fórmula, miras qué cambió y la corriges. Lo anotas en la misma hoja.</p></aside>
+</section>

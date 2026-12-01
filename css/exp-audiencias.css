@@ -1,0 +1,260 @@
+/* =====================================================================
+   EXPERIENCIA · Las mismas notas, tres audiencias (js/exp-audiencias.js · M2 · Tema 1)
+   Celeste: quién lee y los datos de las notas (son los mismos en los tres textos).
+   Fucsia: las decisiones (registro y tono) y las marcas de cada género.
+   Ámbar: los vacíos ([FALTA], «Pendiente»). Frambuesa: lo que se corrigió del primer borrador.
+   Todo va con el prefijo au- (la vista original, con au-o-).
+   ===================================================================== */
+
+/* ---------- Rótulo junto al título ---------- */
+.au-ficticio{position:absolute;right:0;top:36px;display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 14px;
+  border-radius:999px;background:rgba(var(--noche-2-rgb),.85);border:1px solid rgba(255,255,255,.14);
+  font:600 13.5px/1 var(--cuerpo);letter-spacing:.02em;color:var(--tx-2)}
+.au-ficticio .i{width:17px;height:17px;color:var(--ce)}
+
+/* ---------- Dos columnas: quién lee y las decisiones · el texto ---------- */
+.au-raiz{flex:1;min-height:0;display:grid;grid-template-columns:304px minmax(0,1fr);gap:22px;position:relative}
+.au-izq{display:flex;flex-direction:column;gap:8px;min-height:0}
+.au-izq-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.au-raiz kbd{display:inline-block;min-width:20px;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.1);
+  font:600 11.5px/1 var(--mono);color:var(--tx-2);text-align:center}
+
+/* ---------- Quién lee: tres botones y una lámpara que se desliza al elegido ---------- */
+.au-auds{position:relative;display:flex;flex-direction:column;gap:8px}
+.au-lampara{position:absolute;left:0;right:0;top:0;height:var(--h,58px);border-radius:16px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(var(--ce-rgb),.3),rgba(var(--ce-rgb),.05) 94%);border:1px solid rgba(var(--ce-rgb),.6);
+  box-shadow:0 10px 30px -14px rgba(var(--ce-rgb),.8);opacity:0;transform:translateY(var(--y,0px));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.au-auds.au-con .au-lampara{opacity:1}
+.au-aud{position:relative;z-index:1;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:12px;
+  min-height:58px;padding:7px 14px 7px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
+  color:inherit;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.au-aud:hover{border-color:rgba(var(--ce-rgb),.45);background:rgba(var(--ce-rgb),.06)}
+.au-aud:focus-visible,.au-volver:focus-visible,.au-interruptor button:focus-visible{outline:2px solid var(--ce);outline-offset:2px}
+.au-aud > .i{width:26px;height:26px;color:var(--tx-3);transition:color .3s}
+.au-aud-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.au-aud-n{font:600 18px/1.2 var(--cuerpo);color:var(--tx);transition:color .3s}
+.au-aud-g{display:flex;align-items:center;gap:8px;font:500 14.5px/1.2 var(--cuerpo);color:var(--tx-3);transition:color .3s}
+.au-aud-g kbd{margin-left:auto}
+.au-aud[aria-pressed="true"]{background:transparent;border-color:transparent}
+.au-aud[aria-pressed="true"] > .i{color:var(--ce)}
+.au-aud[aria-pressed="true"] .au-aud-n{color:#fff}
+.au-aud[aria-pressed="true"] .au-aud-g{color:var(--ce-claro)}
+.au-aud[aria-pressed="true"] kbd{background:var(--ce);color:var(--noche)}
+
+.au-volver{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 6px 0 10px;border-radius:999px;
+  border:1px dashed rgba(255,255,255,.24);background:transparent;color:var(--tx-2);font:600 13.5px/1 var(--cuerpo);cursor:pointer;
+  transition:color .2s,border-color .2s,opacity .2s}
+.au-volver .i{width:15px;height:15px}
+.au-volver:hover{color:#fff;border-color:rgba(var(--ce-rgb),.7)}
+.au-volver[aria-pressed="true"]{opacity:.45}
+
+/* ---------- Las decisiones: registro y tono (se mueven) y la línea que declara Camila ---------- */
+.au-decide{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:12px 14px 13px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(var(--noche-3-rgb),.92),rgba(var(--noche-2-rgb),.92));border:1px solid rgba(255,255,255,.1)}
+.au-fila-et{margin:0;font:700 11.5px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-2)}
+.au-fila-et span{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--tx-3)}
+.au-seg{position:relative;display:grid;height:38px;margin-bottom:6px;padding:3px;border-radius:999px;
+  background:rgba(var(--noche-rgb),.55);border:1px solid rgba(255,255,255,.12)}
+.au-seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.au-seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.au-pildora{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:linear-gradient(120deg,var(--fr),var(--fu));
+  box-shadow:0 6px 18px -6px rgba(var(--fu-rgb),.85);transform:translateX(calc(var(--pos,0) * 100%));
+  transition:transform .55s cubic-bezier(.3,1.25,.5,1),opacity .3s}
+.au-seg-3 .au-pildora{width:calc((100% - 6px) / 3)}
+.au-seg-2 .au-pildora{width:calc((100% - 6px) / 2)}
+.au-seg.au-vacio .au-pildora{opacity:0}
+.au-op{position:relative;z-index:1;display:grid;place-items:center;font:600 15px/1 var(--cuerpo);color:var(--tx-3);transition:color .35s}
+.au-op.au-sel{color:#fff}
+.au-decl{margin-top:2px;padding:8px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+.au-decl-et{margin:0 0 5px;font:700 11.5px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--ce)}
+.au-decl-tx{margin:0;font:italic 400 15.5px/1.42 var(--cuerpo);color:var(--tx)}
+.au-decide.au-sin .au-decl-et{color:var(--tx-3)}
+.au-decide.au-sin .au-decl-tx{color:var(--tx-3)}
+
+/* ---------- La hoja: barra, cuerpo y pie ---------- */
+.au-doc{position:relative;min-height:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--noche-3-rgb),.95),rgba(var(--noche-2-rgb),.95));border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.au-barra{flex:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px 8px 12px;
+  background:rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.09)}
+.au-barra-tit{margin:0;display:flex;align-items:center;gap:10px;white-space:nowrap;font:400 21px/1 var(--titulo);color:#fff}
+.au-barra-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(var(--ce-rgb),.15);
+  border:1px solid rgba(var(--ce-rgb),.45);color:var(--ce)}
+.au-barra-ico .i{width:19px;height:19px}
+.au-chips{margin:0 0 0 auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.au-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:999px;white-space:nowrap;
+  font:600 13px/1 var(--cuerpo);color:var(--tx-3);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  transition:color .3s,background-color .3s,border-color .3s;transition-delay:calc(var(--m) * 330ms - 280ms)}
+.au-chip-n{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;font:700 11.5px/1 var(--cuerpo);font-style:normal;
+  color:var(--tx-2);background:rgba(255,255,255,.1);transition:background-color .3s,color .3s;transition-delay:inherit}
+.au-chips.au-marcas .au-chip{color:#fff;background:rgba(var(--fu-rgb),.15);border-color:rgba(var(--fu-rgb),.6)}
+.au-chips.au-marcas .au-chip-n{background:var(--fu);color:#fff}
+.au-chips.au-mal.au-marcas .au-chip{background:rgba(var(--fr-rgb),.18);border-color:rgba(var(--fr-claro-rgb),.6)}
+.au-chips.au-mal.au-marcas .au-chip-n{background:var(--fr)}
+
+.au-cuerpo{position:relative;flex:1;min-height:0}
+.au-hoja{position:absolute;inset:0;padding:20px 26px 16px;display:flex;flex-direction:column;gap:12px}
+.au-hoja.au-achicada{right:auto;bottom:auto;width:calc(100% / var(--fit,1));transform:scale(var(--fit,1));transform-origin:0 0}
+.au-p{margin:0;font:400 18px/1.55 var(--cuerpo);color:var(--tx)}
+.au-p b,.au-inf b{color:#fff}
+
+.au-pie{flex:none;display:flex;align-items:center;gap:12px;min-height:50px;margin:0;padding:9px 18px;border-top:1px solid rgba(255,255,255,.09);
+  font:500 16px/1.4 var(--cuerpo);color:var(--tx-2)}
+.au-pie > .i{width:22px;height:22px;flex:none}
+.au-pie-chat{background:rgba(var(--ce-rgb),.1);color:var(--ce-tx)}
+.au-pie-chat > .i{color:var(--ce)}
+.au-pie-ok{background:rgba(var(--ce-rgb),.07)}
+.au-pie-ok > .i{color:var(--ce)}
+.au-pie-cambie{background:rgba(var(--fr-rgb),.12);font-size:15.5px;color:var(--tx)}
+.au-pie-cambie > .i{color:var(--fr-claro)}
+
+/* ---------- Las notas de Camila: hoja con renglones, una nota por renglón (la larga ocupa dos) ---------- */
+.au-h-notas{padding:8px 24px 0 0;background:linear-gradient(90deg,transparent 58px,rgba(var(--fr-claro-rgb),.32) 58px 60px,transparent 60px)}
+.au-notas{flex:1;list-style:none;margin:0;padding:0 0 0 78px;
+  background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(255,255,255,.08) 37px 38px,transparent 38px 44px)}
+.au-nota{font:400 21px/44px var(--titulo);color:var(--tx);transform:translateX(var(--x,0)) rotate(var(--r,0deg));transform-origin:0 50%}
+.au-nota-tx{padding:2px 6px;margin-left:-6px;border-radius:6px;background:rgba(var(--ce-rgb),.1);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---------- Correo ---------- */
+.au-h-correo{gap:13px}
+.au-asunto{margin:0 0 4px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  font:400 18px/1.4 var(--cuerpo);color:var(--tx)}
+.au-asunto b{color:var(--tx-2);font-weight:600}
+.au-asunto.au-vacio{border-style:dashed;border-color:rgba(var(--fr-claro-rgb),.55);color:var(--tx-3)}
+.au-firma{line-height:1.45}
+
+/* ---------- Minuta ---------- */
+.au-h-minuta{gap:8px;padding-top:15px;padding-bottom:10px}
+.au-min-cab{font-weight:600;color:#fff}
+.au-tabla-c{margin-top:6px}
+.au-tabla{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.12)}
+.au-tabla th{padding:8px 14px;text-align:left;font:700 12px/1.2 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--ce-claro);
+  background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.12)}
+.au-tabla td{padding:6px 14px;vertical-align:middle;font:400 17px/1.35 var(--cuerpo);color:var(--tx);border-bottom:1px solid rgba(255,255,255,.07)}
+.au-tabla tr:last-child td{border-bottom:0}
+.au-tabla td:nth-child(2),.au-tabla td:nth-child(3){white-space:nowrap}
+
+/* ---------- Informe ejecutivo ---------- */
+.au-inf{list-style:none;margin:0;padding:4px 0 0;display:flex;flex-direction:column;gap:16px}
+.au-inf li{position:relative;padding-left:30px;font:400 19px/1.55 var(--cuerpo);color:var(--tx)}
+.au-inf li::before{content:"";position:absolute;left:6px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--ce);box-shadow:0 0 9px var(--ce);
+  transition:opacity .2s;transition-delay:calc(var(--m,1) * 330ms - 280ms)}
+.au-inf .au-inf-1{font-size:20.5px}
+.au-inf li:nth-child(2){--m:2} .au-inf li:nth-child(3){--m:3}
+/* al numerar, el número toma el lugar de la viñeta */
+.au-marcas .au-inf li.au-num::before{opacity:0}
+.au-inf .au-pend{color:var(--tx-2)}
+.au-inf .au-pend::before{background:rgb(var(--alerta-rgb));box-shadow:0 0 9px rgb(var(--alerta-rgb))}
+.au-inf .au-pend b{color:var(--alerta-tx)}
+
+/* ---------- Datos de las notas dentro de un texto (celeste) ---------- */
+.au-d{border-radius:4px;padding:0 2px;background:rgba(var(--ce-rgb),.13);box-shadow:inset 0 -2px 0 rgba(var(--ce-rgb),.6);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:opacity .25s}
+
+/* ---------- Marcas del género (fucsia), correcciones (frambuesa) y vacíos (ámbar) ---------- */
+.au-m{position:relative}
+span.au-m{white-space:nowrap;border-radius:5px;padding:0 3px;margin:0 -3px;
+  transition:background-color .35s,box-shadow .35s;transition-delay:calc(var(--m) * 330ms - 280ms)}
+.au-marcas span.au-m{background:rgba(var(--fu-rgb),.18);box-shadow:inset 0 -2px 0 var(--fu)}
+.au-marcas span.au-x{background:rgba(var(--fr-rgb),.24);box-shadow:inset 0 -2px 0 var(--fr-claro)}
+span.au-x{white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.au-falta{display:inline-block;padding:2px 7px;border-radius:7px;border:1.5px dashed rgba(var(--alerta-rgb),.85);
+  background:rgba(var(--alerta-rgb),.1);font:700 14px/1.25 var(--mono);color:var(--alerta-tx)}
+.au-marcas span.au-falta{background:rgba(var(--alerta-rgb),.22);box-shadow:0 0 0 2px rgba(var(--alerta-rgb),.35)}
+/* marca de bloque: un marco que aparece alrededor */
+.au-mb::after{content:"";position:absolute;inset:-6px -9px;border:2px solid rgba(var(--fu-rgb),.8);border-radius:13px;pointer-events:none;
+  opacity:0;transform:scale(.985);transition:opacity .35s,transform .35s;transition-delay:calc(var(--m) * 330ms - 280ms)}
+.au-marcas .au-mb::after{opacity:1;transform:none}
+.au-marcas .au-x.au-mb::after{border-color:rgba(var(--fr-claro-rgb),.85)}
+/* el número de cada marca: en la esquina de un bloque, en el margen o en la línea */
+.au-pin{position:absolute;left:-13px;top:-13px;z-index:2;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  font:700 12px/1 var(--cuerpo);font-style:normal;color:#fff;background:var(--fu);
+  box-shadow:0 0 0 2px var(--noche-3),0 4px 12px rgba(var(--fu-rgb),.6);opacity:0;transform:scale(.3);
+  transition:opacity .2s,transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--m) * 330ms - 280ms)}
+.au-pin-margen{left:-25px;top:calc(50% - 11px)}
+.au-inf .au-pin-margen{left:-31px}
+.au-pin-dato{left:auto;right:-12px;top:-13px}
+.au-pin-linea{position:relative;left:auto;top:-1px;display:inline-grid;vertical-align:middle;margin:0 5px 0 1px}
+.au-x > .au-pin,.au-pin-linea{background:var(--fr);box-shadow:0 0 0 2px var(--noche-3),0 4px 12px rgba(var(--fr-rgb),.6)}
+.au-marcas .au-pin{opacity:1;transform:none}
+
+/* ---------- El primer borrador y la versión final (solo en el correo) ---------- */
+.au-interruptor{position:absolute;right:16px;bottom:14px;z-index:3;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(var(--noche-rgb),.6);border:1px solid rgba(255,255,255,.14)}
+.au-interruptor button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--tx-2);
+  font:600 14.5px/1 var(--cuerpo);cursor:pointer;transition:background .25s,color .25s}
+.au-interruptor button:hover{color:#fff}
+.au-interruptor button[aria-pressed="true"]{background:rgba(var(--ce-rgb),.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(var(--ce-rgb),.6)}
+.au-interruptor button[data-v="borrador"][aria-pressed="true"]{background:rgba(var(--fr-rgb),.25);box-shadow:inset 0 0 0 1px rgba(var(--fr-claro-rgb),.7)}
+.au-interruptor kbd{margin:0 6px 0 2px}
+
+/* ---------- El vuelo: cada nota viaja a su lugar en el texto ---------- */
+.au-capa{position:absolute;inset:0;z-index:4;pointer-events:none}
+.au-vuela{position:absolute;left:0;top:0;will-change:transform}
+.au-arco{position:absolute;left:0;top:0;will-change:transform}
+.au-v-parte{position:absolute;left:0;top:0;white-space:nowrap;color:#fff}
+.au-v-tx{border-radius:6px;padding:2px 4px;margin:0 -4px;background:rgba(var(--ce-rgb),.3);
+  box-shadow:0 0 0 1px rgba(var(--ce-rgb),.75),0 10px 26px -8px rgba(var(--ce-rgb),.9);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.au-espera{opacity:0}
+.au-levanta{visibility:hidden}
+
+/* la hoja que se va, la que llega y lo que aparece sin haber estado antes */
+.au-hoja.au-sale{pointer-events:none;animation:au-se-va .42s ease-in both}
+.au-sale .au-fuera{animation:au-cae .4s ease-in both}
+.au-entra > *{animation:au-aparece .45s calc(var(--e,0) * 70ms + 180ms) ease-out both}
+.au-entra > :nth-child(2){--e:1} .au-entra > :nth-child(3){--e:2} .au-entra > :nth-child(4){--e:3} .au-entra > :nth-child(5){--e:4}
+.au-entra .au-nota{animation:au-aparece .4s calc(var(--i) * 45ms + 150ms) ease-out both}
+.au-aparece{animation:au-destello 1.1s .55s ease-out both}
+/* al llegar a la lámina, las notas se escriben una a una */
+.au-escribe .au-nota{animation:au-anota .5s calc(var(--i) * 110ms + 250ms) cubic-bezier(.2,.8,.2,1) both}
+/* lo que cambia en la columna, la barra y el pie */
+.au-cambia{animation:au-aparece .4s ease-out both}
+
+@keyframes au-se-va{to{opacity:0}}
+@keyframes au-cae{to{opacity:0;transform:translateY(18px) rotate(1.5deg)}}
+@keyframes au-aparece{from{opacity:0}}
+@keyframes au-destello{0%{opacity:0;box-shadow:0 0 0 0 rgba(var(--ce-rgb),.9)}40%{opacity:1;box-shadow:0 0 0 5px rgba(var(--ce-rgb),.35)}
+  100%{box-shadow:inset 0 -2px 0 rgba(var(--ce-rgb),.6)}}
+@keyframes au-anota{from{opacity:0;transform:translateX(calc(var(--x,0px) - 14px)) rotate(var(--r,0deg))}}
+
+@media (prefers-reduced-motion:reduce){
+  .au-raiz *,.au-raiz *::before,.au-raiz *::after,.au-ficticio{animation:none!important;transition:none!important}
+}
+
+/* =====================================================================
+   VISTA ORIGINAL (PPTX, PDF y celular): las notas y las tres versiones lado a lado
+   ===================================================================== */
+.au-o{display:flex;flex-direction:column;gap:12px}
+.au-o-notas{display:flex;align-items:flex-start;gap:10px;margin:0;padding:9px 14px;border-radius:14px;background:rgba(var(--ce-rgb),.08);
+  border:1px solid rgba(var(--ce-rgb),.32);font:400 14px/1.45 var(--cuerpo);color:var(--tx-2)}
+.au-o-notas .i{width:18px;height:18px;margin-top:1px;color:var(--ce)}
+.au-o-notas b{color:#fff}
+.au-o-tres{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.au-o-c{display:flex;flex-direction:column;gap:7px;padding:13px 15px 12px;border-radius:18px}
+.au-o-quien{display:flex;align-items:center;gap:8px;margin:0;font:600 12.5px/1.2 var(--cuerpo);letter-spacing:.1em;text-transform:uppercase;color:var(--ce)}
+.au-o-quien .i{width:16px;height:16px}
+.au-o-gen{display:flex;align-items:center;gap:9px;font-size:21px}
+.au-o-gen .i{width:21px;height:21px}
+.au-o-dec{margin:0;padding:5px 9px;border-radius:9px;background:rgba(var(--fu-rgb),.12);border:1px solid rgba(var(--fu-rgb),.42);
+  font:600 13px/1.35 var(--cuerpo);color:var(--rosa-tx-claro)}
+.au-o-tx{display:flex;flex-direction:column;gap:4px;font:400 14px/1.4 var(--cuerpo);color:var(--tx)}
+.au-o-tx p{margin:0}
+.au-o-tx b{color:#fff}
+.au-o-tabla{width:100%;border-collapse:collapse;font:400 13px/1.3 var(--cuerpo);color:var(--tx)}
+.au-o-tabla th{padding:4px 6px;text-align:left;font:700 10.5px/1.2 var(--cuerpo);letter-spacing:.1em;text-transform:uppercase;color:var(--ce-claro);
+  border-bottom:1px solid rgba(255,255,255,.18)}
+.au-o-tabla td{padding:4px 6px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}
+.au-o-tabla td:nth-child(2),.au-o-tabla td:nth-child(3){white-space:nowrap}
+.au-o-falta{font:700 12px/1.3 var(--mono);color:var(--alerta-tx)}
+.au-o-clave{margin:auto 0 0;padding-top:7px;border-top:1px solid rgba(255,255,255,.1);font:600 13.5px/1.35 var(--cuerpo);color:#fff}
+.au-o-clave::before{content:"→ ";color:var(--fu-claro)}
+.au-o .banda{padding:10px 18px}
+.au-o .banda > .i{width:24px;height:24px;color:var(--ce)}
+.au-o .banda p{font-size:16px}
+@media (max-width:760px) and (orientation:portrait){
+  .au-o-tres{grid-template-columns:1fr}
+  .au-o-tabla td:nth-child(2),.au-o-tabla td:nth-child(3){white-space:normal}
+}
