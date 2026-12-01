@@ -9,10 +9,28 @@ from comunes import B, notas, fuente
 
 TOTAL = 9
 
+# Ilustraciones hechas en HTML para la clase (datos ficticios), en vez de fotos de archivo
+_ONDA = ''.join(f'<span style="height:{h}px"></span>' for h in
+                [18, 34, 52, 70, 44, 26, 60, 84, 58, 36, 22, 48, 76, 90, 64, 40, 28, 54, 72, 46])
+ILUS = {
+    'foto-planilla': '''<div class="il">
+  <div class="il-papel" aria-hidden="true"><p class="il-t"><span>Producto</span><span>Cant.</span></p><p><span>Guantes</span><span>40</span></p><p><span>Casco</span><span>12</span></p><p><span>Cloro</span><span>24</span></p><p><span>Escobillón</span><span>10</span></p></div>
+  <div class="il-flecha" aria-hidden="true"><b>→</b>Gemini</div>
+  <div class="il-hoja" aria-hidden="true"><table><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td><b>Producto</b></td><td class="n"><b>Cant.</b></td></tr><tr><th>2</th><td>Guantes</td><td class="n">40</td></tr><tr><th>3</th><td>Casco</td><td class="n">12</td></tr><tr><th>4</th><td>Cloro</td><td class="n">24</td></tr><tr><th>5</th><td>Escobillón</td><td class="n">10</td></tr><tr class="tot"><th>6</th><td>A mano: 86 ✓</td><td class="n">86</td></tr></table></div>
+</div>''',
+    'documentos-audio': f'''<div class="il">
+  <div class="il-docs" aria-hidden="true"><p class="il-doc"><i></i><span>Guía de atención<small>PDF público</small></span></p><p class="il-doc"><i></i><span>Recomendaciones<small>Página web</small></span></p><p class="il-doc"><i></i><span>Instructivo<small>Documento de Google</small></span></p></div>
+  <div class="il-flecha" aria-hidden="true"><b>→</b>Cuaderno</div>
+  <div class="il-audio" aria-hidden="true"><div class="il-onda">{_ONDA}</div><div class="il-voces"><span>Voz 1</span><span>Voz 2</span></div><p class="il-play"><b>▶</b>Resumen en audio · en español</p></div>
+</div>''',
+}
+
 
 def _visual(v):
     """v = (tipo, archivo, dirección o pie, alt). tipo «cap» = pantallazo en marco de navegador; «foto» = foto."""
     tipo, archivo, texto, alt = v
+    if tipo == 'ilus':
+        return f'<figure class="hk-visual hk-ilus anim" style="--d:2" role="img" aria-label="{alt}">{ILUS[archivo]}<figcaption>{texto}</figcaption></figure>'
     if tipo == 'cap':
         return (f'<figure class="hk-visual hk-cap anim" style="--d:2"><div class="hk-marco">'
                 f'<div class="hk-barra"><i></i><i></i><i></i><span>{texto}</span></div>'
@@ -101,7 +119,7 @@ HACKS = [
       'Hazlo en vivo con una lista escrita a mano con datos inventados. Si un 8 se leyó como 3, la suma lo delata.',
       'Nunca con boletas, fichas o listados reales con nombres, RUT o montos.'],
      'De la foto a la planilla', 'Gemini',
-     ('foto', 'foto-andres-tablet.jpg', 'Andrés, en la bodega: del papel a la planilla', 'Andrés, asistente de bodega, revisa una tableta entre estanterías')),
+     ('ilus', 'foto-planilla', 'Ejemplo ficticio: la lista a mano, en columnas, y la suma comprobada', 'Ilustración: una lista escrita a mano pasa por Gemini y queda como planilla, con la suma comprobada a mano')),
     ('m3t1', 'tus documentos en un podcast', 'Tus documentos, convertidos en podcast',
      'Un cuaderno de Gemini crea una conversación en audio sobre tus fuentes, en español.',
      [('Arma un cuaderno', 'En Gemini: Cuadernos → Nuevo cuaderno; sube 2 o 3 fuentes públicas'),
@@ -113,7 +131,7 @@ HACKS = [
       'Muéstralo con un cuaderno preparado antes de la clase (dos guías públicas) y pon 30 segundos de audio.',
       'Revisa los límites del plan gratuito antes de prometer cuántos al día.'],
      'Tus documentos en podcast', 'Cuadernos de Gemini',
-     ('foto', 'foto-podcast.jpg', 'Escuchar tus fuentes camino a casa', 'Mujer con audífonos sonríe mientras toma notas frente a su notebook')),
+     ('ilus', 'documentos-audio', 'Tres fuentes públicas, una conversación en audio', 'Ilustración: tres documentos entran a un cuaderno y salen como un resumen en audio de dos voces')),
     ('m3t2', '¿quién está detrás de esta página?', '¿Quién está detrás de esta página?',
      'Google te dice quién publica un sitio y desde cuándo, sin salir de la búsqueda.',
      [('Busca en Google', 'El dato o el nombre del sitio que quieres revisar'),
@@ -165,7 +183,7 @@ def hacks_de(bloque):
 
 
 def resumen():
-    tarj = ''.join(f'<article class="card hk8 anim" style="--d:{k + 1}"><p class="hk8-n">⚡ {h[0]}</p><p class="hk8-t">{h[9]}</p><p class="hk8-h">{h[10]}</p></article>'
+    tarj = ''.join(f'<article class="card hk8 anim" style="--d:{k + 1}"><p class="hk8-n">{h[0]}</p><div class="hk8-txt"><p class="hk8-t">{h[9]}</p><p class="hk8-h">{h[10]}</p></div></article>'
                    for k, h in enumerate(HACKS))
     palabra = NUMERO.get(TOTAL, str(TOTAL))
     return f'''<section class="slide hack" data-titulo="Tus {palabra} hacks" data-parte="{B['ci']}">
