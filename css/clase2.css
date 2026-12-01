@@ -134,6 +134,11 @@
 .hack .lead{margin-top:6px}
 .hack .etapa h3{font-size:22px}
 .hack .etapa .mono{font-size:15.5px;line-height:1.5}
+.hk8-grid{gap:14px;align-content:center}
+.hk8{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px}
+.hk8-n{font:700 13px/1.2 var(--cuerpo);letter-spacing:.12em;color:var(--fu-claro)}
+.hk8-t{font:400 21px/1.25 var(--titulo);color:#fff}
+.hk8-h{margin-top:auto;font:600 14px/1.3 var(--cuerpo);color:var(--ce-claro)}
 
 @media (max-width:760px) and (orientation:portrait){
   .temas.temas-8,.generos,.seis,.ocho .grid-4{grid-template-columns:1fr}

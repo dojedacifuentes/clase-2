@@ -44,9 +44,15 @@ PREGUNTA = {
 
 # Los hacks van después de la entrega de su tema
 DESPUES_DE = {
-    'Tu entrega: Un texto de tu semana, revisado antes de enviarlo': l_hacks.dictado,
-    'Tu entrega: Una fórmula para tu planilla, comprobada': l_hacks.foto_planilla,
-    'Tu entrega: Una pregunta real de tu cargo': l_hacks.podcast,
+    'Tu entrega: Un texto de tu semana, revisado antes de enviarlo': lambda: l_hacks.hack(1),
+    'Tu entrega: Tu plantilla, versión 1 y versión 2': lambda: l_hacks.hack(2),
+    'Tu entrega: Depura una presentación de tu trabajo': lambda: l_hacks.hack(3),
+    'Tu entrega: Una fórmula para tu planilla, comprobada': lambda: l_hacks.hack(4),
+    'Tu entrega: Una pregunta real de tu cargo': lambda: l_hacks.hack(5),
+    'Tu entrega: Contrasta lo que levantaste en tu trabajo': lambda: l_hacks.hack(6),
+    'Tu entrega: Un informe breve para tu jefatura': lambda: l_hacks.hack(7),
+    'Tu entrega: El mapa de la información de tu cargo': lambda: l_hacks.hack(8),
+    'Lo que nos llevamos': l_hacks.resumen,
 }
 
 
