@@ -24,6 +24,9 @@ REFS = [
     ('Google (s. f.)', 'Planes Google AI', 'Google. (s. f.{L}). <i>Planes Google AI</i>. Google One. https://one.google.com/intl/es-419_cl/about/google-ai-plans/'),
     ('Google (s. f.)', 'SUMAR.SI', 'Google. (s. f.{L}). <i>SUMAR.SI</i>. Ayuda de Editores de Documentos. https://support.google.com/docs/answer/3093583?hl=es'),
     ('Google (s. f.)', 'Ver fuentes relacionadas de las aplicaciones de Gemini', 'Google. (s. f.{L}). <i>Ver fuentes relacionadas de las aplicaciones de Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/14143489?hl=es'),
+    ('Google (s. f.)', 'Escribir y editar con la voz', 'Google. (s. f.{L}). <i>Escribir y editar con la voz</i>. Ayuda de Editores de Documentos de Google. https://support.google.com/docs/answer/4492226?hl=es'),
+    ('Google (s. f.)', 'Generate Audio Overview in NotebookLM', 'Google. (s. f.{L}). <i>Generate Audio Overview in NotebookLM</i>. Ayuda de NotebookLM. https://support.google.com/notebooklm/answer/16212820'),
+    ('Google (s. f.)', 'Usa las Apps con Gemini', 'Google. (s. f.{L}). <i>Usa las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/13275745?hl=es-419'),
     ('Google (2026)', 'Centro de privacidad de las Apps con Gemini', 'Google. (2026{L}, 19 de noviembre). <i>Centro de privacidad de las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/13594961?hl=es-419'),
     ('Google (2026)', 'Prompt design strategies', 'Google. (2026{L}, 13 de octubre). <i>Prompt design strategies</i>. Google AI for Developers. https://ai.google.dev/gemini-api/docs/prompting-strategies'),
     ('Hirst y Jepeal (s. f.)', None, 'Hirst, C. y Jepeal, S. (s. f.). <i>Slide design (CommKit)</i>. MIT Nuclear Science and Engineering Communication Lab. https://mitcommlab.mit.edu/nse/commkit/slide-design'),
@@ -55,10 +58,29 @@ CREDITO = ('Imágenes: fotogramas de los clips hechos con Google Flow para los v
            'en Drive. Captura real del aula del curso (vista de estudiante). Salvo el logo de Empoderatech.')
 
 
+_USADAS = None  # índices de REFS citados en las láminas (los fija laminas_referencias)
+
+
+def _usadas_en(html):
+    fuentes = ' '.join(re.findall(r'<p class="fuente">(.*?)</p>', html, flags=re.S))
+    usadas = set()
+    for k, (cita, corto, _) in enumerate(REFS):
+        autor, anio = re.match(r'(.*) \((.*)\)$', cita).groups()
+        if corto:
+            patron = re.escape(f'{autor} (') + re.escape(anio) + r'(?:-?[a-j])?\), «' + re.escape(corto)
+            if re.search(patron, fuentes):
+                usadas.add(k)
+        elif cita in fuentes or (autor == 'Kranzberg' and 'Kranzberg' in html):
+            usadas.add(k)
+    return usadas
+
+
 def _letras():
-    """Letra de cada referencia: solo cuando hay más de una del mismo autor y año (orden alfabético del título)."""
+    """Letra de cada referencia citada: solo cuando hay más de una del mismo autor y año (orden alfabético del título)."""
     grupos = {}
     for k, (cita, corto, _) in enumerate(REFS):
+        if _USADAS is not None and k not in _USADAS:
+            continue
         grupos.setdefault(cita, []).append(k)
     letra = {}
     for cita, ks in grupos.items():
@@ -72,20 +94,25 @@ def normalizar_citas(html):
     """«Google (s. f.), «SUMAR.SI»» → «Google (s. f.-f), «SUMAR.SI»», según la lista."""
     letra = _letras()
     for k, (cita, corto, _) in enumerate(REFS):
-        if k not in letra:
+        if corto is None:
             continue
         autor, anio = re.match(r'(.*) \((.*)\)$', cita).groups()
-        nueva = f'{autor} ({anio}{letra[k]})'
+        nueva = f'{autor} ({anio}{letra.get(k, "")})'
         # sin letra o con una letra cualquiera, seguida del título entre comillas
         patron = re.escape(f'{autor} (') + re.escape(anio) + r'(?:-?[a-j])?\), «' + re.escape(corto)
         html = re.sub(patron, lambda m: f'{nueva}, «{corto}', html)
     return html
 
 
-def laminas_referencias():
+def laminas_referencias(html=None):
+    """Las láminas de referencias, solo con lo que se cita en html (o todas, si no se pasa)."""
+    global _USADAS
+    _USADAS = _usadas_en(html) if html is not None else None
     letra = _letras()
     items = []
     for k, (cita, corto, ref) in enumerate(REFS):
+        if _USADAS is not None and k not in _USADAS:
+            continue
         items.append(f'<li>{ref.replace("{L}", letra.get(k, ""))}</li>')
     items.append(f'<li>{CREDITO}</li>')
     por = 13

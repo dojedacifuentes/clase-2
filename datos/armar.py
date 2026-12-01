@@ -21,6 +21,10 @@ import l_m2  # noqa: E402
 import l_m3  # noqa: E402
 import l_salas_cierre as lsc  # noqa: E402
 from referencias import laminas_referencias, normalizar_citas  # noqa: E402
+import acotada  # noqa: E402
+
+# Versión acotada (lineamientos del 01-12-2026: menos láminas y tres hacks). False arma las 92 láminas originales.
+ACOTADA = True
 
 EXPERIENCIAS = ['curso', 'portada', 'audiencias', 'depura', 'planilla', 'privacidad']
 
@@ -105,6 +109,8 @@ def config():
 def main():
     laminas = (l_apertura.laminas() + l_m2.laminas() + lsc.bloque_salas1() + l_m3.laminas()
                + lsc.bloque_salas2() + lsc.cierre())
+    if ACOTADA:
+        laminas = acotada.aplicar(laminas)
     salida = []
     for s in laminas:
         m = re.fullmatch(r'<!--EXP:([a-z-]+)-->', s.strip())
@@ -113,7 +119,8 @@ def main():
             if not s:
                 continue
         salida.append(s)
-    salida += laminas_referencias()
+    cuerpo = '\n\n'.join(salida)
+    salida += laminas_referencias(cuerpo)
     cuerpo = '\n\n'.join(salida)
     cuerpo = normalizar_citas(cuerpo)
 
