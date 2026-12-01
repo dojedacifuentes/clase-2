@@ -62,6 +62,8 @@ Taller 2 del curso **Inteligencia artificial (IA) generativa para entornos labor
 cliente Accenture: **módulos 2 y 3**, aprendizajes esperados 5 a 12. Lunes 7 de diciembre de 2026, de 18:00 a 22:00
 (4 horas y {total} láminas). Relator: Diego Ojeda Cifuentes.
 
+Publicada en https://clase-2-lac.vercel.app (Vercel despliega desde `main` de github.com/dojedacifuentes/clase-2); plantillas en https://clase-2-lac.vercel.app/plantillas/.
+
 Todo el taller va orientado a que cada participante pueda hacer las **ocho prácticas evaluadas** del aula (una por
 tema): cada tema termina en su entrega, y las salas sirven para avanzarlas. Contenidos, ejemplos, personajes (Camila,
 Andrés y Rosa) y fuentes salen del aula del curso (repo `curso-ia-generativa-laboral`, carpetas `contenido/M2`,

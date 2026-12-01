@@ -72,7 +72,7 @@ def plantillas(mod):
       <p class="kicker anim">Salas · Entregas del módulo {mod}</p>
       <h1 class="titulo-xl anim" style="--d:1">Abre tus plantillas</h1>
       <p class="lead anim" style="--d:2">Complétalas en línea y <b>descárgalas en Word o PDF</b>, listas para subir al aula.</p>
-      <a class="url-grande anim" style="--d:2" href="plantillas/" target="_blank" rel="noopener">{ico('link')}<span>clase-2-taller.vercel.app/plantillas</span></a>
+      <a class="url-grande anim" style="--d:2" href="plantillas/" target="_blank" rel="noopener">{ico('link')}<span>clase-2-lac.vercel.app/plantillas</span></a>
       <div class="acciones anim" style="--d:3">{botones}</div>
     </div>
     <figure class="card qr anim" style="--d:3"><img src="img/qr-plantillas.png" alt="Código QR que abre la página de plantillas del taller 2"><figcaption>o escanéalo con tu celular</figcaption></figure>
