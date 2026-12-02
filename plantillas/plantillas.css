@@ -29,6 +29,38 @@ h1{font:400 34px/1.15 var(--titulo);color:#fff;margin:10px 0 10px;text-wrap:bala
 .en-blanco{margin-top:10px;font-size:14.5px;color:var(--tx-2)}
 .en-blanco a{font-weight:600}
 
+/* ---------- Ejemplo, paso a paso y datos de prueba ---------- */
+.ayuda-ejemplo{margin-top:26px;padding:18px 20px;border-radius:16px;background:rgba(var(--ce-rgb),.07);border:1px solid rgba(var(--ce-rgb),.45)}
+.ayuda-ejemplo > p:first-child{font-size:15px;color:var(--tx)}
+.ayuda-ejemplo b{color:#fff;font-weight:600}
+.ayuda-ejemplo .botones{margin-top:14px;align-items:center}
+.ayuda-ejemplo .btn{min-height:46px;padding:10px 20px;font-size:15.5px}
+.aviso-arriba,.aviso-prompt{margin-top:10px;font-size:14.5px;color:var(--ce-tx)}
+.aviso-arriba:empty,.aviso-prompt:empty{display:none}
+.aviso-arriba.alerta,.aviso-prompt.alerta{color:var(--alerta-tx)}
+.paso-a-paso{margin-top:34px}
+.paso-a-paso h2{font:400 26px/1.2 var(--titulo);color:#fff}
+.paso-a-paso .pasos li > div{padding-top:5px;min-width:0}
+.prompt{margin-top:10px;padding:14px 16px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--linea)}
+.prompt-rotulo{font:700 12px/1.4 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--ce)}
+.prompt-texto{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14.5px/1.55 var(--mono);color:var(--tx);
+  max-height:260px;overflow:auto;border-radius:8px}
+.prompt .botones{margin-top:12px}
+.kit{margin-top:22px;border-radius:16px;border:1px dashed rgba(185,197,213,.55);background:rgba(255,255,255,.03)}
+.kit summary{cursor:pointer;min-height:52px;padding:14px 18px;font:600 16px/1.35 var(--cuerpo);color:#fff;border-radius:16px}
+.kit summary:hover{color:var(--ce-claro)}
+.kit-cuerpo{padding:0 18px 18px;display:grid;gap:12px}
+.kit-rotulo{padding:8px 12px;border-radius:10px;background:rgba(var(--fu-rgb),.1);border:1px solid rgba(var(--fu-rgb),.45);
+  font-size:14px;color:var(--rosa-tx-claro)}
+.kit-cuerpo > p{font-size:15px;color:var(--tx-2)}
+.kit-bloque h3{font:600 15px/1.35 var(--cuerpo);color:#fff}
+.kit-texto{margin-top:3px;white-space:pre-line;font-size:15px;color:var(--tx-2)}
+.kit-bloque a{font-size:14px;overflow-wrap:anywhere}
+.kit-tabla{overflow-x:auto}
+.kit-tabla table{border-collapse:collapse;font-size:14.5px;min-width:100%}
+.kit-tabla th,.kit-tabla td{padding:6px 10px;border:1px solid var(--linea);text-align:left;color:var(--tx)}
+.kit-tabla th{background:rgba(var(--ce-rgb),.16);font-weight:600}
+
 /* ---------- Botones ---------- */
 .botones{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;
@@ -214,6 +246,11 @@ textarea.mono{font-family:var(--mono);font-size:15px}
   .caminos{grid-template-columns:1fr}
   .parte.solo-en-linea{padding:14px 12px 16px}
   .btn-copiar{flex:1 1 100%}
+  .ayuda-ejemplo{padding:16px 14px}
+  .ayuda-ejemplo .btn,.ayuda-ejemplo .btn-borrar,.kit .btn{flex:1 1 100%}
+  .prompt{padding:12px}
+  .kit summary{padding:14px}
+  .kit-cuerpo{padding:0 14px 16px}
   .otras{flex-direction:column}
   .otras a{max-width:none}
   .tarjeta{grid-template-columns:40px 1fr;padding:14px 14px 6px;align-items:start}
@@ -228,7 +265,8 @@ textarea.mono{font-family:var(--mono);font-size:15px}
 /* ---------- Impresión (respaldo: el PDF se descarga con su botón) ---------- */
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
-  .barra,.privacidad,.en-blanco,.cierre,.donde,.otras,.copiar-junto,.marca-linea,.lineas,.solo-en-linea{display:none!important}
+  .barra,.privacidad,.en-blanco,.cierre,.donde,.otras,.copiar-junto,.marca-linea,.lineas,.solo-en-linea,
+  .ayuda-ejemplo,.paso-a-paso,.kit{display:none!important}
   h1,.parte-titulo,.campo label,.tabla .rotulo-fila{color:#000}
   .kicker{color:#BE3455}
   .bajada,.nota,.tabla thead th{color:#444}

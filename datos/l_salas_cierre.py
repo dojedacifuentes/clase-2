@@ -34,7 +34,7 @@ def roles():
     s = c1(44)
     s = s.replace('data-parte="Salas 1 · Entregas 1 y 2"', f'data-parte="{B["s1"]}"')
     s = s.replace('Cuida el tiempo y que todos avancen. Avisa al pasar a la entrega 2.',
-                  'Cuida el tiempo y que todos avancen. Avisa cada 10 minutos para pasar a la siguiente.')
+                  'Cuida el tiempo y que todos avancen. Avisa cada 11 minutos para pasar a la siguiente.')
     return s
 
 
@@ -53,7 +53,7 @@ def mision(mod):
     {''.join(tarj)}
   </div>
   <div class="mis4-pie anim" style="--d:5">
-    <p>{ico('clock')}<span>Unos 10 minutos por entrega · los últimos 5, revisión cruzada con la rúbrica</span></p>
+    <p>{ico('clock')}<span>Una hora: unos 11 minutos por entrega · los últimos 6, revisión cruzada con la rúbrica</span></p>
     <div class="acciones"><a class="btn" href="{AULA}" target="_blank" rel="noopener">{ico('graduation-cap')}<span>Abrir el aula</span></a><a class="btn sec" href="{GEMINI}" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a>{perplexity}</div>
   </div>
   {roles_txt}
@@ -71,13 +71,13 @@ def plantillas(mod):
     <div class="col">
       <p class="kicker anim">Salas · Entregas del módulo {mod}</p>
       <h1 class="titulo-xl anim" style="--d:1">Abre tus plantillas</h1>
-      <p class="lead anim" style="--d:2">Complétalas en línea y <b>descárgalas en Word o PDF</b>, listas para subir al aula.</p>
+      <p class="lead anim" style="--d:2">Traen <b>ejemplos, datos de prueba y el prompt listo</b>. Complétalas en línea y descárgalas en Word o PDF.</p>
       <a class="url-grande anim" style="--d:2" href="plantillas/" target="_blank" rel="noopener">{ico('link')}<span>clase-2-lac.vercel.app/plantillas</span></a>
       <div class="acciones anim" style="--d:3">{botones}</div>
     </div>
     <figure class="card qr anim" style="--d:3"><img src="img/qr-plantillas.png" alt="Código QR que abre la página de plantillas del taller 2"><figcaption>o escanéalo con tu celular</figcaption></figure>
   </div>
-  {notas('Cada plantilla se completa en el navegador con las partes exactas de «Lo que entregas» y se descarga en Word o en PDF, lista para subir en «Entrega y revisión docente». Lo que escriben queda solo en su navegador: no se envía a ningún lado. Cada página dice también dónde se sube.',
+  {notas('Cada plantilla trae un ejemplo en gris por campo (y el botón «Cargar ejemplo para editar»), datos de prueba para quien no tenga un caso a mano y, en cada paso, el prompt con «Copiar y abrir Gemini». Se completa en el navegador con las partes exactas de «Lo que entregas» y se descarga en Word o en PDF, lista para subir en «Entrega y revisión docente». Lo que escriben queda solo en su navegador: no se envía a ningún lado. Cada página dice también dónde se sube.',
          'La del tema 4 del módulo 2 descarga una planilla .xlsx de trabajo; la del tema 3 ayuda con la página del mensaje clave y la nota de depuración, que van dentro del mismo PDF de las láminas.' if mod == 2 else
          'Quien prefiera Word o Google Docs tiene la plantilla en blanco en la misma página. Que cada persona abra la suya antes de entrar a la sala.')}
 </section>'''
@@ -111,12 +111,12 @@ def a_trabajar(mod):
       <p class="kicker anim">Salas · Entregas del módulo {mod}</p>
       <h1 class="anim" style="--d:1">A trabajar: módulo {mod}</h1>
       <div class="dos-ent cuatro-ent anim" style="--d:2">{items}</div>
-      <div class="chat anim" style="--d:3">{ico('message-circle')}<span>Unos 10 minutos por entrega; los últimos 5, revisión cruzada. ¿Te trabaste? Escribe en el chat.</span></div>
+      <div class="chat anim" style="--d:3">{ico('message-circle')}<span>Unos 11 minutos por entrega; los últimos 6, revisión cruzada. ¿Te trabaste? Escribe en el chat.</span></div>
     </div>
-    <div class="cuenta anim" style="--d:2" data-minutos="40" data-rotulo="Entregas del módulo {mod}" data-sonido></div>
+    <div class="cuenta anim" style="--d:2" data-minutos="50" data-rotulo="Entregas del módulo {mod}" data-sonido></div>
   </div>
-  {notas('Una sola cuenta de 40 minutos para las cuatro entregas. Abre las salas e inicia la cuenta (clic o tecla T). Pasa por las salas.',
-         'Avisa por difusión cada 10 minutos para pasar a la siguiente. Cuando falten 5 minutos: revisión cruzada con los tres criterios de la rúbrica.',
+  {notas('La hora de sala: unos 10 minutos de demostración en vivo y hacks antes de abrir las salas, y una sola cuenta de 50 minutos para las cuatro entregas. Abre las salas e inicia la cuenta (clic o tecla T). Pasa por las salas.',
+         'Avisa por difusión cada 11 minutos para pasar a la siguiente. Cuando falten 6 minutos: revisión cruzada con los tres criterios de la rúbrica.',
          'Lo que no alcancen a terminar se termina y se sube durante la semana.')}
 </section>'''
 
@@ -235,11 +235,36 @@ def gracias():
     return s
 
 
+def demo(mod):
+    """Antes de abrir las salas, el relator hace una entrega completa en vivo (3 minutos)."""
+    parte = B['s1'] if mod == 2 else B['s2']
+    cual = ('la del tema 1: un texto de tu semana', 'el texto de Camila al Sr. Vera') if mod == 2 else \
+           ('la del tema 1: una pregunta real de tu cargo', 'la pregunta de Rosa sobre la confirmación de horas')
+    return f'''<section class="slide" data-titulo="Demostración en vivo: módulo {mod}" data-parte="{parte}">
+  <header class="cab"><p class="kicker">Salas · Módulo {mod} · Antes de empezar · 3 minutos</p><h1>Así se hace una entrega, en vivo</h1><p class="lead">Miren conmigo {cual[0]}, de punta a punta.</p></header>
+  <div class="crece centro">
+  <div class="pipeline anim" style="--d:1">
+    <div class="pipe-paso"><span class="pipe-ico">{ico('pen-line')}</span><p class="pipe-t">1 · Abre la plantilla</p><p class="pipe-d">Elige tu entrega en la página de plantillas</p></div>
+    <div class="flecha" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico">{ico('eye')}</span><p class="pipe-t">2 · Mira el ejemplo</p><p class="pipe-d">Cada campo trae uno; si no tienes caso, usa los datos de prueba</p></div>
+    <div class="flecha" style="--d:1" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico">{ico('copy')}</span><p class="pipe-t">3 · Copia el prompt</p><p class="pipe-d">«Copiar y abrir Gemini», y cambia los [corchetes] por tu caso</p></div>
+    <div class="flecha" style="--d:2" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso final"><span class="pipe-ico">{ico('upload')}</span><p class="pipe-t">4 · Revisa y sube</p><p class="pipe-d">Con la rúbrica; descarga en Word o PDF y súbela en su tema</p></div>
+  </div>
+  <div class="banda anim" style="--d:2"><span class="ico-b">🔗</span><p><b>Las entregas se encadenan:</b> {'el texto del tema 1 sirve de partida para la plantilla del tema 2.' if mod == 2 else 'la pregunta y las fuentes del tema 1 pasan solas al tema 2, y la síntesis, al informe del tema 3.'}</p></div>
+  </div>
+  {notas(f'Comparte pantalla y hazlo de verdad, en 3 minutos: abre plantillas/entrega-m{mod}-1.html, muestra el ejemplo en gris de un campo, abre «Datos de prueba», usa «Copiar y abrir Gemini» con {cual[1]} (datos ficticios), pega la respuesta, revisa con los tres criterios y descarga el Word.',
+         'Muestra también el botón «Traer de la entrega anterior» en la plantilla del tema 2: funciona en el mismo navegador.',
+         'Después vienen los hacks de este módulo (un minuto cada uno, para usarlos en la sala) y se abren las salas.')}
+</section>'''
+
+
 def salas(mod):
     base = [portadilla_salas(mod)]
     if mod == 2:
         base.append(roles())
-    return base + [mision(mod), plantillas(mod), donde_se_suben(mod), a_trabajar(mod)]
+    return base + [mision(mod), demo(mod), plantillas(mod), donde_se_suben(mod), a_trabajar(mod)]
 
 
 def bloque_salas1():

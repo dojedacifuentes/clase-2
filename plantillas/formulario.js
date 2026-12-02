@@ -16,6 +16,13 @@
 
   var esPlanilla = entrega.formato === 'planilla';
   var cierre = entrega.cierre || {};
+  var AY = (window.AYUDAS || {})[id] || {};   // ejemplo, pasos con prompts, kit de práctica y encadenamiento (ayudas.js)
+  var EJ = AY.ejemplo || {};
+  var HERRAMIENTAS = {
+    gemini: { nombre: 'Gemini', url: 'https://gemini.google.com/app' },
+    perplexity: { nombre: 'Perplexity', url: 'https://www.perplexity.ai/' },
+    notebook: { nombre: 'Gemini Notebook', url: 'https://notebooklm.google.com/' }
+  };
   var CLAVE = 'plantillas-taller2-entrega-' + id;
   var CLAVE_PERSONA = 'plantillas-taller2-persona';
   var SVG = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" ' +
@@ -61,6 +68,96 @@
       esPlanilla ? ' para completarla en Excel o en Hojas de cálculo de Google.' : ' para completarla en Word o Google Docs.'
     ])
   ]));
+
+  /* ---------- Ejemplo, vaciar y traer de la entrega anterior ---------- */
+  var avisoArriba = h('p', { class: 'aviso-arriba', id: 'aviso-arriba', role: 'status', 'aria-live': 'polite' });
+  var botonCargar = h('button', { type: 'button', class: 'btn sec', id: 'cargar-ejemplo', text: 'Cargar ejemplo para editar' });
+  var botonVaciar = h('button', { type: 'button', class: 'btn-borrar', id: 'vaciar', text: 'Vaciar los campos' });
+  var botonTraer = AY.traer ? h('button', { type: 'button', class: 'btn sec', id: 'traer', text: AY.traer.texto }) : null;
+  if (AY.quien) {
+    main.appendChild(h('section', { class: 'ayuda-ejemplo', 'aria-label': 'Ejemplo y atajos' }, [
+      h('p', {}, ['En gris ves un ejemplo de ', h('b', { text: AY.quien }), ', ficticio. Cárgalo si quieres partir de él y ' +
+        'cámbialo por tu propio caso.']),
+      h('div', { class: 'botones' }, [botonCargar, botonTraer, botonVaciar]),
+      avisoArriba
+    ]));
+  }
+
+  /* ---------- Paso a paso, con los prompts listos ---------- */
+  function decir(el, texto, esError) {
+    el.textContent = '';
+    el.classList.toggle('alerta', !!esError);
+    setTimeout(function () { el.textContent = texto; }, 60);
+  }
+  if (AY.pasos) {
+    main.appendChild(h('section', { class: 'paso-a-paso', 'aria-labelledby': 'titulo-pasos' }, [
+      h('h2', { id: 'titulo-pasos', text: 'Cómo la haces, paso a paso' }),
+      h('ol', { class: 'pasos' }, AY.pasos.map(function (p, k) {
+        var partes = [h('p', { text: p.texto })];
+        if (p.prompt) {
+          var hta = HERRAMIENTAS[p.abrir || 'gemini'];
+          var aviso = h('p', { class: 'aviso-prompt', role: 'status', 'aria-live': 'polite' });
+          var boton = h('button', { type: 'button', class: 'btn sec btn-copiar', id: 'prompt-' + (k + 1) },
+            [h('span', { text: 'Copiar y abrir ' + hta.nombre })]);
+          boton.addEventListener('click', function () {
+            var hecho = alPortapapeles(p.prompt);
+            window.open(hta.url, '_blank', 'noopener');
+            hecho.then(function () {
+              decir(aviso, 'Copiado. Pégalo en ' + hta.nombre + ' (Ctrl + V) y cambia lo que está entre [corchetes] por tu caso.');
+            }, function () {
+              decir(aviso, 'No se pudo copiar: selecciona el texto del recuadro y cópialo con Ctrl + C.', true);
+            });
+          });
+          partes.push(h('div', { class: 'prompt' }, [
+            h('p', { class: 'prompt-rotulo', text: 'Prompt sugerido' }),
+            h('pre', { class: 'prompt-texto', tabindex: '0', text: p.prompt }),
+            h('div', { class: 'botones' }, [boton]),
+            aviso
+          ]));
+        }
+        return h('li', {}, [h('div', {}, partes)]);
+      }))
+    ]));
+  }
+
+  /* ---------- Datos de prueba para practicar ---------- */
+  if (AY.kit) {
+    var kit = AY.kit, dentro = [h('p', { class: 'kit-rotulo', text: window.AYUDAS.KIT })];
+    if (kit.intro) dentro.push(h('p', { text: kit.intro }));
+    (kit.bloques || []).forEach(function (b) {
+      dentro.push(h('div', { class: 'kit-bloque' }, [h('h3', { text: b.titulo }), h('p', { class: 'kit-texto', text: b.texto }),
+        b.enlace ? h('p', {}, [h('a', { href: b.enlace, target: '_blank', rel: 'noopener', text: b.enlace })]) : null]));
+    });
+    if (kit.tabla) {
+      dentro.push(h('div', { class: 'kit-tabla' }, [h('table', {}, [
+        h('thead', {}, [h('tr', {}, kit.tabla.encabezados.map(function (t) { return h('th', { scope: 'col', text: t }); }))]),
+        h('tbody', {}, kit.tabla.filas.map(function (f) {
+          return h('tr', {}, f.map(function (t) { return h('td', { text: t }); }));
+        }))
+      ])]));
+    }
+    if (kit.planilla) {
+      var botonPractica = h('button', { type: 'button', class: 'btn sec', id: 'bajar-practica', icono: ICONO_BAJAR },
+        [h('span', { text: 'Descargar la planilla de práctica, ya llena (Excel)' })]);
+      var avisoKit = h('p', { class: 'aviso-prompt', role: 'status', 'aria-live': 'polite' });
+      botonPractica.addEventListener('click', function () {
+        var vals = { pregunta: kit.planilla.pregunta };
+        kit.tabla.encabezados.forEach(function (t, j) { vals['tabla-prueba.h.' + j] = t; });
+        kit.tabla.filas.forEach(function (f, k) { f.forEach(function (t, j) { vals['tabla-prueba.' + k + '.' + j] = t; }); });
+        try {
+          descargar(X.crear(entrega, vals), kit.planilla.archivo, X.TIPO);
+          decir(avisoKit, 'Listo: se descargó ' + kit.planilla.archivo + '. Practica ahí; para tu entrega, usa la planilla de abajo con tu propio caso.');
+        } catch (e) {
+          if (window.console) console.error(e);
+          decir(avisoKit, 'No se pudo crear la planilla. Prueba con otro navegador.', true);
+        }
+      });
+      dentro.push(h('div', { class: 'botones' }, [botonPractica]), avisoKit);
+    }
+    main.appendChild(h('details', { class: 'kit', id: 'kit' }, [
+      h('summary', { text: '¿No tienes un caso a mano? Usa estos datos de prueba' }), h('div', { class: 'kit-cuerpo' }, dentro)
+    ]));
+  }
 
   /* ---------- Formulario ---------- */
   var form = h('form', { class: 'formulario', id: 'formulario', novalidate: true, autocomplete: 'off',
@@ -114,7 +211,7 @@
       if (parte.nota) bloque.appendChild(h('p', { class: 'nota', id: idNota, text: parte.nota }));
       bloque.appendChild(areaTexto(parte.id, filasDe(parte.alto), {
         'aria-describedby': idNota,
-        placeholder: lineasGuia(parte.guia),
+        placeholder: EJ[parte.id] || lineasGuia(parte.guia),   // el ejemplo en gris; nunca va al archivo
         spellcheck: parte.comoTexto ? 'false' : 'true',
         class: parte.comoTexto ? 'mono' : null
       }));
@@ -185,9 +282,9 @@
               .concat(col.opciones.map(function (o) { return h('option', { value: o, text: o }); })));
           } else {
             // En una fila opcional sin columna de rótulo, el primer recuadro lo dice (en el celular lo dice la tarjeta)
-            var guia = col.guia ? lineasGuia(col.guia) : (fila.opcional && !conRotulo && col.prefijo ? 'Opcional' : null);
+            var guia = EJ[clave] || (col.guia ? lineasGuia(col.guia) : (fila.opcional && !conRotulo && col.prefijo ? 'Opcional' : null));
             control = areaTexto(clave, filasDe(fila.alto || parte.alto), col.enlace ? {
-              spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off', placeholder: 'https://…'
+              spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off', placeholder: EJ[clave] || 'https://…'
             } : { placeholder: guia });
           }
           tr.appendChild(h('td', {}, [etiqueta, control]));
@@ -297,7 +394,11 @@
   /* Los recuadros crecen con el texto, como en Word */
   function ajustar(t) {
     t.style.height = 'auto';
+    // Vacío, el recuadro mide lo que su ejemplo en gris, para que se lea entero
+    var vacio = !t.value && t.placeholder;
+    if (vacio) t.value = t.placeholder;
     t.style.height = (t.scrollHeight + t.offsetHeight - t.clientHeight) + 'px';
+    if (vacio) t.value = '';
   }
   function ajustarTodo() { areas.forEach(ajustar); }
   areas.forEach(function (t) { t.classList.add('crece'); });
@@ -404,7 +505,13 @@
       if (extension === 'xlsx') descargar(X.crear(entrega, c), nombre, X.TIPO);
       else if (extension === 'docx') descargar(W.crear(D.construir(entrega, c)), nombre, W.TIPO);
       else descargar(F.crear(D.construir(entrega, c)), nombre, F.TIPO);
-      anunciar('Listo: se descargó ' + nombre + '. Búscalo en la carpeta de descargas.');
+      var iguales = camposComoEjemplo();
+      if (iguales) {
+        anunciar('Se descargó ' + nombre + ', pero ' + (iguales === 1 ? 'un campo sigue' : iguales + ' campos siguen') +
+          ' igual al ejemplo. Reemplaza el ejemplo por tu propio caso antes de subirlo.', true);
+      } else {
+        anunciar('Listo: se descargó ' + nombre + '. Búscalo en la carpeta de descargas.');
+      }
     } catch (e) {
       if (window.console) console.error(e);
       anunciar('No se pudo crear el archivo. Prueba con otro navegador o usa la ' +
@@ -414,6 +521,59 @@
   if (botonWord) botonWord.addEventListener('click', function () { bajar('docx'); });
   if (botonPdf) botonPdf.addEventListener('click', function () { bajar('pdf'); });
   if (botonXlsx) botonXlsx.addEventListener('click', function () { bajar('xlsx'); });
+
+  /* ---------- Ejemplo: cargar, vaciar y avisar si quedó igual ---------- */
+  function propios() { return campos.filter(function (el) { var k = el.getAttribute('data-clave'); return k !== 'nombre' && k !== 'cargo'; }); }
+  function hayTexto() { return propios().some(function (el) { return el.value.trim(); }); }
+  function camposComoEjemplo() {
+    return propios().filter(function (el) {
+      var ej = EJ[el.getAttribute('data-clave')];
+      return ej && D.limpio(el.value) === D.limpio(ej);
+    }).length;
+  }
+  function trasCambio() { ajustarTodo(); guardar(); actualizarPaginas(); }
+  botonCargar.addEventListener('click', function () {
+    if (hayTexto() && !window.confirm('Cargar el ejemplo reemplaza lo que ya escribiste en esta entrega. ¿Seguir?')) return;
+    propios().forEach(function (el) {
+      var ej = EJ[el.getAttribute('data-clave')];
+      el.value = ej || '';
+    });
+    trasCambio();
+    decir(avisoArriba, 'Cargaste el ejemplo de ' + AY.quien + '. Cámbialo por tu propio caso: si queda igual, te avisaremos al descargar.');
+  });
+  botonVaciar.addEventListener('click', function () {
+    if (!hayTexto()) { decir(avisoArriba, 'Los campos ya están vacíos.'); return; }
+    if (!window.confirm('¿Vaciar todos los campos de esta entrega? Tu nombre y tu cargo se mantienen.')) return;
+    propios().forEach(function (el) { el.value = ''; });
+    trasCambio();
+    decir(avisoArriba, 'Vaciaste los campos de esta entrega.');
+  });
+
+  /* ---------- Traer lo guardado de la entrega anterior (mismo navegador) ---------- */
+  if (botonTraer) {
+    botonTraer.addEventListener('click', function () {
+      var t = AY.traer, origen = P.entregas.filter(function (e) { return e.id === t.desde; })[0];
+      var nombreOrigen = 'la entrega del tema ' + origen.tema + ' («' + origen.titulo + '»)';
+      var guardadoOrigen = leerJSON('plantillas-taller2-entrega-' + t.desde);
+      var nuevos = guardadoOrigen && guardadoOrigen.campos ? t.armar(guardadoOrigen.campos) : null;
+      if (!nuevos) {
+        decir(avisoArriba, 'En este navegador no hay nada guardado de ' + nombreOrigen + ' para traer (' + t.falta + '). ' +
+          'Complétala primero en este mismo navegador, desde «Todas las entregas», o escribe aquí directamente.', true);
+        return;
+      }
+      var pisa = Object.keys(nuevos).some(function (k) {
+        var el = document.getElementById(idDe(k));
+        return el && el.value.trim();
+      });
+      if (pisa && !window.confirm('Algunos campos ya tienen texto y se van a reemplazar con lo de ' + nombreOrigen + '. ¿Seguir?')) return;
+      Object.keys(nuevos).forEach(function (k) {
+        var el = document.getElementById(idDe(k));
+        if (el) el.value = nuevos[k];
+      });
+      trasCambio();
+      decir(avisoArriba, 'Trajiste ' + t.falta + ' de ' + nombreOrigen + '.' + (t.despues ? ' ' + t.despues : ' Revísalo y ajústalo a esta entrega.'));
+    });
+  }
 
   /* ---------- Copiar partes para pegarlas en las láminas ---------- */
   function textoParaCopiar(c) {

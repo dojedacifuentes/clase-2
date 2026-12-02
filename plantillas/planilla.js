@@ -72,9 +72,10 @@
         var nota = frase(parte.nota) + ' Tus columnas van en la fila ' + enc + ' y tus datos, de la fila ' +
           (enc + 1) + ' a la ' + (enc + parte.filas) + '.';
         franja(r, 'A', 'F', S.nota, nota); alto(r, altoTexto(nota, 118, 12, 14)); r++;
-        COLS.forEach(function (c) { celda(r, c, S.encabezado, ''); }); alto(r, 20); r++;
+        // En blanco, salvo la planilla de práctica: encabezados en «id.h.columna» y datos en «id.fila.columna»
+        COLS.forEach(function (c, j) { celda(r, c, S.encabezado, v(parte.id + '.h.' + j)); }); alto(r, 20); r++;
         for (var k = 0; k < parte.filas; k++) {
-          COLS.forEach(function (c) { celda(r, c, S.celda, ''); }); alto(r, 18); r++;
+          COLS.forEach(function (c, j) { celda(r, c, S.celda, v(parte.id + '.' + k + '.' + j)); }); alto(r, 18); r++;
         }
         info.tabla = { encabezado: enc, desde: enc + 1, hasta: enc + parte.filas };
         r++;
@@ -125,6 +126,7 @@
 
   /* ---------- XML de Excel ---------- */
   var esc = W.esc;
+  var NUMERO = /^-?\d+(\.\d+)?$/;   // en la tabla de prueba, un monto queda como número para que la fórmula lo sume
 
   function fuente(o) {
     return '<font>' + (o.b ? '<b/>' : '') + (o.i ? '<i/>' : '') + '<sz val="' + o.sz + '"/>' +
@@ -200,8 +202,9 @@
       COLS.forEach(function (c) {
         var cel = f.celdas[c];
         if (!cel) return;
-        x += cel.texto ? '<c r="' + c + n + '" s="' + cel.s + '" t="s"><v>' + textos.indice(cel.texto) + '</v></c>'
-          : '<c r="' + c + n + '" s="' + cel.s + '"/>';
+        if (!cel.texto) x += '<c r="' + c + n + '" s="' + cel.s + '"/>';
+        else if (cel.s === S.celda && NUMERO.test(cel.texto)) x += '<c r="' + c + n + '" s="' + cel.s + '"><v>' + cel.texto + '</v></c>';
+        else x += '<c r="' + c + n + '" s="' + cel.s + '" t="s"><v>' + textos.indice(cel.texto) + '</v></c>';
       });
       x += '</row>';
     });

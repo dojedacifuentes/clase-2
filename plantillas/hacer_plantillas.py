@@ -85,6 +85,8 @@ ENTREGAS = [
         'bajada': 'Tu plantilla para un texto que repites en tu trabajo, en versión 1 y versión 2, con 2 técnicas '
                   'marcadas (ejemplos, restricciones o encadenamiento de pasos), y el texto que generó cada versión.',
         'partes': [
+            {'tipo': 'caja', 'id': 'texto-base', 'alto': 1.6, 'soloEnLinea': True, 'titulo': 'El texto que repites',
+             'nota': 'tu punto de partida: qué texto es y a quién va; sobre él armas tu plantilla'},
             {'tipo': 'caja', 'id': 'version-1', 'alto': 4.6, 'guia': GUIA_PLANTILLA, 'titulo': 'Plantilla · versión 1',
              'nota': 'secciones separadas, corchetes en lo que cambia y el nombre de cada técnica donde la usaste'},
             {'tipo': 'caja', 'id': 'texto-1', 'alto': 3.7, 'titulo': 'Texto que generó la versión 1',
@@ -196,6 +198,8 @@ ENTREGAS = [
         'bajada': 'Una tabla con 3 fuentes sobre un tema de tu trabajo, evaluadas por autoría, fecha y respaldo, y '
                   'una síntesis de 5 a 8 líneas solo con lo que quedó respaldado.',
         'partes': [
+            {'tipo': 'caja', 'id': 'pregunta', 'alto': 1, 'soloEnLinea': True, 'titulo': 'La pregunta que contrastas',
+             'nota': 'un tema o problema de tu trabajo; te ayuda a enfocar la síntesis'},
             {'tipo': 'tabla', 'id': 'fuentes', 'alto': 3, 'titulo': 'Tres fuentes evaluadas',
              'nota': 'en cada aspecto, el dato y tu juicio; la confiabilidad debe calzar con lo que anotaste',
              'columnas': [
@@ -502,12 +506,12 @@ def disenar_planilla(e, valores=None):
             nota = (frase(parte['nota']) + f' Tus columnas van en la fila {enc} y tus datos, de la fila {enc + 1} '
                     f"a la {enc + parte['filas']}.")
             franja(r, 'A', 'F', S['nota'], nota); poner_alto(r, alto_texto(nota, 118, 12, 14)); r += 1
-            for c in COLS:
-                celda(r, c, S['encabezado'])
+            for j, c in enumerate(COLS):
+                celda(r, c, S['encabezado'], v(f"{parte['id']}.h.{j}"))
             poner_alto(r, 20); r += 1
-            for _ in range(parte['filas']):
-                for c in COLS:
-                    celda(r, c, S['celda'])
+            for k in range(parte['filas']):
+                for j, c in enumerate(COLS):
+                    celda(r, c, S['celda'], v(f"{parte['id']}.{k}.{j}"))
                 poner_alto(r, 18); r += 1
             info['tabla'] = {'encabezado': enc, 'desde': enc + 1, 'hasta': enc + parte['filas']}
             r += 1
@@ -671,10 +675,12 @@ def hoja_xml(d, indice):
             cel = f['celdas'].get(c)
             if not cel:
                 continue
-            if cel['texto']:
-                x += f'<c r="{c}{n}" s="{cel["s"]}" t="s"><v>{indice(cel["texto"])}</v></c>'
-            else:
+            if not cel['texto']:
                 x += f'<c r="{c}{n}" s="{cel["s"]}"/>'
+            elif cel['s'] == S['celda'] and re.fullmatch(r'-?\d+(\.\d+)?', cel['texto']):
+                x += f'<c r="{c}{n}" s="{cel["s"]}"><v>{cel["texto"]}</v></c>'   # monto de la tabla de prueba: número
+            else:
+                x += f'<c r="{c}{n}" s="{cel["s"]}" t="s"><v>{indice(cel["texto"])}</v></c>'
         x += '</row>'
     x += '</sheetData>'
     if d['combinadas']:

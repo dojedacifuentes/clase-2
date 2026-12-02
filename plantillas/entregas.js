@@ -104,6 +104,8 @@
         bajada: 'Tu plantilla para un texto que repites en tu trabajo, en versión 1 y versión 2, con 2 técnicas ' +
           'marcadas (ejemplos, restricciones o encadenamiento de pasos), y el texto que generó cada versión.',
         partes: [
+          { tipo: 'caja', id: 'texto-base', alto: 1.6, soloEnLinea: true, titulo: 'El texto que repites',
+            nota: 'tu punto de partida: qué texto es y a quién va; sobre él armas tu plantilla' },
           { tipo: 'caja', id: 'version-1', alto: 4.6, guia: GUIA_PLANTILLA, titulo: 'Plantilla · versión 1',
             nota: 'secciones separadas, corchetes en lo que cambia y el nombre de cada técnica donde la usaste' },
           { tipo: 'caja', id: 'texto-1', alto: 3.7, titulo: 'Texto que generó la versión 1',
@@ -248,6 +250,8 @@
         bajada: 'Una tabla con 3 fuentes sobre un tema de tu trabajo, evaluadas por autoría, fecha y respaldo, y ' +
           'una síntesis de 5 a 8 líneas solo con lo que quedó respaldado.',
         partes: [
+          { tipo: 'caja', id: 'pregunta', alto: 1, soloEnLinea: true, titulo: 'La pregunta que contrastas',
+            nota: 'un tema o problema de tu trabajo; te ayuda a enfocar la síntesis' },
           { tipo: 'tabla', id: 'fuentes', alto: 3, titulo: 'Tres fuentes evaluadas',
             nota: 'en cada aspecto, el dato y tu juicio; la confiabilidad debe calzar con lo que anotaste',
             columnas: [

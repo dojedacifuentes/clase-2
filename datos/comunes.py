@@ -36,21 +36,21 @@ B = {
 }
 
 PLAN = [
-    {"bloque": B['ap'], "min": 15},
-    {"bloque": B['m2t1'], "min": 13, "corto": "M2 · Tema 1"},
-    {"bloque": B['m2t2'], "min": 13, "color": "p2", "corto": "M2 · Tema 2"},
-    {"bloque": B['m2t3'], "min": 12, "color": "p4", "corto": "M2 · Tema 3"},
-    {"bloque": B['m2t4'], "min": 12, "color": "p2", "corto": "M2 · Tema 4"},
-    {"bloque": B['s1'], "min": 40, "color": "p3", "tipo": "actividad", "corto": "Salas 1"},
-    {"bloque": B['p1'], "min": 10, "color": "p3", "corto": "Plenaria"},
+    {"bloque": B['ap'], "min": 10},
+    {"bloque": B['m2t1'], "min": 10, "corto": "M2 · Tema 1"},
+    {"bloque": B['m2t2'], "min": 10, "color": "p2", "corto": "M2 · Tema 2"},
+    {"bloque": B['m2t3'], "min": 10, "color": "p4", "corto": "M2 · Tema 3"},
+    {"bloque": B['m2t4'], "min": 10, "color": "p2", "corto": "M2 · Tema 4"},
+    {"bloque": B['s1'], "min": 60, "color": "p3", "tipo": "actividad", "corto": "Salas 1"},
+    {"bloque": B['p1'], "min": 5, "color": "p3", "corto": "Plenaria"},
     {"bloque": B['rec'], "min": 15, "tipo": "receso", "corto": "Receso"},
-    {"bloque": B['m3t1'], "min": 13, "corto": "M3 · Tema 1"},
-    {"bloque": B['m3t2'], "min": 13, "color": "p2", "corto": "M3 · Tema 2"},
-    {"bloque": B['m3t3'], "min": 12, "color": "p4", "corto": "M3 · Tema 3"},
-    {"bloque": B['m3t4'], "min": 12, "color": "p2", "corto": "M3 · Tema 4"},
-    {"bloque": B['s2'], "min": 40, "color": "p3", "tipo": "actividad", "corto": "Salas 2"},
-    {"bloque": B['p2'], "min": 10, "color": "p3", "corto": "Plenaria"},
-    {"bloque": B['ci'], "min": 10},
+    {"bloque": B['m3t1'], "min": 10, "corto": "M3 · Tema 1"},
+    {"bloque": B['m3t2'], "min": 10, "color": "p2", "corto": "M3 · Tema 2"},
+    {"bloque": B['m3t3'], "min": 10, "color": "p4", "corto": "M3 · Tema 3"},
+    {"bloque": B['m3t4'], "min": 10, "color": "p2", "corto": "M3 · Tema 4"},
+    {"bloque": B['s2'], "min": 60, "color": "p3", "tipo": "actividad", "corto": "Salas 2"},
+    {"bloque": B['p2'], "min": 5, "color": "p3", "corto": "Plenaria"},
+    {"bloque": B['ci'], "min": 5},
 ]
 
 # Las ocho entregas del día: (módulo, tema, nombre del tema, nombre de la práctica evaluada en el aula)

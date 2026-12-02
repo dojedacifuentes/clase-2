@@ -172,9 +172,11 @@ TOTAL = len(HACKS)
 NUMERO = {7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez'}
 
 
-def hack(n):
+def hack(n, parte=None):
+    """El hack n. parte: el bloque del plan donde se muestra (por defecto, el de su tema)."""
     h = HACKS[n - 1]
-    return _hack(h[0], B[h[1]], f'Hack {h[0]}: {h[2]}', h[3], h[4], h[5], h[6], h[7], notas(*h[8]), h[11])
+    nts = notas(*h[8], 'Se muestra al abrir la sala, en un minuto: es para usarlo en la entrega de su tema.') if parte else notas(*h[8])
+    return _hack(h[0], parte or B[h[1]], f'Hack {h[0]}: {h[2]}', h[3], h[4], h[5], h[6], h[7], nts, h[11])
 
 
 def hacks_de(bloque):

@@ -29,6 +29,8 @@ DESCARTAR = {
     'Entregas del módulo 2', 'Entregas del módulo 3', 'Cómo trabajan en la sala',
     '¿Dónde se suben las entregas del módulo 2?', '¿Dónde se suben las entregas del módulo 3?',
     'Con la rúbrica: módulo 2', 'Con la rúbrica: módulo 3', 'Lo que queda de los módulos 2 y 3',
+    # Cierre de 5 minutos (02-12): la fecha del taller 3 pasa al encargo
+    'La próxima clase',
 }
 
 PREGUNTA = {
@@ -42,16 +44,11 @@ PREGUNTA = {
     'Análisis crítico y privacidad': '¿Qué nunca pegarías en un chat de IA?',
 }
 
-# Los hacks van después de la entrega de su tema
+# Con salas de una hora (02-12-2026), los hacks de cada módulo se muestran al abrir su sala, después de la
+# demostración en vivo: cada persona los usa en sus entregas. Los temas quedan en 10 minutos.
 DESPUES_DE = {
-    'Tu entrega: Un texto de tu semana, revisado antes de enviarlo': 'm2t1',
-    'Tu entrega: Tu plantilla, versión 1 y versión 2': 'm2t2',
-    'Tu entrega: Depura una presentación de tu trabajo': 'm2t3',
-    'Tu entrega: Una fórmula para tu planilla, comprobada': 'm2t4',
-    'Tu entrega: Una pregunta real de tu cargo': 'm3t1',
-    'Tu entrega: Contrasta lo que levantaste en tu trabajo': 'm3t2',
-    'Tu entrega: Un informe breve para tu jefatura': 'm3t3',
-    'Tu entrega: El mapa de la información de tu cargo': 'm3t4',
+    'Demostración en vivo: módulo 2': ('m2', 's1'),
+    'Demostración en vivo: módulo 3': ('m3', 's2'),
     'Lo que nos llevamos': 'resumen',
 }
 
@@ -61,7 +58,8 @@ def _despues(t):
     if clave == 'resumen':
         return [l_hacks.resumen()]
     from comunes import B
-    return l_hacks.hacks_de(B[clave])
+    mod, sala = clave
+    return [l_hacks.hack(h[0], parte=B[sala]) for h in l_hacks.HACKS if h[1].startswith(mod)]
 
 
 def titulo(s):
@@ -83,6 +81,8 @@ def _portadilla(s):
 
 def _ajustes(s):
     t = titulo(s)
+    if t == 'Lo que nos llevamos':
+        s = s.replace('El taller 3 parte con esta pregunta:', 'El taller 3 (lunes 14 de diciembre, 18:00, módulos 4 y 5) parte con esta pregunta:', 1)
     if t == 'Hoy te llevas ocho entregas':
         s = re.sub(r'<div class="banda anim" style="--d:9">.*?</div>',
                    '<div class="banda anim" style="--d:9"><span class="ico-b">📌</span><p><b>Las reglas de siempre:</b> PDF o Word (la planilla, .xlsx o enlace) · solo datos inventados · se aprueba con 60 puntos y tienes un reenvío.</p></div>',

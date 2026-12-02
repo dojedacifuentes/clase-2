@@ -146,20 +146,20 @@ def ruta():
       <span class="punto" aria-hidden="true"></span>
       <p class="est-parte">Apertura</p>
       <h3>Bienvenida</h3>
-      <p class="est-min">{ico('clock')}<span data-min="Apertura">15 min</span></p>
+      <p class="est-min">{ico('clock')}<span data-min="Apertura">10 min</span></p>
       <ol class="est-lista"><li>El encargo y las reglas</li></ol>
     </article>
     <article class="estacion c2 anim" style="--d:2">
       <span class="punto" aria-hidden="true"></span>
       <p class="est-parte">Primera parte</p>
       <h3>Módulo 2</h3>
-      <p class="est-min">{ico('clock')}<span data-min="{m2}">100 min</span></p>
+      <p class="est-min">{ico('clock')}<span data-min="{m2}">105 min</span></p>
       <ol class="est-lista" style="--ini:1">
         <li>Redacción y comunicación</li>
         <li>Prompting avanzado</li>
         <li>Presentaciones</li>
         <li>Planillas de cálculo</li>
-        <li>Salas y plenaria</li>
+        <li>Una hora de sala y plenaria</li>
       </ol>
     </article>
     <article class="estacion pausa anim" style="--d:3">
@@ -172,25 +172,25 @@ def ruta():
       <span class="punto" aria-hidden="true"></span>
       <p class="est-parte">Segunda parte</p>
       <h3>Módulo 3</h3>
-      <p class="est-min">{ico('clock')}<span data-min="{m3}">100 min</span></p>
+      <p class="est-min">{ico('clock')}<span data-min="{m3}">105 min</span></p>
       <ol class="est-lista" style="--ini:6">
         <li>Herramientas para investigar</li>
         <li>Validar y sintetizar</li>
         <li>Informe breve</li>
         <li>Análisis crítico y privacidad</li>
-        <li>Salas y plenaria</li>
+        <li>Una hora de sala y plenaria</li>
       </ol>
     </article>
     <article class="estacion c4 anim" style="--d:5">
       <span class="punto" aria-hidden="true"></span>
       <p class="est-parte">Cierre</p>
       <h3>Lo que sigue</h3>
-      <p class="est-min">{ico('clock')}<span data-min="Cierre">10 min</span></p>
+      <p class="est-min">{ico('clock')}<span data-min="Cierre">5 min</span></p>
       <ol class="est-lista" style="--ini:11"><li>Encargo y ticket de salida</li></ol>
     </article>
   </div>
   <div class="banda anim" style="--d:6"><span class="ico-b">🎈</span><p>Entremedio: preguntas al chat, votaciones contra el reloj y dos rondas de salas. ¡Ten el chat a mano!</p></div>
-  {notas('Recorre la ruta: 15 minutos de apertura; una primera parte de 100 con los cuatro temas del módulo 2, sus salas y la plenaria; receso a las 19:55; una segunda parte de 100 con el módulo 3, y 10 de cierre. Terminamos a las 22:00.')}
+  {notas('Recorre la ruta: 10 minutos de apertura; una primera parte de 105 (40 de temas del módulo 2, una hora de sala para sus cuatro entregas y 5 de plenaria); receso a las 19:55; una segunda parte igual con el módulo 3, y 5 de cierre. Terminamos a las 22:00. Cada sala dura una hora porque son cuatro entregas.')}
 </section>'''
 
 
