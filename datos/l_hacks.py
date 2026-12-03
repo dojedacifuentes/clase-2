@@ -1,170 +1,205 @@
 # -*- coding: utf-8 -*-
-"""Nueve hacks de IA para el trabajo, uno por aprendizaje esperado (dos en presentaciones), cada uno con su tip.
-Pedidos del 01-12-2026: «tips llamativos que puedan usar en su día a día», «agrega hack a todos, y tips», «agregar
-otro … función Canvas de Gemini» y «diseño más creativo, con imágenes no genéricas, screenshots reales».
+"""Ocho hacks de IA, uno por aprendizaje esperado: cada uno es el atajo a la entrega de su tema.
 
-Cada hack lleva un pantallazo real (cuenta del relator, 01-12-2026, recortado sin datos personales) o una foto de los
-clips de Flow del curso, en un marco inclinado. Van después de la entrega de su tema; al cierre, una lámina los reúne."""
+Pedidos del 02 y 03-12-2026: hacks menos aburridos, con herramientas variadas (Canvas, habilidades, Gemini Notebook,
+modo Tarea), «donde pongamos el prompt y el resultado en la presentación», con datos inventados y que el resultado
+sea un producto profesional que se pueda usar en el trabajo. El semáforo de privacidad pasó de quiz a planilla
+(«la idea es que no sea un quizz sino algo útil en el trabajo», 03-12).
+
+Cada lámina: para qué entrega sirve, el prompt (abreviado; el completo va en las notas) y el resultado real que dio la
+herramienta el 03-12-2026 en la cuenta del relator, recortado sin datos personales. El registro de cada prueba está en
+datos/capturas-hacks/resultados.md. Se muestran al abrir la sala de su módulo; al cierre, una lámina los reúne."""
 from comunes import B, notas, fuente
 
-TOTAL = 9
-
-# Ilustraciones hechas en HTML para la clase (datos ficticios), en vez de fotos de archivo
-_ONDA = ''.join(f'<span style="height:{h}px"></span>' for h in
-                [18, 34, 52, 70, 44, 26, 60, 84, 58, 36, 22, 48, 76, 90, 64, 40, 28, 54, 72, 46])
-ILUS = {
-    'foto-planilla': '''<div class="il">
-  <div class="il-papel" aria-hidden="true"><p class="il-t"><span>Producto</span><span>Cant.</span></p><p><span>Guantes</span><span>40</span></p><p><span>Casco</span><span>12</span></p><p><span>Cloro</span><span>24</span></p><p><span>Escobillón</span><span>10</span></p></div>
-  <div class="il-flecha" aria-hidden="true"><b>→</b>Gemini</div>
-  <div class="il-hoja" aria-hidden="true"><table><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td><b>Producto</b></td><td class="n"><b>Cant.</b></td></tr><tr><th>2</th><td>Guantes</td><td class="n">40</td></tr><tr><th>3</th><td>Casco</td><td class="n">12</td></tr><tr><th>4</th><td>Cloro</td><td class="n">24</td></tr><tr><th>5</th><td>Escobillón</td><td class="n">10</td></tr><tr class="tot"><th>6</th><td>A mano: 86 ✓</td><td class="n">86</td></tr></table></div>
-</div>''',
-    'documentos-audio': f'''<div class="il">
-  <div class="il-docs" aria-hidden="true"><p class="il-doc"><i></i><span>Guía de atención<small>PDF público</small></span></p><p class="il-doc"><i></i><span>Recomendaciones<small>Página web</small></span></p><p class="il-doc"><i></i><span>Instructivo<small>Documento de Google</small></span></p></div>
-  <div class="il-flecha" aria-hidden="true"><b>→</b>Cuaderno</div>
-  <div class="il-audio" aria-hidden="true"><div class="il-onda">{_ONDA}</div><div class="il-voces"><span>Voz 1</span><span>Voz 2</span></div><p class="il-play"><b>▶</b>Resumen en audio · en español</p></div>
-</div>''',
-}
+FECHA = '03-12-2026'
 
 
-def _visual(v):
-    """v = (tipo, archivo, dirección o pie, alt). tipo «cap» = pantallazo en marco de navegador; «foto» = foto."""
-    tipo, archivo, texto, alt = v
-    if tipo == 'ilus':
-        return f'<figure class="hk-visual hk-ilus anim" style="--d:2" role="img" aria-label="{alt}">{ILUS[archivo]}<figcaption>{texto}</figcaption></figure>'
-    if tipo == 'cap':
-        return (f'<figure class="hk-visual hk-cap anim" style="--d:2"><div class="hk-marco">'
-                f'<div class="hk-barra"><i></i><i></i><i></i><span>{texto}</span></div>'
-                f'<img src="img/{archivo}" alt="{alt}"></div>'
-                f'<figcaption><span class="hk-real">Pantallazo real</span> 01-12-2026 · datos de prueba</figcaption></figure>')
-    return (f'<figure class="hk-visual hk-foto anim" style="--d:2"><div class="hk-marco"><img src="img/{archivo}" alt="{alt}"></div>'
-            f'<figcaption>{texto}</figcaption></figure>')
+def _prompt(texto):
+    """El prompt en la lámina: los [corchetes] son lo que cada persona cambia."""
+    import re
+    return re.sub(r'\[([^\]]+)\]', r'<span class="hp-hueco">[\1]</span>', texto)
 
 
-def _hack(n, parte, titulo_corto, titulo, lead, pasos, tip, fte, nts, visual):
-    lis = ''.join(f'<li class="anim" style="--d:{k + 2}"><span class="hk-n">{k}</span><p><b>{h3}</b><span>{mono}</span></p></li>'
-                  for k, (h3, mono) in enumerate(pasos, 1))
-    return f'''<section class="slide hack hk-l" data-titulo="{titulo_corto}" data-parte="{parte}">
-  <div class="hk-grid">
-    <div class="hk-col">
-      <p class="kicker anim"><span class="hack-chip">⚡ Hack {n} de {TOTAL}</span> para usarlo mañana</p>
+def _hack(n, total, parte, h):
+    (_, _, corto, titulo, herramienta, ruta, entrega, prompt, ojo, fte, nts, _, _, visual) = h
+    archivo, barra, alt = visual
+    return f'''<section class="slide hack hp" data-titulo="Hack {n}: {corto}" data-parte="{parte}">
+  <div class="hp-grid">
+    <div class="hp-col">
+      <p class="kicker anim"><span class="hack-chip">⚡ Hack {n} de {total}</span> {herramienta}</p>
       <h1 class="anim" style="--d:1">{titulo}</h1>
-      <p class="hk-lead anim" style="--d:1">{lead}</p>
-      <ol class="hk-pasos">{lis}</ol>
-      <p class="hk-tip anim" style="--d:6"><span aria-hidden="true">💡</span><span><b>Tip:</b> {tip}</span></p>
+      <p class="hp-entrega anim" style="--d:2"><b>Para tu entrega:</b> {entrega}</p>
+      <div class="hp-prompt anim" style="--d:3">
+        <p class="hp-et"><span>El prompt</span><small>{ruta}</small></p>
+        <p class="hp-txt">{_prompt(prompt)}</p>
+      </div>
+      <p class="hk-tip anim" style="--d:5"><span aria-hidden="true">👀</span><span><b>Ojo:</b> {ojo}</span></p>
     </div>
-    {_visual(visual)}
+    <figure class="hk-visual hk-cap hp-res anim" style="--d:4"><div class="hk-marco">
+      <div class="hk-barra"><i></i><i></i><i></i><span>{barra}</span></div>
+      <img src="img/{archivo}" alt="{alt}"></div>
+      <figcaption><span class="hk-real">Resultado real</span> {FECHA} · datos ficticios</figcaption></figure>
   </div>
   {fuente(fte)}
   {nts}
 </section>'''
 
 
-# (bloque, título corto, título, lead, pasos, tip, fuente, notas, nombre corto, herramienta, visual)
+# (bloque, título corto, título, herramienta, ruta, para tu entrega, prompt, ojo, fuente, notas, nombre corto,
+#  herramienta corta, visual)
 HACKS = [
-    ('m2t1', 'dicta y que la IA lo ordene', 'Dicta tus notas y que la IA las ordene',
-     'Hablas más rápido de lo que escribes: deja que la IA ponga el orden.',
-     [('Abre un documento de Google', 'Herramientas → Escribir por voz (Ctrl + Mayús + S)'),
-      ('Di tus notas tal como salen', '«Reunión con el proveedor… quedamos en que…»'),
-      ('Pégalas en Gemini', '«Ordénalas como minuta: acuerdos, responsable y fecha.»')],
-     'termina el pedido con «Si falta algo, escribe [FALTA]»: así no completa con datos inventados.',
-     'Fuente: Google (s. f.), «Escribir y editar con la voz».',
-     ['En Google Docs: Herramientas → Escribir por voz (Ctrl + Mayús + S), en el navegador del computador. El pantallazo es real (01-12-2026). En Gemini también hay un botón de micrófono para dictar directo el pedido.',
-      'Hazlo en vivo: dicta notas desordenadas de una reunión ficticia, pégalas en Gemini y muestra cómo marca [FALTA]. El borrador lo hace la IA; la revisión, tú.',
-      'Pregunta al chat: ¿qué escribirías dictando en tu trabajo?'],
-     'Dicta y que la IA ordene', 'Docs + Gemini',
-     ('cap', 'cap-docs-voz.jpg', 'docs.google.com', 'Pantallazo real de Google Docs: menú Herramientas con la opción Escribir por voz')),
-    ('m2t2', 'tu propio asistente', 'Tu plantilla, convertida en tu propio asistente',
-     'Gemini puede guardar tus instrucciones: los Gems, que ahora se llaman «Habilidades».',
-     [('Crea una habilidad', 'En Gemini: Habilidades → Crear (antes, Gems → nuevo Gem)'),
-      ('Pega tu plantilla', 'Rol, restricciones y un ejemplo: tu versión 2 de la entrega'),
-      ('Úsala cada vez', 'Le das los datos y responde con tu formato, siempre igual')],
-     'antes de usarla en serio, pruébala con un caso difícil, como un cliente molesto o un dato que falta.',
-     'Fuente: Google (s. f.), «Get started with Gems in Gemini Apps».',
-     ['Real al 01-12-2026: Gemini avisa «Tus Gems ahora son habilidades» y los Gems se pueden ver hasta el 23-12-2026. El pantallazo es de la cuenta del relator (plan Pro); en una cuenta gratuita el nombre puede verse aún como Gems. Revísalo antes de la clase.',
-      'Muestra una preparada antes: «Correo de seguimiento de pago» con la plantilla del tema. Es la entrega del tema convertida en herramienta de todos los días.',
-      'Nada de datos reales en las instrucciones: lo que va ahí se usa en cada conversación.'],
-     'Tu propio asistente', 'Habilidades (Gems) de Gemini',
-     ('cap', 'cap-gemini-habilidades.jpg', 'gemini.google.com', 'Pantallazo real de Gemini: página Habilidades con el botón Crear')),
-    ('m2t3', 'una presentación con Canvas', 'Tu presentación, armada por Gemini en Canvas',
-     'Canvas es el espacio de trabajo de Gemini: le das tu brief y arma las láminas. Gratis.',
-     [('Elige Canvas', 'En Gemini: + → Más herramientas → Canvas'),
-      ('Pide la presentación', '«Crea una presentación de 6 láminas. Mensaje clave: … Audiencia: …»'),
-      ('Expórtala', 'Exportar → Presentaciones, PDF o PPTX, y ahí la depuras')],
-     'pídele que escriba [FALTA DATO] cuando le falte algo: en la prueba lo hizo con el responsable y la fecha.',
+    ('m2t1', 'notas a minuta y correo', 'De tus notas a la minuta y el correo, en un solo paso',
+     'Gemini · Canvas', '+ → Más herramientas → Canvas',
+     'la IA arma el borrador de tu texto; tú lo revisas antes de enviarlo.',
+     'Con mis notas de una reunión, crea un documento listo para enviar: 1) MINUTA con asistentes, temas, tabla de '
+     'acuerdos (acuerdo, responsable, fecha) y próxima revisión; 2) CORREO a [destinatario], de usted, máximo 120 '
+     'palabras, solo con sus acuerdos. Usa solo los datos de mis notas. MIS NOTAS: [pega tus notas]',
+     'armó la tabla con los 5 acuerdos, y el correo solo con los 3 del proveedor. Igual se revisa cada fecha y nombre.',
      'Fuente: Google (s. f.), «Create docs, apps & more with Canvas».',
-     ['Probado el 01-12-2026 con el brief ficticio de Andrés: Canvas armó «Propuesta de Reserva de 30 Cajas para Bodega» y escribió [FALTA DATO] en el responsable y la fecha. Ojo: pedimos 6 láminas y entregó 7. Eso es justo lo que se depura en la entrega.',
-      'Exportar ofrece Presentaciones (Google Slides), PDF y PPTX. Hazlo en vivo y muestra el menú.',
-      'Es el flujo de la entrega: mensaje y audiencia primero, la IA arma, tú depuras y anotas tres arreglos.'],
-     'Presentación en Canvas', 'Canvas de Gemini',
-     ('cap', 'cap-canvas-presentacion.jpg', 'gemini.google.com', 'Pantallazo real de Gemini Canvas: la presentación «Reserva de 30 Cajas» con [FALTA DATO] y el menú Exportar a Presentaciones, PDF o PPTX')),
-    ('m2t3', 'de esquema a láminas', 'De tu esquema a láminas, con Gamma',
-     'Gamma diseña láminas a partir de un texto; tú pones el mensaje y la depuración.',
-     [('Ten tu esquema listo', 'Mensaje clave y los seis títulos, ya revisados'),
-      ('Pégalo en Gamma', 'Crea desde un texto: cada título, una lámina'),
-      ('Depura y exporta', 'Quita el relleno, revisa cada cifra y exporta a PDF')],
-     'pégale el esquema ya depurado, no un pedido vago: el plan gratuito trae 400 créditos que no se recargan.',
-     'Fuente: Gamma (s. f.), «Planes y precios».',
-     ['Gamma Free: 400 créditos al registrarse, que no se recargan (ayuda de Gamma, revisada el 01-12-2026); exporta a PDF, PPTX y Google Slides, y las láminas llevan su marca.',
-      'Compáralo con Canvas: Gamma diseña más, pero gasta créditos; Canvas es parte de Gemini. Los dos piden lo mismo: llegar con el mensaje claro.'],
-     'Esquema a láminas', 'Gamma',
-     ('cap', 'cap-gamma.jpg', 'gamma.app', 'Pantallazo real de la portada de Gamma en español')),
-    ('m2t4', 'de la foto a la planilla', 'De la foto a la planilla',
-     'Una tabla impresa, una boleta o una pizarra: Gemini la pasa a columnas.',
-     [('Sácale una foto', 'Un listado o una tabla impresa, con datos de prueba'),
-      ('Súbela a Gemini', '«Pasa esta tabla a columnas para pegar en Hojas de cálculo. No agregues datos.»'),
-      ('Pégala y compruébala', 'Cuenta las filas y suma una columna a mano: ¿coincide?')],
-     'la IA lee imágenes, pero puede leer mal un número: compruébalo como en «El error que no avisa».',
-     'Fuente: Google (s. f.), «Usa las Apps con Gemini».',
-     ['Gemini acepta imágenes (+ → Subir archivos): con la foto de una tabla devuelve columnas listas para pegar en una planilla.',
-      'Hazlo en vivo con una lista escrita a mano con datos inventados. Si un 8 se leyó como 3, la suma lo delata.',
-      'Nunca con boletas, fichas o listados reales con nombres, RUT o montos.'],
-     'De la foto a la planilla', 'Gemini',
-     ('ilus', 'foto-planilla', 'Ejemplo ficticio: la lista a mano, en columnas, y la suma comprobada', 'Ilustración: una lista escrita a mano pasa por Gemini y queda como planilla, con la suma comprobada a mano')),
-    ('m3t1', 'tus documentos en un podcast', 'Tus documentos, convertidos en podcast',
-     'Un cuaderno de Gemini crea una conversación en audio sobre tus fuentes, en español.',
-     [('Arma un cuaderno', 'En Gemini: Cuadernos → Nuevo cuaderno; sube 2 o 3 fuentes públicas'),
-      ('Pide el resumen en audio', 'Dos voces conversan sobre tus fuentes; lo puedes descargar'),
-      ('Escúchalo y vuelve al texto', 'Camino a la casa; después toca las citas para comprobar')],
-     'solo documentos públicos o sin datos personales: nada interno de tu empresa.',
-     'Fuentes: Google (s. f.), «Generate Audio Overview in NotebookLM»; Google (s. f.), «Información sobre Gemini Notebook».',
-     ['Al 01-12-2026, los cuadernos (antes NotebookLM) aparecen dentro de Gemini, en la barra lateral: «Cuadernos → Nuevo cuaderno». En el cuaderno, la opción de resumen en audio genera una conversación entre dos voces sobre las fuentes, en español. Tarda unos minutos.',
-      'Muéstralo con un cuaderno preparado antes de la clase (dos guías públicas) y pon 30 segundos de audio.',
-      'Revisa los límites del plan gratuito antes de prometer cuántos al día.'],
-     'Tus documentos en podcast', 'Cuadernos de Gemini',
-     ('ilus', 'documentos-audio', 'Tres fuentes públicas, una conversación en audio', 'Ilustración: tres documentos entran a un cuaderno y salen como un resumen en audio de dos voces')),
-    ('m3t2', '¿quién está detrás de esta página?', '¿Quién está detrás de esta página?',
-     'Google te dice quién publica un sitio y desde cuándo, sin salir de la búsqueda.',
-     [('Busca en Google', 'El dato o el nombre del sitio que quieres revisar'),
-      ('Abre los tres puntos', '⋮ junto al resultado: «Más información sobre la fuente»'),
-      ('Juzga la fuente', 'Autoría, fecha y respaldo: ¿alta, media o baja?')],
-     'si no sabes quién publica una página, no la cites todavía: búscala por fuera, como en la lectura lateral.',
-     'Fuente: Google (s. f.), «Learn more about a web page».',
-     ['Pantallazo real (01-12-2026), búsqueda «ley 19628 bcn»: el panel dice «Más información sobre la fuente · BCN · Google indexó www.bcn.cl hace más de 10 años». Es lectura lateral en un clic.',
-      'Hazlo en vivo con un sitio conocido y uno desconocido, y pide al chat su juicio: alta, media o baja.'],
-     '¿Quién está detrás?', 'Google',
-     ('cap', 'cap-google-fuente.jpg', 'google.com/search', 'Pantallazo real de Google: panel «Más información sobre la fuente» del sitio de la BCN, indexado hace más de 10 años')),
-    ('m3t3', 'un informe con fuentes en minutos', 'Un informe con fuentes, en minutos',
-     'Deep Research de Gemini revisa muchas páginas y entrega un informe con sus fuentes.',
-     [('Actívalo', 'En Gemini: + → Más herramientas → Deep Research'),
-      ('Revisa el plan', 'Te muestra qué va a buscar: ajústalo antes de empezar'),
-      ('Úsalo como mapa', 'Abre las fuentes y cita las originales en tu informe')],
-     'no pegues el informe tal cual: revisar muchas páginas no es haberlas leído bien.',
-     'Fuente: Google (s. f.), «Use Deep Research in Gemini Apps».',
-     ['Ruta real al 01-12-2026: + → Más herramientas → Deep Research (en el mismo menú está Canvas). Sin plan pagado tiene un límite de uso. Sirve al comienzo, cuando no conoces el tema.',
-      'Muéstralo con un informe preparado antes (tarda varios minutos). Cada dato del informe se trata igual que cualquier respuesta: se abre la fuente y se comprueba.'],
-     'Informe con fuentes', 'Gemini Deep Research',
-     ('cap', 'cap-gemini-herramientas.jpg', 'gemini.google.com', 'Pantallazo real de Gemini: menú Más herramientas con Canvas y Deep Research')),
-    ('m3t4', 'el chat que no queda guardado', 'El chat que no queda guardado',
-     'La conversación temporal no aparece en tus recientes ni se usa para mejorar la IA de Google.',
-     [('Actívala', 'En Gemini: el botón «Activar conversación temporal», arriba a la derecha'),
-      ('Úsala para lo de paso', 'Se guarda 72 horas por seguridad y luego se borra'),
-      ('Y anonimiza igual', 'Nombres por roles: «Paciente A», «Cliente 1»')],
-     'aunque la conversación sea temporal, lo confidencial no se pega: la regla del tema sigue valiendo.',
-     'Fuente: Google (2026), «Centro de privacidad de las Apps con Gemini».',
-     ['Texto real de Gemini (01-12-2026): «Las conversaciones temporales no aparecen en las conversaciones recientes y no se usan para mejorar la IA de Google. Se almacenan durante 72 horas por motivos de seguridad».',
-      'Muéstralo en vivo y conecta con «Guardar actividad»: con ese ajuste encendido, revisores humanos pueden leer conversaciones para mejorar el servicio.'],
-     'El chat que no se guarda', 'Gemini',
-     ('cap', 'cap-gemini-temporal.jpg', 'gemini.google.com', 'Pantallazo real de Gemini: conversación temporal, «¿Solo estás de paso?»')),
+     ['Prueba real del 03-12-2026 (Gemini, modelo Neon, Canvas «Minuta de Reunión y Correo al Sr. Vera»). Notas ficticias: '
+      'reunión del jueves 19-11-2026 en la obra Edificio Mirador con Patricia Rojas, Hernán Vera (Aceros del Sur) y Camila Soto; '
+      'OC 4512 y 4530 atrasadas; despacho a las 8:00 desde el 23-11; calendario de diciembre hasta el 27-11; aviso con 48 h; '
+      'planilla antes del 24-11; Patricia informa a Luis Muñoz el 20-11; próxima revisión el 17-12.',
+      'Prompt completo: «Con mis notas de una reunión, crea un documento listo para enviar con dos partes. PARTE 1, MINUTA: '
+      'encabezado con empresa, fecha, hora, lugar y asistentes; temas tratados en 3 a 5 viñetas; una tabla de acuerdos '
+      '(acuerdo, responsable, fecha límite); y la próxima revisión. PARTE 2, CORREO al Sr. Vera: de usted, cordial, máximo '
+      '120 palabras, con asunto; agradece la reunión y confirma solo los acuerdos que le tocan a él o a su empresa. Firma: '
+      'Camila Soto, Asistente administrativa, Constructora Los Andes. Usa solo los datos de las notas, sin agregar nada. MIS NOTAS: …»',
+      'Muéstralo en vivo: Exportar lo deja en Documentos de Google. «Usa solo los datos de mis notas» es lo que evita que complete con inventos.'],
+     'Notas a minuta y correo', 'Gemini Canvas',
+     ('hk-minuta.jpg', 'gemini.google.com · Canvas', 'Resultado real en Gemini Canvas: la tabla de acuerdos de la minuta, con acuerdo, responsable y fecha límite')),
+
+    ('m2t2', 'tu plantilla como asistente', 'Tu plantilla, convertida en tu propio asistente',
+     'Gemini · Habilidades', 'Habilidades → Crear · se usa con @',
+     'tu plantilla versión 2 pasa a ser una habilidad que usas todos los días.',
+     'ROL: redactas respuestas para la recepción de [tu empresa]. TAREA: entrega solo el texto del correo, con asunto. '
+     'RESTRICCIONES: máximo 90 palabras; responde cada pregunta; si un dato no está abajo, di que lo consultarás. '
+     'EJEMPLOS: [2 respuestas buenas]. INFORMACIÓN: [horarios, teléfono, requisitos]',
+     'se usa en modo Tarea, no en Chat. Cuando le preguntaron por un ascensor, dato que no tenía, respondió «Consultaré…» en vez de inventar.',
+     'Fuente: Google (s. f.), «Get started with Gems in Gemini Apps».',
+     ['Prueba real del 03-12-2026: habilidad «respuestas-pacientes» del Centro Médico Los Aromos (centro ficticio). En modo Chat '
+      'la habilidad no funciona (Gemini responde que solo es un modelo de lenguaje); en modo Tarea aparece «Using skill: '
+      'respuestas-pacientes». Se invoca escribiendo @ y eligiendo la habilidad.',
+      'Consulta de prueba: Verónica Pizarro pregunta si hay ascensor para su mamá en silla de ruedas y si puede acompañarla al '
+      'examen del sábado. La información no decía nada del ascensor: la habilidad respondió que lo consultará y entregó solo lo '
+      'que sí estaba (horario de 8:00 a 10:30, ayuno, cédula y orden, dirección). Firma: Rosa, Recepción.',
+      'Es la entrega del tema 2 convertida en herramienta. Nada de datos reales en las instrucciones: se usan en cada conversación.'],
+     'Tu plantilla como asistente', 'Habilidades de Gemini',
+     ('hk-habilidad.jpg', 'gemini.google.com · modo Tarea', 'Resultado real de la habilidad respuestas-pacientes: la consulta de Verónica Pizarro y la respuesta con asunto, que dice que consultará lo del ascensor')),
+
+    ('m2t3', 'tu esquema a presentación', 'Tu esquema de seis láminas, convertido en presentación',
+     'Gemini Notebook · Studio', 'Fuente: tu esquema → Studio → Presentación',
+     'la IA arma la versión 1 desde tu esquema; tú la depuras y anotas los arreglos.',
+     'Exactamente 6 diapositivas, una por lámina del esquema, en el mismo orden. Usa como título la frase de cada lámina tal '
+     'cual: son mensajes, no temas. Audiencia: [quién decide]; sobrio, poco texto. No agregues datos que no estén en la fuente.',
+     'la lámina 5 salió con rótulos en inglés («Immediate Action»). Eso es justo lo que se depura, con el botón «Revisar».',
+     'Fuente: Google (s. f.), «Información sobre Gemini Notebook».',
+     ['Prueba real del 03-12-2026: cuaderno con el esquema de Camila como «Texto copiado» (7 de 25 facturas de noviembre '
+      'llegaron sin guía de despacho; 20 minutos por llamada; propuesta de recepción unificada para 12 proveedores; aprobar '
+      'antes del 15-12 y aplicar desde el 4-01-2027). Studio → Presentación → «Diapositivas del presentador», en español. Tardó unos 3 minutos.',
+      'Resultado: «Recepción Unificada de Facturas y Guías», 6 láminas con los títulos tal cual, íconos, un anillo de 25 con '
+      '7 marcadas y una línea de tiempo. La lámina 5 trae rótulos en inglés: muéstralo como el primer arreglo de la entrega.',
+      'Para la entrega: la versión 1 la arma la IA; la nota la da lo que depuran y explican.'],
+     'Esquema a presentación', 'Gemini Notebook',
+     ('hk-notebook-presentacion.jpg', 'notebook.google.com · Presentación', 'Resultado real en Gemini Notebook: presentación Recepción Unificada de Facturas y Guías, con la primera lámina y las miniaturas de las demás')),
+
+    ('m2t4', 'planilla con fórmulas lista', 'Una planilla con fórmulas, lista para usar y con una trampa',
+     'Gemini · modo Tarea', 'Tarea → crea la hoja en tu Drive',
+     'la IA arma la planilla; tú compruebas la fórmula sumando a mano.',
+     'Crea una hoja de cálculo de Google «Control de facturas (datos ficticios)»: 10 facturas (N°, fecha, proveedor, monto, '
+     'estado, vence); un resumen por estado con SUMAR.SI y rangos fijos ($), y el total. Incluye un caso trampa: un estado '
+     '«Pendiente » con un espacio al final. Dame el enlace.',
+     'los tres totales suman $13.610.000, pero el total general dice $14.560.000. La diferencia es la factura con el espacio: SUMAR.SI no la cuenta.',
+     'Fuente: prueba del relator en Gemini, modo Tarea, 03-12-2026.',
+     ['Prueba real del 03-12-2026: en modo Chat, Gemini se negó; en modo Tarea creó la hoja en Drive en unos 6 minutos. Facturas '
+      'F-1041 a F-1050; la trampa es la F-1047 (Áridos San Antonio Ltda., $950.000, «Pendiente » con espacio).',
+      'Prompt completo: «Crea una hoja de cálculo de Google llamada «Taller 2 · Control de facturas (datos ficticios)», lista para '
+      'usar, para una constructora. 1) Una tabla con 10 facturas ficticias desde la fila 2 (columnas: N° factura, Fecha, Proveedor, '
+      'Tipo, Monto, Estado, Vence). Estados: Pagada, Pendiente, Vencida. Incluye a propósito un caso trampa: una factura cuyo estado '
+      'diga «Pendiente » con un espacio al final. 2) Al lado, un resumen con el total por estado usando SUMAR.SI con rangos fijos ($) '
+      'y el total general. 3) Una nota en la hoja que diga qué total sale mal por el caso trampa, cómo descubrirlo sumando a mano y '
+      'cómo corregirlo. Montos en pesos chilenos sin decimales, con formato de moneda. Dame el enlace.»',
+      'Pregunta al chat antes de mostrar la nota: ¿por qué no cuadra? Es la entrega del tema: la fórmula se comprueba, no se cree.'],
+     'Planilla con fórmulas', 'Gemini, modo Tarea',
+     ('hk-planilla-facturas.jpg', 'docs.google.com/spreadsheets', 'Resultado real: la hoja Control de facturas con el resumen por estado y la nota sobre el caso trampa')),
+
+    ('m3t1', 'fuentes en un clic', 'Que la IA busque las fuentes y te diga quién está detrás',
+     'Gemini Notebook · Web','Buscar nuevas fuentes → Fast Research → Importar',
+     'tu pregunta real: la IA encuentra fuentes; tú miras quién las publica.',
+     'Según las fuentes de este cuaderno, ¿qué prácticas recomiendan para [tu pregunta]? Arma una tabla con: práctica, fuente '
+     'y quién la publica. Al final, di qué parte de la pregunta no responden estas fuentes.',
+     'las 10 fuentes eran de empresas que venden software de calendario. Y lo dijo: las fuentes no abordan lo de la jefatura y los proveedores.',
+     'Fuente: Google (s. f.), «Información sobre Gemini Notebook».',
+     ['Prueba real del 03-12-2026: búsqueda «buenas prácticas para organizar una agenda o calendario compartido en oficinas '
+      'pequeñas y evitar reuniones cruzadas» con Fast Research: 10 fuentes (OneCal, ClickUp, Bookly, Deskbird, Morgen y otras), todas importadas.',
+      'Pregunta completa: «Según las fuentes de este cuaderno, ¿qué prácticas recomiendan para que en una oficina pequeña no se crucen '
+      'en la agenda compartida las reuniones de la jefatura con proveedores? Arma una tabla con: práctica, fuente que la recomienda y '
+      'quién publica esa fuente. Al final, di qué parte de la pregunta no responden estas fuentes.»',
+      'La lección: la IA encuentra rápido, pero casi todo lo que encontró vende algo. Falta una fuente institucional: eso es lo que '
+      'piden en la entrega. Con «Mapa mental» del Studio se ve el tema de un vistazo.'],
+     'Fuentes en un clic', 'Gemini Notebook',
+     ('hk-notebook-buscar.jpg', 'notebook.google.com · Chat', 'Resultado real en Gemini Notebook: respuesta a qué parte de la pregunta no responden las fuentes')),
+
+    ('m3t2', 'radiografía de 3 fuentes', 'Radiografía de tus fuentes: quién, cuándo y con qué interés',
+     'Gemini Notebook · Chat', 'Añadir fuentes → Sitios web (pega 3 enlaces)',
+     'contrastas lo que levantaste: cada dato de la tabla lleva su cita.',
+     'Haz una radiografía de las 3 fuentes: 1) tabla con quién la publica y con qué interés, fecha, a quién va dirigida y qué '
+     'recomienda; 2) en qué coinciden; 3) en qué difieren y por qué; 4) síntesis de 5 a 8 líneas con la fuente de cada '
+     'afirmación. No agregues nada que no esté en las fuentes.',
+     'cada número es una cita: haz clic y se abre el párrafo original destacado. Así se comprueba en segundos.',
+     'Fuente: Google (s. f.), «Información sobre Gemini Notebook».',
+     ['Prueba real del 03-12-2026 con las 3 fuentes del tema: Oficio Circular 711 (MinCiencia), NIST AI 600-1 y el Centro de '
+      'privacidad de las Apps con Gemini, agregadas como «Sitios web».',
+      'Resultado: Google traslada la precaución al usuario («no ingresar información confidencial…»); el Gobierno restringe a '
+      'herramientas contratadas; NIST propone salvaguardas en la organización. Coinciden en proteger la información sensible y en la '
+      'supervisión humana. Difieren por el papel de cada institución.',
+      'Muéstralo en vivo: haz clic en una cita y se abre el párrafo de la fuente. Es la evaluación de fuentes de la entrega, hecha en minutos y comprobable.'],
+     'Radiografía de fuentes', 'Gemini Notebook',
+     ('hk-notebook-radiografia.jpg', 'notebook.google.com · Chat', 'Resultado real en Gemini Notebook: tabla de la radiografía de las tres fuentes, con quién la publica, fecha, a quién va dirigida y qué recomienda')),
+
+    ('m3t3', 'informe a infografía', 'Tu informe, en una infografía que se lee en 30 segundos',
+     'Gemini · Canvas', '+ → Más herramientas → Canvas',
+     'tu informe para la jefatura, con el mensaje clave en una página.',
+     'Convierte mi informe en una infografía de una página para [quién decide], que se entienda en 30 segundos: título con el '
+     'mensaje clave, 3 cifras grandes, un gráfico simple, las 2 recomendaciones con responsable y plazo, y la fuente al pie. '
+     'Usa solo estos datos: [pega tu informe]',
+     'trae un botón «Imprimir / Guardar PDF». Revísala igual: a Marcela Ruiz la rotuló «encargado de turno».',
+     'Fuente: Google (s. f.), «Create docs, apps & more with Canvas».',
+     ['Prueba real del 03-12-2026 con el informe ficticio de Andrés Vidal (Distribuidora Andes Sur, octubre 2026): 186 despachos, '
+      '3 atrasados (9, 15 y 16 de octubre) con 14, 9 y 12 cajas medianas; el resto del mes, entre 25 y 60; consumo de 95 cajas por '
+      'semana; reserva mínima de 40 cajas (Andrés Vidal, antes del 30-11) y revisión cada lunes a las 9:00 (Marcela Ruiz, desde el 7-12).',
+      'Resultado: título «Los 3 despachos atrasados de octubre ocurrieron en días con menos de 20 cajas medianas en bodega», tres '
+      'cifras grandes, barras contra el umbral de 20 y la reserva de 40, plan de acción con responsable y plazo, y la fuente al pie.',
+      'Pregunta al chat: ¿cuál es el mensaje clave? Si se entiende en 30 segundos, la infografía cumple.'],
+     'Informe a infografía', 'Gemini Canvas',
+     ('hk-infografia.jpg', 'gemini.google.com · Canvas', 'Resultado real en Gemini Canvas: infografía con el mensaje clave de los despachos atrasados y tres cifras grandes')),
+
+    ('m3t4', 'semáforo de la información', 'El semáforo de la información de tu área, en una planilla',
+     'Gemini · modo Tarea', 'Tarea → crea la hoja en tu Drive',
+     'tu mapa de la información: marcas cada tipo y la hoja te dice si puede entrar a una IA.',
+     'Crea una hoja de Google «Semáforo de la información del área»: tipo de información, nivel (Público, Interno, '
+     'Confidencial), ¿datos personales?, ¿datos de salud?, y una fórmula que diga Rojo, Amarillo o Verde con la regla que '
+     'aplica, pintada por color. Llena 8 ejemplos y deja filas vacías.',
+     'el color lo pone la fórmula, pero el nivel lo eliges tú. Si dudas, anonimiza o no lo subas.',
+     'Fuentes: Google (2026), «Centro de privacidad de las Apps con Gemini»; Ley 21.719 (2024).',
+     ['Prueba real del 03-12-2026, en modo Tarea (unos 7 minutos). La hoja trae la pestaña «Semáforo» con listas desplegables '
+      '(Nivel; Sí/No), una fórmula SI que da Rojo, Amarillo o Verde y otra que escribe la regla, formato condicional por color, '
+      '8 ejemplos y 10 filas vacías listas, y una pestaña «Cómo usar».',
+      'Resultado de los ejemplos: licencia médica, planilla de sueldos y cotización con precios negociados, rojo; orden de compra '
+      'con RUT, correo del proveedor y notas con nombres de clientes, amarillo; minuta en blanco y manual público, verde. Se probó '
+      'una fila nueva, «Planilla de despachos de bodega» (Interno, No, No), y se pintó amarilla sola.',
+      'Prompt completo: «Crea una hoja de cálculo de Google llamada «Taller 2 · Semáforo de la información del área (datos '
+      'ficticios)»… 1) Una pestaña «Semáforo» con columnas: Tipo de información (su nombre, no su contenido) · Nivel (Público, '
+      'Interno, Confidencial) · ¿Tiene datos personales? · ¿Tiene datos de salud? · ¿Puede entrar a una IA gratuita? (fórmula) · '
+      'Regla que aplica (fórmula). 2) Si tiene datos de salud o es Confidencial, «Rojo: no entra»; si tiene datos personales o es '
+      'Interno, «Amarillo: solo anonimizada»; si es Público y sin datos personales, «Verde: puede entrar». La regla, basada solo en '
+      'esto: en Gemini con cuenta personal, revisores humanos pueden leer los chats; la Ley 21.719 trata los datos de salud como '
+      'sensibles. 3) Formato condicional. 4) 8 ejemplos y 10 filas vacías. 5) Pestaña «Cómo usar». No inventes leyes, multas ni '
+      'artículos. Dame el enlace.»',
+      'Es la tabla de la entrega «El mapa de la información de tu cargo», convertida en herramienta del área. Antes, Gemini se '
+      'negó dos veces a hacer un «limpiador de datos» en Canvas: también se cuenta.'],
+     'Semáforo de la información', 'Gemini, modo Tarea',
+     ('hk-semaforo.jpg', 'docs.google.com/spreadsheets', 'Resultado real: la hoja Semáforo de la información del área con cada tipo de información pintado en rojo, amarillo o verde')),
 ]
 
 HACKS = [(i + 1,) + h for i, h in enumerate(HACKS)]
@@ -175,8 +210,9 @@ NUMERO = {7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez'}
 def hack(n, parte=None):
     """El hack n. parte: el bloque del plan donde se muestra (por defecto, el de su tema)."""
     h = HACKS[n - 1]
-    nts = notas(*h[8], 'Se muestra al abrir la sala, en un minuto: es para usarlo en la entrega de su tema.') if parte else notas(*h[8])
-    return _hack(h[0], parte or B[h[1]], f'Hack {h[0]}: {h[2]}', h[3], h[4], h[5], h[6], h[7], nts, h[11])
+    extra = ('Se muestra al abrir la sala, en un minuto: es el atajo a la entrega de su tema.',) if parte else ()
+    nts = notas(*h[10], *extra)
+    return _hack(h[0], TOTAL, parte or B[h[1]], h[:10] + (nts,) + h[11:])
 
 
 def hacks_de(bloque):
@@ -185,13 +221,14 @@ def hacks_de(bloque):
 
 
 def resumen():
-    tarj = ''.join(f'<article class="card hk8 anim" style="--d:{k + 1}"><p class="hk8-n">{h[0]}</p><div class="hk8-txt"><p class="hk8-t">{h[9]}</p><p class="hk8-h">{h[10]}</p></div></article>'
+    tarj = ''.join(f'<article class="card hk8 anim" style="--d:{k + 1}"><p class="hk8-n">{h[0]}</p><div class="hk8-txt"><p class="hk8-t">{h[11]}</p><p class="hk8-h">{h[12]}</p></div></article>'
                    for k, h in enumerate(HACKS))
     palabra = NUMERO.get(TOTAL, str(TOTAL))
     return f'''<section class="slide hack" data-titulo="Tus {palabra} hacks" data-parte="{B['ci']}">
   <header class="cab"><p class="kicker"><span class="hack-chip">⚡ Hacks de IA</span> para llevar</p><h1>Tus {palabra} hacks para mañana</h1></header>
   <div class="grid-3 hk8-grid crece">{tarj}</div>
   <div class="chat anim" style="--d:9"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Cuál vas a probar primero? Escribe su número en el chat.</span></div>
-  {notas('Repaso rápido de los nueve hacks, uno por tema (dos en presentaciones). Todos se pueden usar sin plan pagado; los límites cambian, así que conviene revisarlos antes de usarlos en serio.',
+  {notas('Repaso de los ocho hacks, uno por tema: cada uno es el atajo a su entrega. Todos se probaron el 03-12-2026 con datos ficticios: Canvas, habilidades y modo Tarea en Gemini, y Gemini Notebook para presentaciones y fuentes.',
+         'Recuerda los dos aprendizajes de la prueba: las habilidades y las planillas piden el modo Tarea, y todo resultado se revisa (rótulos en inglés, un «encargado» que era Marcela, una suma que no cuadra).',
          'Pide en el chat el número del que van a probar primero y comenta el más votado.')}
 </section>'''

@@ -1,0 +1,171 @@
+/* =====================================================================
+   Espacio de trabajo guiado (guia.js): un paso a la vez, en una pantalla.
+   Panel a la izquierda (qué haces y el prompt) y escenario a la derecha (los campos de ese paso).
+   Sin la clase «guiado» en el body, la página se ve como el formulario completo de siempre.
+   ===================================================================== */
+
+/* ---------- Barra de pasos (se ve en los dos modos; los pasos, solo en el guiado) ---------- */
+.g-barra{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.g-progreso{display:none;list-style:none;flex:1;gap:6px;min-width:0}
+.g-herr{display:flex;gap:8px;align-items:center;margin-left:auto}
+.g-chip{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:5px 12px 5px 6px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--linea);background:rgba(255,255,255,.04);color:var(--tx-2);font:600 13.5px/1.2 var(--cuerpo);text-align:left;
+  transition:border-color .15s,background .15s,color .15s}
+.g-chip:hover{border-color:rgba(var(--ce-rgb),.7);color:#fff}
+.g-chip-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 var(--titulo);color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.g-chip-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-chip.empezado .g-chip-n{border-color:var(--alerta-tx);color:var(--alerta-tx)}
+.g-chip.listo .g-chip-n{background:var(--ce);border-color:var(--ce);font-size:0}
+.g-chip.listo .g-chip-n::after{content:"✓";font:700 15px/1 var(--cuerpo);color:#fff}
+.g-chip.actual{border-color:var(--fu);background:rgba(var(--fu-rgb),.14);color:#fff}
+.g-chip.actual .g-chip-n{box-shadow:0 0 0 3px rgba(var(--fu-rgb),.35)}
+.g-reloj,.g-vista{min-height:42px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font:600 13.5px/1.2 var(--cuerpo);border:1px solid rgba(var(--ce-rgb),.6);background:rgba(var(--ce-rgb),.1);color:var(--ce-tx)}
+.g-reloj:hover,.g-vista:hover{background:rgba(var(--ce-rgb),.22);color:#fff}
+.g-reloj{display:none;font-variant-numeric:tabular-nums}
+.g-reloj.corriendo{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+.g-reloj.poco{border-color:var(--alerta-tx);color:var(--alerta-tx)}
+.g-reloj.fin{border-color:var(--fu);color:#fff;background:rgba(var(--fu-rgb),.3)}
+
+/* ---------- Modo página completa: todo como antes ---------- */
+body:not(.guiado) .g-panel,body:not(.guiado) .g-fichas-pes{display:none}
+body:not(.guiado) .g-escenario > .g-inicio > .ayuda-ejemplo{margin-top:26px}
+
+/* ---------- Modo guiado ---------- */
+body.guiado .pagina{max-width:1280px;padding-bottom:18px}
+body.guiado .barra{margin-bottom:12px}
+body.guiado .encabezado h1{font-size:27px;margin:4px 0 0}
+body.guiado .encabezado .bajada,body.guiado .encabezado .privacidad,body.guiado .encabezado .en-blanco{display:none}
+body.guiado .paso-a-paso{display:none}
+body.guiado .g-progreso{display:flex;align-items:center}
+body.guiado .g-progreso li{flex:none;min-width:0;display:flex;align-items:center}
+body.guiado .g-progreso li + li::before{content:"";width:14px;height:2px;margin-right:6px;border-radius:2px;background:rgba(255,255,255,.18)}
+body.guiado .g-progreso li:has(.actual){flex:0 1 auto}
+.g-chip{width:auto;padding:5px}
+.g-chip-t{display:none}
+.g-chip.actual{padding-right:14px}
+.g-chip.actual .g-chip-t{display:block}
+body.guiado .g-reloj{display:inline-flex;align-items:center}
+body.guiado [data-paso]:not(.g-activo){display:none!important}
+
+.g-espacio{margin-top:14px}
+body.guiado .g-espacio{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;height:var(--g-alto,auto)}
+
+/* Panel: lo que haces en este paso */
+.g-panel{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:20px 20px 16px;border-radius:20px;
+  background:var(--vidrio);border:1px solid var(--linea)}
+.g-contador{font:700 12.5px/1.4 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--ce)}
+.g-titulo{font:400 25px/1.2 var(--titulo);color:#fff;margin-top:-6px}
+.g-titulo:focus{outline:none}
+.g-seccion{display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;font:600 12.5px/1.4 var(--cuerpo);
+  color:var(--ce-tx);background:rgba(var(--ce-rgb),.16);border:1px solid rgba(var(--ce-rgb),.5)}
+.g-que{font-size:16px;line-height:1.5;color:var(--tx)}
+.g-bajada{font-size:15px;color:var(--tx-2)}
+.g-extra{display:grid;gap:12px}
+.g-lista{display:grid;gap:8px;padding-left:20px;font-size:14.5px;color:var(--tx-2)}
+.g-lista b{color:#fff;font-weight:600}
+.g-et{font:700 11.5px/1.4 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--ce)}
+.g-prompt{padding:12px 14px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(var(--ce-rgb),.45);display:grid;gap:9px}
+.g-prompt-txt{white-space:pre-wrap;overflow-wrap:anywhere;font:400 13.5px/1.5 var(--mono);color:var(--tx);max-height:190px;overflow:auto;border-radius:6px}
+.g-prompt-txt mark{background:rgba(var(--fu-rgb),.22);color:var(--rosa-tx-claro);border-radius:3px;padding:0 2px}
+.g-pes{display:flex;gap:6px;margin-bottom:-4px}
+.g-pes-bt{flex:1;min-height:38px;padding:6px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--linea);background:rgba(255,255,255,.04);
+  color:var(--tx-2);font:600 13px/1.2 var(--cuerpo)}
+.g-pes-bt:hover{color:#fff;border-color:rgba(var(--ce-rgb),.7)}
+.g-pes-bt[aria-selected=true]{color:#fff;border-color:var(--ce);background:rgba(var(--ce-rgb),.18)}
+.g-copiar{min-height:44px;padding:9px 18px;font-size:15px}
+.g-aviso{font-size:14px;color:var(--ce-tx)}
+.g-aviso:empty{display:none}
+.g-aviso.alerta{color:var(--alerta-tx)}
+.g-ver{padding:10px 12px;border-radius:12px;border-left:3px solid var(--ce);background:rgba(var(--ce-rgb),.07)}
+.g-ver-txt{margin-top:4px;white-space:pre-wrap;font-size:14px;color:var(--tx-2);max-height:150px;overflow:auto}
+.g-partir .btn{min-height:44px;padding:9px 18px;font-size:15px}
+.g-detalle{font-size:14px;color:var(--tx-2)}
+.g-detalle summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600;color:var(--ce-claro)}
+.g-detalle ul{display:grid;gap:6px;padding:4px 0 2px 20px}
+.g-check{list-style:none;display:grid;gap:6px}
+.g-check li{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--tx-3)}
+.g-check li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
+.g-check li.empezado::before{border-color:var(--alerta-tx)}
+.g-check li.listo::before{content:"✓";display:grid;place-items:center;background:var(--ce);border-color:var(--ce);color:#fff;font:700 12px/1 var(--cuerpo)}
+.g-check li.empezado span{color:var(--alerta-tx)}
+.g-link{background:none;border:0;padding:4px 0;cursor:pointer;font:600 14.5px/1.3 var(--cuerpo);color:#fff;text-align:left;text-decoration:underline;
+  text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.g-link:hover{color:var(--ce-claro)}
+.g-nota{font-size:14px;color:var(--tx-2)}
+.g-extra .en-blanco{margin-top:0}
+.g-nav{display:flex;gap:10px;margin:auto -20px -16px;padding:12px 20px 16px;position:sticky;bottom:-16px;z-index:2;
+  background:linear-gradient(to bottom,rgba(var(--noche-2-rgb),0),rgba(var(--noche-2-rgb),.97) 14px)}
+.g-nav .btn{flex:1;min-height:48px;padding:10px 16px;font-size:15.5px}
+.g-nav .btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.g-puntos{display:flex;justify-content:center;gap:7px}
+.g-puntos span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.g-puntos span.actual{width:22px;border-radius:5px;background:var(--fu)}
+.g-teclas{color:var(--tx-3)}
+.g-prompt-txt{max-height:160px}
+
+/* Escenario: los campos de este paso */
+.g-escenario{min-width:0}
+body.guiado .g-escenario{min-height:0;overflow:auto;padding:22px 24px 26px;border-radius:20px;border:1px solid var(--linea);
+  background:rgba(255,255,255,.025);scroll-padding:16px}
+body.guiado .formulario{margin-top:0;gap:22px}
+body.guiado .g-escenario .ayuda-ejemplo{margin-top:22px}
+body.guiado .g-escenario .kit{margin-top:16px}
+body.guiado .parte-titulo{font-size:19px}
+/* Un solo recuadro de texto en el paso: ocupa el escenario, como una hoja */
+body.guiado .parte.g-grande textarea{min-height:max(220px,calc(var(--g-alto,640px) - 210px))}
+body.guiado .parte-planilla .en-la-planilla{margin-top:10px}
+body.guiado .g-escenario .planilla-guiada{margin:0 0 4px}
+/* Al final: descargar y subir */
+body.guiado .g-final .cierre{margin-top:0}
+body.guiado .g-final .donde{margin-top:30px}
+body.guiado .g-final .otras{margin-top:30px}
+
+/* Fichas: una fila de la tabla a la vez, con sus campos uno bajo otro */
+.g-fichas-pes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.g-ficha-bt{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 14px 5px 6px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--linea);background:rgba(255,255,255,.04);color:var(--tx-2);font:600 14px/1.2 var(--cuerpo)}
+.g-ficha-bt:hover{border-color:rgba(var(--ce-rgb),.7);color:#fff}
+.g-ficha-n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:400 14px/1 var(--titulo);color:#fff;
+  background:rgba(255,255,255,.08)}
+.g-ficha-bt.empezado .g-ficha-n{box-shadow:inset 0 0 0 1.5px var(--alerta-tx);color:var(--alerta-tx)}
+.g-ficha-bt.listo .g-ficha-n{background:var(--ce);font-size:0}
+.g-ficha-bt.listo .g-ficha-n::after{content:"✓";font:700 14px/1 var(--cuerpo)}
+.g-ficha-bt[aria-selected=true]{border-color:var(--fu);background:rgba(var(--fu-rgb),.14);color:#fff}
+.g-ficha-bt.opcional .g-ficha-t::after{content:" · opcional";font-weight:400;color:var(--tx-3)}
+body.guiado [data-ui=fichas] .tabla,body.guiado [data-ui=fichas] .tabla tbody,body.guiado [data-ui=fichas] .tabla tr,
+body.guiado [data-ui=fichas] .tabla td{display:block;width:auto}
+body.guiado [data-ui=fichas] .tabla colgroup,body.guiado [data-ui=fichas] .tabla thead,body.guiado [data-ui=fichas] .tabla .fila-nombre{display:none}
+body.guiado [data-ui=fichas] .tabla tr{display:none;padding:16px 18px 18px;border-radius:16px;border:1px solid rgba(var(--fu-rgb),.4);
+  background:rgba(255,255,255,.03)}
+body.guiado [data-ui=fichas] .tabla tr.g-activa{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+body.guiado [data-ui=fichas] .tabla td{padding:0}
+body.guiado [data-ui=fichas] .tabla td:first-of-type{grid-column:1/-1}
+body.guiado [data-ui=fichas] .rotulo-celda{position:static;width:auto;height:auto;margin:10px 0 6px;overflow:visible;clip:auto;white-space:normal;
+  display:block;font:600 14.5px/1.3 var(--cuerpo);color:#fff}
+
+/* ---------- Pantallas angostas: un solo bloque que se recorre hacia abajo ---------- */
+@media (max-width:900px){
+  body.guiado .g-espacio{display:flex;flex-direction:column;height:auto}
+  body.guiado .g-escenario{overflow:visible;padding:18px 14px 20px}
+  .g-panel{overflow:visible}
+  body.guiado .g-progreso{flex:1 1 100%;gap:4px}
+  body.guiado .g-progreso li + li::before{width:4px;margin-right:4px}
+  body.guiado .g-progreso li:has(.actual){flex:1 1 auto;min-width:0}
+  .g-chip.actual{width:100%;min-width:0}
+  .g-chip-n{width:28px;height:28px;font-size:14px}
+  .g-barra{flex-wrap:wrap}
+  .g-herr{margin-left:0}
+  /* Anterior y Siguiente quedan siempre a mano, abajo */
+  body.guiado .pagina{padding-bottom:96px}
+  body.guiado .g-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(var(--noche-rgb),.94);border-top:1px solid var(--linea);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .g-puntos{display:none}
+  .g-teclas{display:none}
+  body.guiado .parte.g-grande textarea{min-height:240px}
+  body.guiado [data-ui=fichas] .tabla tr.g-activa{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){ .g-chip{transition:none} }
+@media print{ .g-barra,.g-panel,.g-fichas-pes,.g-inicio,.g-final{display:none!important}
+  body.guiado [data-paso]{display:block!important} body.guiado [data-ui=fichas] .tabla tr{display:block!important} }

@@ -59,7 +59,7 @@ REFS = [
 
 CREDITO = ('Imágenes: fotogramas de los clips hechos con Google Flow para los videos de los módulos 2 y 3 del curso, y la '
            'imagen de las tres cajas del módulo 3; video de la portada generado con Gemini. Fotos del equipo, de su carpeta '
-           'en Drive. Captura real del aula del curso (vista de estudiante). Salvo el logo de Empoderatech.')
+           'en Drive. Captura real del aula del curso (vista de estudiante). Resultados de los hacks: capturas reales de Gemini, Gemini Notebook y Hojas de cálculo de Google (cuenta del relator, 03-12-2026, datos ficticios). Salvo el logo de Empoderatech.')
 
 
 _USADAS = None  # índices de REFS citados en las láminas (los fija laminas_referencias)
