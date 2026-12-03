@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Arma clase-2/index.html: taller 2 del curso «IA generativa para entornos laborales» (módulos 2 y 3,
 aprendizajes esperados 5 a 12), 4 horas, lunes 7-12-2026.
 
@@ -22,9 +22,12 @@ import l_m3  # noqa: E402
 import l_salas_cierre as lsc  # noqa: E402
 from referencias import laminas_referencias, normalizar_citas  # noqa: E402
 import acotada  # noqa: E402
+import v3  # noqa: E402
 
 # Versión acotada (lineamientos del 01-12-2026: menos láminas y tres hacks). False arma las 92 láminas originales.
 ACOTADA = True
+# Versión 3 (revisión lámina por lámina del 03-12-2026, datos/v3.py). False deja la versión acotada.
+V3 = True
 
 EXPERIENCIAS = ['curso', 'portada', 'audiencias', 'depura', 'planilla', 'privacidad']
 
@@ -65,8 +68,8 @@ def experiencia(nombre):
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2']
     css += [f'exp-{n}' for n in EXPERIENCIAS if (RAIZ / 'css' / f'exp-{n}.css').exists()]
-    css += ['rendimiento']
-    js = ['motor', 'experiencias'] + [f'exp-{n}' for n in EXPERIENCIAS if (RAIZ / 'js' / f'exp-{n}.js').exists()]
+    css += ['v3', 'rendimiento']
+    js = ['motor', 'experiencias'] + [f'exp-{n}' for n in EXPERIENCIAS if (RAIZ / 'js' / f'exp-{n}.js').exists()] + ['v3']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     pref = '\n'.join(f'<link rel="prefetch" href="img/{i}">' for i in
@@ -111,6 +114,8 @@ def main():
                + lsc.bloque_salas2() + lsc.cierre())
     if ACOTADA:
         laminas = acotada.aplicar(laminas)
+    if V3:
+        laminas = v3.aplicar(laminas)
     salida = []
     for s in laminas:
         m = re.fullmatch(r'<!--EXP:([a-z-]+)-->', s.strip())
@@ -130,7 +135,8 @@ def main():
     abre = abre.replace('Presentación: IA generativa y prompt básico, taller 1', 'Presentación: redactar e investigar con IA, taller 2')
     cola = C1[C1.index('</div>\n</main>'):] if '</div>\n</main>' in C1 else C1[C1.index('</main>'):]
     cola = re.sub(r'<template id="pop-[^"]+">.*?</template>\n?', '', cola, flags=re.S)
-    cola = cola.replace('</main>\n', '</main>\n\n' + l_apertura.POP_GANCHO + '\n', 1)
+    if not V3:
+        cola = cola.replace('</main>\n', '</main>\n\n' + l_apertura.POP_GANCHO + '\n', 1)
     cola = re.sub(r'<!--ICONOS-->.*?<!--/ICONOS-->', '<!--ICONOS--><!--/ICONOS-->', cola, flags=re.S)
     # íconos que solo usan las experiencias en su JavaScript (el armador de íconos lee solo este archivo)
     extra = []
