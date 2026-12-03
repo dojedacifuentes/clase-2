@@ -889,7 +889,7 @@ def hack_en_tema(n):
 
 def _entrega(lista, t):
     for s in lista:
-        if f'data-titulo="Tu entrega: {t}"' in s:
+        if f'data-titulo="tu entrega: {t.lower()}"' in s.lower():
             txt = re.search(r'<p class="entrega-txt">(.*?)</p>', s, re.S).group(1)
             crit = re.findall(r'<div class="criterio"><p class="peso">(.*?)</p><p>(.*?)</p></div>', s, re.S)
             return txt, crit
@@ -897,7 +897,9 @@ def _entrega(lista, t):
 
 
 def actividad(n, mod, tema, nombre, lista):
+    nombre = nombre[0].upper() + nombre[1:]
     txt, crit = _entrega(lista, nombre)
+    txt = re.split(r'(?<=\.)\s+', txt.strip(), 1)[0]  # la primera oración; el resto está en la banda y la rúbrica
     cr = ''.join(f'<span class="act-cr"><b>{p}</b>{re.sub(r"<[^>]+>", "", t)[:70].rsplit(" ", 1)[0]}…</span>' if len(re.sub(r"<[^>]+>", "", t)) > 72
                  else f'<span class="act-cr"><b>{p}</b>{re.sub(r"<[^>]+>", "", t)}</span>' for p, t in crit)
     return slide(f'Actividad {n}: {nombre}', B[f'm{mod}t{tema}'], f'''<header class="cab"><p class="kicker anim"><span class="act-chip">Actividad {n} de 8</span> Módulo {mod} · Tema {tema} · La haces en la sala</p><h1 class="anim" style="--d:1">{nombre}</h1></header>
@@ -1036,4 +1038,4 @@ def sala(s):
 
 def receso(s):
     s = re.sub(r'data-minutos="\d+"', 'data-minutos="20"', s)
-    return s.replace('15:00', '20:00')
+    return s.replace('15:00', '20:00').replace('Receso · 15 minutos', 'Receso · 20 minutos')
