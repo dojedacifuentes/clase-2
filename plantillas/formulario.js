@@ -63,7 +63,17 @@
     h('h1', { text: entrega.titulo }),
     h('p', { class: 'bajada', text: entrega.bajada }),
     h('p', { class: 'privacidad', text: 'Lo que escribes queda solo en este navegador: se guarda mientras escribes y no se envía a ninguna parte.' }),
-    h('p', { class: 'en-blanco' }, [
+    esPlanilla && entrega.sheets ? h('div', { class: 'planilla-guiada' }, [
+      h('p', {}, [h('b', { text: 'La forma más fácil: la planilla guiada.' }), ' Escribes solo en lo amarillo, trae un ejemplo ' +
+        'resuelto, arma sola el pedido para la IA y un semáforo te dice si la fórmula coincide con tu cálculo a mano.']),
+      h('div', { class: 'botones' }, [
+        h('a', { class: 'btn', id: 'abrir-sheets', href: entrega.sheets, target: '_blank', rel: 'noopener',
+          text: 'Abrir en Google Sheets' }),
+        h('a', { class: 'btn sec', href: blanco, download: true, text: 'Descargar en Excel' })
+      ]),
+      h('p', { class: 'nota-guiada', text: 'Google te pedirá un clic en «Hacer una copia»: la copia queda en tu Drive y es solo ' +
+        'tuya. Si prefieres, también puedes completarla aquí abajo y descargarla.' })
+    ]) : h('p', { class: 'en-blanco' }, [
       h('a', { href: blanco, download: true, text: esPlanilla ? 'Planilla en blanco (Excel)' : 'Plantilla en blanco (Word)' }),
       esPlanilla ? ' para completarla en Excel o en Hojas de cálculo de Google.' : ' para completarla en Word o Google Docs.'
     ])

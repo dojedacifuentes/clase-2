@@ -29,6 +29,13 @@ h1{font:400 34px/1.15 var(--titulo);color:#fff;margin:10px 0 10px;text-wrap:bala
 .en-blanco{margin-top:10px;font-size:14.5px;color:var(--tx-2)}
 .en-blanco a{font-weight:600}
 
+/* ---------- Planilla guiada (Google Sheets o Excel) ---------- */
+.planilla-guiada{margin-top:16px;padding:18px 20px;border-radius:16px;background:rgba(255,214,0,.07);border:1px solid rgba(255,214,0,.45)}
+.planilla-guiada > p:first-child{font-size:15px;color:var(--tx)}
+.planilla-guiada b{color:#fff;font-weight:600}
+.planilla-guiada .botones{margin-top:14px}
+.nota-guiada{margin-top:10px;font-size:14px;color:var(--tx-2)}
+
 /* ---------- Ejemplo, paso a paso y datos de prueba ---------- */
 .ayuda-ejemplo{margin-top:26px;padding:18px 20px;border-radius:16px;background:rgba(var(--ce-rgb),.07);border:1px solid rgba(var(--ce-rgb),.45)}
 .ayuda-ejemplo > p:first-child{font-size:15px;color:var(--tx)}
@@ -247,6 +254,8 @@ textarea.mono{font-family:var(--mono);font-size:15px}
   .parte.solo-en-linea{padding:14px 12px 16px}
   .btn-copiar{flex:1 1 100%}
   .ayuda-ejemplo{padding:16px 14px}
+  .planilla-guiada{padding:16px 14px}
+  .planilla-guiada .btn{flex:1 1 100%}
   .ayuda-ejemplo .btn,.ayuda-ejemplo .btn-borrar,.kit .btn{flex:1 1 100%}
   .prompt{padding:12px}
   .kit summary{padding:14px}
@@ -266,7 +275,7 @@ textarea.mono{font-family:var(--mono);font-size:15px}
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
   .barra,.privacidad,.en-blanco,.cierre,.donde,.otras,.copiar-junto,.marca-linea,.lineas,.solo-en-linea,
-  .ayuda-ejemplo,.paso-a-paso,.kit{display:none!important}
+  .ayuda-ejemplo,.paso-a-paso,.kit,.planilla-guiada{display:none!important}
   h1,.parte-titulo,.campo label,.tabla .rotulo-fila{color:#000}
   .kicker{color:#BE3455}
   .bajada,.nota,.tabla thead th{color:#444}

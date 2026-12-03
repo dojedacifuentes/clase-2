@@ -727,3 +727,5 @@ def planilla(e):
 if __name__ == '__main__':
     hechas = [planilla(e) if e.get('formato') == 'planilla' else documento(e) for e in ENTREGAS]
     print('listo:', ', '.join(p.name for p in hechas))
+    import hacer_planilla_m24   # la planilla del tema 4 se reemplaza por la guiada (ejemplo, semáforo, pedido a la IA)
+    hacer_planilla_m24.crear(AQUI / 'entrega-m2-4.xlsx')

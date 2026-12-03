@@ -176,6 +176,8 @@
         id: 'm2-4', modulo: 2, tema: 4, temaNombre: 'Planillas de cálculo con IA',
         titulo: 'Una fórmula para tu planilla, comprobada',
         archivo: 'Formula-comprobada',
+        // Planilla guiada en Google Sheets (hacer_planilla_m24.py, subida a Drive y compartida como Lector): /copy hace una copia por estudiante
+        sheets: 'https://docs.google.com/spreadsheets/d/1SzZPeHDX4PWd4d15oZO0bh268-KPdVvLstMFSEnNjUs/copy',
         formato: 'planilla',
         bajada: 'Una planilla con una tabla de prueba de datos inventados y, en la misma hoja, tu pregunta, tu ' +
           'comprobación a mano, la fórmula que propuso la IA y el error que encontraste o corregiste.',
