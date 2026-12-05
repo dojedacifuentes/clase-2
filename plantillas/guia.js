@@ -74,8 +74,28 @@
       { t: 'Tu práctica de uso seguro', que: 'Algo concreto que harás desde mañana.', partes: ['practica'], aula: [3] }
     ] }
   };
+  /* Cuándo está listo cada paso (pedido del 04-12-2026: que cada actividad quede explícita sin agregar texto largo) */
+  var LISTO = {
+    'm2-1': ['Dice qué texto es y quién lo lee.', 'Está la versión final, con datos inventados y nada que la IA haya agregado.',
+      'Una línea sobre el tono y otra sobre lo que corregiste.'],
+    'm2-2': ['Dice qué texto repites y a quién va.', 'Tiene secciones, [corchetes] en lo que cambia y el nombre de cada técnica.',
+      'Pegaste lo que generó, sin retocarlo.', 'Es la versión 1 con un solo cambio.', 'Pegaste el resultado nuevo, con los mismos datos.'],
+    'm2-3': ['Dice quién la verá y la frase que tiene que probar.', 'Seis láminas; cada título dice su conclusión.',
+      'Tres arreglos: lo que había y lo que hiciste.'],
+    'm2-4': ['Tu pregunta, en una línea.', 'La tabla tiene datos inventados y anotaste el resultado a mano.',
+      'Pegaste la fórmula tal como te la dio.', 'Cambiaste un dato y anotaste qué pasó.'],
+    'm3-1': ['Un problema real de tu sector, en una línea.', 'Dos preguntas que se responden buscando.',
+      'Cuatro fuentes, dos por cada IA, abiertas y con su enlace.'],
+    'm3-2': ['Un tema de tu trabajo, en una línea.', 'Tres fichas completas; la confiabilidad calza con lo que anotaste.',
+      'De 5 a 8 líneas; cada afirmación con su fuente.'],
+    'm3-3': ['Cada hallazgo con su cita: (Autor, año).', 'Una frase con el resultado por cada hallazgo.',
+      'Cada recomendación dice qué, quién y cuándo.', 'Todas las fuentes que citaste, en APA 7.'],
+    'm3-4': ['Cinco fichas: nombre, nivel y si puede entrar a una IA gratuita.', 'Comprobaste un dato de la respuesta.',
+      'Una práctica concreta para mañana.']
+  };
   var ruta = RUTA[id];
   if (!ruta) return;
+  ruta.pasos.forEach(function (p, k) { if (LISTO[id] && LISTO[id][k]) p.listo = LISTO[id][k]; });
 
   /* ---------- Piezas ---------- */
   function h(tag, props, hijos) {
@@ -146,7 +166,9 @@
   var reloj = h('button', { type: 'button', class: 'g-reloj', 'aria-live': 'off', title: 'Cuenta regresiva de la entrega' });
   var progreso = h('ol', { class: 'g-progreso', 'aria-label': 'Pasos de la entrega' });
   var vista = h('button', { type: 'button', class: 'g-vista', text: 'Ver todo en una página' });
-  var barra = h('div', { class: 'g-barra' }, [progreso, h('div', { class: 'g-herr' }, [reloj, vista])]);
+  var ayudaBt = h('button', { type: 'button', class: 'g-ayuda', title: 'Ver de nuevo el recorrido por la plantilla',
+    onclick: function () { if (window.RECORRIDO) window.RECORRIDO.abrir(); } }, [h('span', { 'aria-hidden': 'true', text: '?' }), ' Cómo funciona']);
+  var barra = h('div', { class: 'g-barra' }, [progreso, h('div', { class: 'g-herr' }, [ayudaBt, reloj, vista])]);
 
   var contador = h('p', { class: 'g-contador' });
   var titulo = h('h2', { class: 'g-titulo', tabindex: '-1' });
@@ -316,10 +338,14 @@
     extra.textContent = '';
     if (p.inicio) {
       if (entrega.bajada) extra.appendChild(h('p', { class: 'g-bajada', text: entrega.bajada }));
+      // La ruta completa, de un vistazo: cada paso es un botón
+      extra.appendChild(h('ol', { class: 'g-ruta', 'aria-label': 'Tu ruta' }, pasos.map(function (q, k) {
+        if (q.inicio) return null;
+        return h('li', {}, [h('button', { type: 'button', class: 'g-ruta-bt', onclick: function () { ir(k); } }, [
+          h('span', { class: 'g-ruta-n', text: q.final ? '↓' : String(k) }), h('span', { text: q.t })])]);
+      })));
       extra.appendChild(h('ul', { class: 'g-lista' }, [
-        h('li', {}, ['Son ', h('b', { text: (total - 2) + ' pasos' }), ' y caben en unos ', h('b', { text: MINUTOS + ' minutos' }),
-          '. Si quieres, activa la cuenta regresiva arriba.']),
-        h('li', { text: 'Se guarda solo en este navegador mientras escribes; nada se envía.' }),
+        h('li', {}, ['Unos ', h('b', { text: MINUTOS + ' minutos' }), '. Se guarda solo en este navegador; nada se envía.']),
         h('li', { class: 'g-teclas', text: 'Puedes pasar de paso con las flechas ← → cuando no estás escribiendo.' })
       ]));
       return;
@@ -337,6 +363,7 @@
       if (enBlanco) extra.appendChild(enBlanco);
       return;
     }
+    if (p.listo) extra.appendChild(h('p', { class: 'g-listo' }, [h('b', { text: 'Listo cuando: ' }), p.listo]));
     if (p.ver) {
       var v = valorDe(p.ver);
       if (v) extra.appendChild(h('div', { class: 'g-ver' }, [h('p', { class: 'g-et', text: 'A la vista: ' + parteDe(p.ver).titulo.toLowerCase() }),
@@ -356,6 +383,15 @@
         } }), aviso]));
     }
     var conPrompt = (p.aula || []).map(function (k) { return (AY.pasos || [])[k]; }).filter(function (pa) { return pa && pa.prompt; });
+    if (conPrompt.length) {
+      // Las tres jugadas de un paso con IA, en una fila
+      var hta0 = HERRAMIENTAS[conPrompt[0].abrir || 'gemini'].nombre;
+      extra.appendChild(h('ol', { class: 'g-como', 'aria-label': 'Cómo se hace' }, [
+        h('li', { title: 'Copia el prompt y abre ' + hta0 }, [h('b', { text: 'Copia' })]),
+        h('li', { title: 'En ' + hta0 + ', cambia lo que está entre [corchetes] por tu caso' }, [h('b', { text: 'Cambia [ ]' })]),
+        h('li', { title: 'Pega aquí el resultado y revísalo' }, [h('b', { text: 'Pega y revisa' })])
+      ]));
+    }
     if (conPrompt.length === 1) extra.appendChild(tarjetaPrompt(conPrompt[0]));
     else if (conPrompt.length > 1) {
       // Dos prompts en un paso: uno a la vez, en orden, para que el panel quepa sin bajar
@@ -499,4 +535,22 @@
   ir(guardadoPaso);
   arrancado = true;
   pintarEstados();
+
+  // Para el recorrido de bienvenida (recorrido.js)
+  window.GUIA = {
+    id: id, entrega: entrega, pasos: pasos, ruta: ruta, minutos: MINUTOS, fichas: fichas,
+    ir: function (n) { if (!document.body.classList.contains('guiado')) modo(true); ir(n); },
+    actual: function () { return actual; },
+    conPrompt: function () {   // el primer paso que trae un prompt
+      for (var n = 1; n < total - 1; n++) {
+        if ((pasos[n].aula || []).some(function (k) { return ((AY.pasos || [])[k] || {}).prompt; })) return n;
+      }
+      return -1;
+    },
+    conFichas: function () {
+      for (var n = 1; n < total - 1; n++) { if ((pasos[n].partes || []).some(function (x) { return fichas[x]; })) return n; }
+      return -1;
+    }
+  };
+  document.dispatchEvent(new Event('guia-lista'));
 })();

@@ -183,6 +183,8 @@ def laminas():
         parte = html.unescape(parte.group(1)) if parte else ''
         h = re.search(r'<h[12][^>]*>(.*?)</h[12]>', body, re.S)
         titulo = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h.group(1)))).strip() if h else ''
+        if re.fullmatch(r'(\S )+\S', titulo):  # título con letras sueltas (p. ej. «¡Gracias!» animado)
+            titulo = titulo.replace(' ', '')
         b = corto(parte)
         c, p = L[i]
         out.append({'n': i, 'bloque': b, 'parte': parte, 'min': BLOQUES.get(b, ''), 'titulo': titulo, 'contenido': c, 'proposito': p})
