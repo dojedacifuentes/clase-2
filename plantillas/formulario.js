@@ -30,8 +30,6 @@
   var ICONO_BAJAR = SVG + '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
   var ICONO_COPIAR = SVG + '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>' +
     '<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
-  var ICONO_SUBIR = SVG + '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>';
-
   /* ---------- Ayudas ---------- */
   function h(tag, props, hijos) {
     var el = document.createElement(tag);
@@ -340,15 +338,6 @@
     h('div', { class: 'botones' }, esPlanilla ? [botonXlsx] : [botonWord, botonPdf]),
     estadoPaginas,
     anuncio,
-    P.tareas && P.tareas[id] ? h('div', { class: 'subir-aula' }, [
-      h('p', { class: 'subir-t' }, [h('b', { text: '¿Ya lo descargaste? ' }), 'Súbelo a esta tarea en el aula:']),
-      h('div', { class: 'botones' }, [
-        h('a', { class: 'btn btn-aula', id: 'ir-entrega', href: P.enlaceEntrega(id), target: '_blank', rel: 'noopener', icono: ICONO_SUBIR },
-          [h('span', { text: 'Entregar en el aula Moodle' }), h('span', { class: 'vh', text: ' (se abre en otra pestaña)' })])
-      ]),
-      h('p', { class: 'subir-nota', text: 'Se abre «Agregar entrega» de «' + entrega.titulo + '». Si el aula te pide entrar, ' +
-        'ingresa con tu usuario y vuelve a tocar el botón. Adjunta el archivo y pulsa «Guardar cambios».' })
-    ]) : null,
     cierre.caminos ? h('div', { class: 'caminos' }, cierre.caminos.map(function (c) {
       return h('div', { class: 'camino' }, [h('h3', { text: c.titulo }), h('p', { text: c.texto })]);
     })) : null,
@@ -364,7 +353,7 @@
     h('h2', { id: 'titulo-donde', text: 'Dónde se sube' }),
     h('p', { class: 'ruta' }, ['Aula · ', donde(entrega), ' · Entrega y revisión docente']),
     h('ol', { class: 'pasos' }, [
-      paso(['Entra al aula: ', h('a', { href: 'https://' + P.aula, target: '_blank', rel: 'noopener', text: P.aula }), '.']),
+      paso(['Entra al aula: ', negrita(P.aula), '.']),
       paso(['Abre ', negrita('Módulo ' + entrega.modulo), '.']),
       paso(['Entra en ', negrita('Tema ' + entrega.tema + ' · ' + entrega.temaNombre), '.']),
       paso(['Abre ', negrita('«' + nombreAula + '»'), '.']),

@@ -93,9 +93,105 @@
     'm3-4': ['Cinco fichas: nombre, nivel y si puede entrar a una IA gratuita.', 'Comprobaste un dato de la respuesta.',
       'Una práctica concreta para mañana.']
   };
+  /* Ayuda de cada paso (pedido del 04-12-2026): un botón discreto al pie del panel explica más qué hacer.
+     haz: qué haces, en orden; ojo: el error más común. El ejemplo ficticio sale de ayudas.js. */
+  var AYUDA = {
+    'm2-1': [
+      { haz: ['Piensa en un correo, una minuta o un informe que tengas que escribir esta semana.',
+        'Escribe qué texto es y para quién: su cargo y si lo tratas de usted o de tú.',
+        'Agrega qué quieres lograr o cuidar con esa persona.'], ojo: 'Si no tienes uno a mano, toma el de los datos de prueba y adáptalo.' },
+      { haz: ['Toca «Copiar y abrir Gemini» y pega el prompt (Ctrl + V).',
+        'Cambia cada [corchete] por tu caso: tu cargo, quién lo lee, el objetivo, el tono y tus apuntes.',
+        'Si algo no calza, pide un solo cambio con el 2.º prompt.', 'Cuando quede bien, pega aquí la versión final.'],
+        ojo: 'Compara cada dato con tus apuntes y borra lo que la IA haya agregado por su cuenta.' },
+      { haz: ['En «tono», di cómo quedó (formal, cercano…) y qué cambiaste para lograrlo.',
+        'En «lo que corregiste», nombra algo que la IA agregó o equivocó y que tú arreglaste.'],
+        ojo: '«Lo revisé» no basta: di qué cambió.' }
+    ],
+    'm2-2': [
+      { haz: ['Piensa en algo que escribes varias veces por semana: la respuesta a una consulta, un aviso, una confirmación.',
+        'Escribe qué texto es y a quién va.'], ojo: 'Elige uno que de verdad repitas: es la base de toda la entrega.' },
+      { haz: ['Copia la base del prompt y complétala aquí.', 'Llena cada sección: rol, tarea, restricciones, ejemplos e información.',
+        'Deja entre [corchetes] lo que cambia cada vez.', 'Junto a cada parte, anota el nombre de la técnica que usaste.'],
+        ojo: 'Sin [corchetes] no es una plantilla: es un texto fijo.' },
+      { haz: ['Abre un chat nuevo en Gemini.', 'Pega tu versión 1 y llena los [corchetes] con un caso inventado.',
+        'Copia aquí lo que respondió, tal cual.'], ojo: 'No retoques el resultado: tiene que verse lo que salió.' },
+      { haz: ['Mira el resultado de la versión 1: ¿qué falló o qué sobró?', 'Toca «Partir de la versión 1» para copiarla aquí.',
+        'Cambia una sola cosa para arreglarlo: una regla, un ejemplo o el largo.'], ojo: 'Si cambias varias cosas, no sabrás cuál funcionó.' },
+      { haz: ['Abre otro chat nuevo.', 'Pega la versión 2 con los mismos datos de la prueba anterior.',
+        'Copia aquí el resultado y compáralo con el de la versión 1.'], ojo: 'Usa los mismos datos: si cambias el caso, la comparación no sirve.' }
+    ],
+    'm2-3': [
+      { haz: ['Elige algo que tengas que presentar en tu trabajo.', 'Escribe quién lo verá y qué le importa.',
+        'Resume en una frase con verbo lo que la presentación tiene que probar.'],
+        ojo: 'El mensaje es una conclusión («Conviene pedir factura y guía juntas»), no un tema («Facturas»).' },
+      { haz: ['Toca «Copiar y abrir Gemini» y cambia los [corchetes] por tu audiencia, tu mensaje y tus datos.',
+        'Guarda el borrador que te dé, sin tocarlo.', 'Pega aquí los 6 títulos: uno por lámina, cada uno con su conclusión.'],
+        ojo: '«Antecedentes» o «Datos» no dicen nada: el título dice qué muestra la lámina.' },
+      { haz: ['Revisa el borrador de la IA lámina por lámina.', 'Marca lo genérico, lo que no apoya tu mensaje y cada cifra que no viene de tus datos.',
+        'Elige tres arreglos y anota en cada fila lo que había y lo que hiciste.', 'Después arma las láminas en Google Slides o Gamma.'],
+        ojo: 'Sé concreto: «La lámina 3 tenía un párrafo de cinco líneas; lo pasé a dos viñetas».' }
+    ],
+    'm2-4': [
+      { haz: ['Piensa en un cálculo que hoy haces a mano en una planilla.', 'Escríbelo como pregunta, en una línea: «¿Cuánto…?», «¿Cuántos…?».'],
+        ojo: 'Tiene que poder responderse con una fórmula.' },
+      { haz: ['Descarga la planilla y arma una tabla de 5 a 8 filas con datos inventados.', 'Calcula el resultado a mano o con la calculadora.',
+        'Anota aquí ese resultado, antes de pedir la fórmula.'], ojo: 'El resultado a mano es tu control: sin él no sabrás si la fórmula está bien.' },
+      { haz: ['Toca «Copiar y abrir Gemini» y cambia los [corchetes] por tus columnas y celdas.', 'Pega aquí la fórmula tal como te la dio.',
+        'Aplícala en la planilla y mira si da lo mismo que tu cálculo a mano.'], ojo: 'No pegues tu planilla en la IA: describe las columnas.' },
+      { haz: ['Cambia un dato de la tabla o copia la fórmula a otra celda.', 'Mira si el resultado cambia como esperabas.',
+        'Anota qué pasó, cómo lo notaste y cómo lo corregiste.'], ojo: 'Si no aparece ningún error, quita los $, copia la fórmula y mira qué cambia.' }
+    ],
+    'm3-1': [
+      { haz: ['Piensa en un problema de tu sector que te conviene entender mejor.', 'Escríbelo como pregunta, en una línea.'],
+        ojo: 'Que sea de tu trabajo, no un tema general.' },
+      { haz: ['Acota tu pregunta: el tema, el lugar (Chile, oficinas pequeñas…) o el período.', 'Escribe dos preguntas que se respondan buscando información.'],
+        ojo: '«¿Qué opinan…?» no se responde buscando; «¿Qué recomiendan las guías…?» sí.' },
+      { haz: ['Haz tu primera pregunta en Perplexity y abre cada fuente que cita.', 'Crea un cuaderno en Gemini Notebook con fuentes que abriste y hazle la segunda pregunta.',
+        'Anota cuatro fuentes, una por ficha: título, quién la publica, fecha, enlace y herramienta.'],
+        ojo: 'El enlace es el de la página de origen, no el de Perplexity ni el de Notebook.' }
+    ],
+    'm3-2': [
+      { haz: ['Elige el tema de tu trabajo que vas a contrastar; puede ser el de la entrega anterior.', 'Escríbelo como pregunta, en una línea.'],
+        ojo: 'Si traes la pregunta de la entrega anterior, revisa que siga calzando.' },
+      { haz: ['En cada ficha, pega el título y el enlace de una fuente.', 'Anota quién la escribe, de cuándo es y en qué se apoya.',
+        'Según eso, marca su confiabilidad: alta, media o baja.'], ojo: 'Sin autor ni fecha, una fuente no es de confiabilidad alta.' },
+      { haz: ['Escribe de 5 a 8 líneas, ordenadas por ideas y no fuente por fuente.', 'Pon entre paréntesis la fuente de cada afirmación: (fuente 1).',
+        'Di qué queda sin respaldo o en qué no coinciden.'], ojo: 'Afirma solo lo que respalda una fuente confiable.' }
+    ],
+    'm3-3': [
+      { haz: ['Revisa lo que encontraste en tus fuentes.', 'Escribe cada hallazgo en una o dos líneas.', 'Agrega su cita en el texto: (Autor, año).'],
+        ojo: 'Sin cita no es un hallazgo: es una opinión.' },
+      { haz: ['Por cada hallazgo, escribe una frase que diga el resultado.', 'Usa una frase completa, con verbo.'],
+        ojo: '«La inasistencia» es un tema; el mensaje dice qué pasa con ella.' },
+      { haz: ['Por cada hallazgo, propón qué hacer.', 'Di quién lo hace y para cuándo.'],
+        ojo: 'Cada recomendación sale de un hallazgo, no de una idea nueva.' },
+      { haz: ['Lista todas las fuentes que citaste.', 'Escríbelas en APA 7: Autor (año). Título. Sitio. Enlace.',
+        'Si le pides el formato a la IA, revisa cada dato.'], ojo: 'Cada cita del texto tiene su referencia, y al revés.' }
+    ],
+    'm3-4': [
+      { haz: ['Piensa en cinco tipos de información que manejas: avisos, fichas, planillas, correos…',
+        'En cada ficha, anota el nombre del tipo, su nivel y si trae datos personales.', 'Decide si puede entrar a una IA gratuita y por qué.'],
+        ojo: 'Escribe el nombre del tipo, nunca su contenido.' },
+      { haz: ['Pídele a la IA algo breve de tu cargo, sin datos reales.', 'Elige un dato de la respuesta y compruébalo.',
+        'Anota qué pediste, qué te dio, qué comprobaste y si viste algún riesgo.'], ojo: 'Comprueba en una fuente o con un cálculo, no preguntándole de nuevo a la IA.' },
+      { haz: ['Escribe algo concreto que harás desde mañana para usar la IA con seguridad.', 'Que diga qué harás y en qué momento.'],
+        ojo: '«Tener cuidado» no es una práctica: di qué harás.' }
+    ]
+  };
+  var AYUDA_INICIO = { haz: ['Escribe tu nombre y tu cargo: salen impresos en el archivo.', 'Mira la ruta: son los pasos de esta actividad.',
+    '¿No tienes un caso a mano? Abre los datos de prueba o carga el ejemplo y cámbialo por el tuyo.'],
+    ojo: 'Lo que escribes se guarda en este navegador: puedes cerrar y volver.' };
+  var AYUDA_FINAL = { haz: ['Revisa la lista: cada paso dice si está listo.', 'Descarga tu archivo.',
+    'En el aula, entra al tema → «Entrega y revisión docente» → «Agregar entrega», adjunta el archivo y pulsa «Guardar cambios».'],
+    ojo: 'Si se acaba el tiempo, descarga y sube lo que tengas: tienes un reenvío.' };
+
   var ruta = RUTA[id];
   if (!ruta) return;
-  ruta.pasos.forEach(function (p, k) { if (LISTO[id] && LISTO[id][k]) p.listo = LISTO[id][k]; });
+  ruta.pasos.forEach(function (p, k) {
+    if (LISTO[id] && LISTO[id][k]) p.listo = LISTO[id][k];
+    if (AYUDA[id] && AYUDA[id][k]) p.ayuda = AYUDA[id][k];
+  });
 
   /* ---------- Piezas ---------- */
   function h(tag, props, hijos) {
@@ -147,9 +243,9 @@
   entrega.partes.forEach(function (p) { if (p.tipo === 'seccion') seccionActual = p.titulo; else seccionDe[p.id] = seccionActual; });
 
   /* ---------- Los pasos: 0 = antes de empezar; luego los de la ruta; al final, descargar y subir ---------- */
-  var pasos = [{ t: 'Tus datos y tu caso', corto: 'Inicio', inicio: true }]
+  var pasos = [{ t: 'Tus datos y tu caso', corto: 'Inicio', inicio: true, ayuda: AYUDA_INICIO }]
     .concat(ruta.pasos.map(function (p) { return Object.assign({ corto: p.t }, p); }))
-    .concat([{ t: 'Descarga y sube', corto: 'Descarga', final: true }]);
+    .concat([{ t: 'Descarga y sube', corto: 'Descarga', final: true, ayuda: AYUDA_FINAL }]);
   var total = pasos.length;
   var actual = 0, arrancado = false;
 
@@ -178,9 +274,11 @@
   var anterior = h('button', { type: 'button', class: 'btn sec g-ant', text: '← Anterior' });
   var siguiente = h('button', { type: 'button', class: 'btn g-sig', text: 'Siguiente →' });
   var puntos = h('div', { class: 'g-puntos', 'aria-hidden': 'true' });
+  var ayudaPaso = h('button', { type: 'button', class: 'g-ayuda-paso', 'aria-haspopup': 'dialog' },
+    [h('span', { 'aria-hidden': 'true', text: '?' }), '¿Cómo lo hago?']);
   var panel = h('aside', { class: 'g-panel', 'aria-labelledby': 'g-titulo' }, [
     contador, titulo, seccion, que, extra,
-    h('div', { class: 'g-nav' }, [anterior, siguiente])
+    h('div', { class: 'g-nav' }, [ayudaPaso, anterior, siguiente])
   ]);
   titulo.id = 'g-titulo';
 
@@ -410,12 +508,46 @@
       tarjetas.forEach(function (t) { extra.appendChild(t); });
       verPrompt(0);
     }
-    var detalle = (p.aula || []).map(function (k) { return (AY.pasos || [])[k]; }).filter(Boolean);
-    if (detalle.length) {
-      extra.appendChild(h('details', { class: 'g-detalle' }, [h('summary', { text: 'Cómo se hace, en detalle' }),
-        h('ul', {}, detalle.map(function (pa) { return h('li', { text: pa.texto }); }))]));
-    }
   }
+
+  /* ---------- Ayuda del paso: una ventana con qué hacer, un ejemplo ficticio y el error común ---------- */
+  var dialogo = h('dialog', { class: 'g-dialogo', 'aria-labelledby': 'g-dialogo-t' });
+  document.body.appendChild(dialogo);
+  function ejemploDe(p) {
+    var EJ = AY.ejemplo || {};
+    var trozos = [];
+    (p.partes || []).forEach(function (pid) {
+      if (EJ[pid]) { trozos.push(EJ[pid]); return; }
+      // En una tabla, la primera fila del ejemplo
+      var fila = Object.keys(EJ).filter(function (k) { return k.indexOf(pid + '.0.') === 0; }).map(function (k) { return EJ[k]; });
+      if (fila.length) trozos.push(fila.join(' · '));
+    });
+    var t = trozos.join('\n\n').replace(/\n{3,}/g, '\n\n');
+    return t.length > 420 ? t.slice(0, 400).replace(/\s+\S*$/, '') + '…' : t;
+  }
+  function abrirAyuda() {
+    var p = pasos[actual], a = p.ayuda;
+    if (!a) return;
+    dialogo.textContent = '';
+    var ej = (p.inicio || p.final) ? '' : ejemploDe(p);
+    var cerrarBt = h('button', { type: 'button', class: 'btn g-dialogo-ok', text: 'Entendido', onclick: function () { dialogo.close(); } });
+    dialogo.appendChild(h('div', { class: 'g-dialogo-c' }, [
+      h('div', { class: 'g-dialogo-arriba' }, [
+        h('p', { class: 'g-et', text: p.inicio ? 'Antes de empezar' : p.final ? 'Último paso' : 'Paso ' + actual + ' de ' + (total - 2) }),
+        h('button', { type: 'button', class: 'g-dialogo-x', 'aria-label': 'Cerrar', text: '×', onclick: function () { dialogo.close(); } })
+      ]),
+      h('h2', { class: 'g-dialogo-t', id: 'g-dialogo-t', text: p.t }),
+      h('ol', { class: 'g-dialogo-haz' }, a.haz.map(function (t) { return h('li', { text: t }); })),
+      ej ? h('div', { class: 'g-dialogo-ej' }, [h('p', { class: 'g-et', text: 'Ejemplo ficticio' + (AY.quien ? ' · ' + AY.quien.split(',')[0] : '') }),
+        h('p', { class: 'g-dialogo-ej-t', text: ej })]) : null,
+      a.ojo ? h('p', { class: 'g-dialogo-ojo' }, [h('b', { text: 'Ojo: ' }), a.ojo]) : null,
+      cerrarBt
+    ]));
+    dialogo.showModal();
+    cerrarBt.focus();
+  }
+  ayudaPaso.addEventListener('click', abrirAyuda);
+  dialogo.addEventListener('click', function (e) { if (e.target === dialogo) dialogo.close(); });   // tocar fuera cierra
 
   /* ---------- Ir a un paso ---------- */
   function fichaDelPaso(n) {
@@ -445,6 +577,7 @@
     que.textContent = p.inicio ? 'Escribe tu nombre y tu cargo: van en el archivo. Si no tienes un caso a mano, abre los datos de prueba.'
       : p.final ? 'Revisa lo que falta, descarga tu archivo y súbelo en el aula.' : p.que;
     pintarExtra(actual);
+    ayudaPaso.hidden = !p.ayuda;
     var f = fichaDelPaso(actual);
     if (f && desdeAtras) verFicha(Object.keys(fichas).filter(function (k) { return fichas[k] === f; })[0], f.filas.length - 1, false);
     pintarNav();
@@ -479,7 +612,7 @@
   siguiente.addEventListener('click', avanzar);
   anterior.addEventListener('click', retroceder);
   document.addEventListener('keydown', function (e) {
-    if (!document.body.classList.contains('guiado')) return;
+    if (!document.body.classList.contains('guiado') || dialogo.open) return;
     var t = e.target.tagName;
     if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); avanzar(); }

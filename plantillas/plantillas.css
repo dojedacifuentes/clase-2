@@ -225,14 +225,6 @@ textarea.mono{font-family:var(--mono);font-size:15px}
 .tarjeta .blanco{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;
   color:var(--tx-2);white-space:nowrap;border-radius:6px}
 .tarjeta .blanco:hover{color:#fff}
-/* Ir directo a «Agregar entrega» de la tarea de ese tema en el aula (04-12) */
-.tarjeta .entregar{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:36px;font:600 13.5px/1.2 var(--cuerpo);
-  color:var(--fu-claro);white-space:nowrap;text-decoration:none;border-radius:6px}
-.tarjeta .entregar:hover{color:#fff}
-.tarjeta .entregar .i{width:16px;height:16px}
-.subir-aula{margin-top:22px;padding:16px 18px;border-radius:16px;background:rgba(var(--fu-rgb),.08);border:1px solid rgba(var(--fu-rgb),.45)}
-.subir-t{margin-bottom:12px;color:var(--tx)}
-.subir-nota{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--tx-2)}
 /* Portada: los cuatro pasos, siempre a la vista (04-12) */
 .flujo{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;counter-reset:flujo}
 .flujo li{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px 12px 13px;border-radius:14px;

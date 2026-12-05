@@ -70,11 +70,6 @@
   window.PLANTILLAS = {
     taller: 'Taller 2',
     aula: 'formacion.empoderatech.com',
-    /* La tarea «Entrega y revisión docente» de cada tema en el aula (curso 2), para ir directo a subir el archivo */
-    tareas: { 'm2-1': 325, 'm2-2': 326, 'm2-3': 327, 'm2-4': 328, 'm3-1': 329, 'm3-2': 330, 'm3-3': 331, 'm3-4': 332 },
-    enlaceEntrega: function (id) {
-      return 'https://formacion.empoderatech.com/mod/assign/view.php?id=' + this.tareas[id] + '&action=editsubmission';
-    },
     avisoWeb: 'Antes de subir: cambia nombres, RUT, montos y documentos por datos inventados. ' +
       'Con datos reales, la entrega queda en 0 puntos y se reenvía.',
     modulos: [

@@ -246,43 +246,23 @@
   function recorridoPortada() {
     var main = document.querySelector('main.indice');
     if (!main) return;
-    var AULA = 'formacion.empoderatech.com';
-    var flujo = [
-      { n: '1', t: 'Abre la de tu tema', d: 'Una plantilla por cada práctica evaluada del aula.' },
-      { n: '2', t: 'Complétala aquí', d: 'Paso a paso, con el prompt listo y un ejemplo.' },
-      { n: '3', t: 'Descárgala', d: 'En Word o PDF; la de planillas, en Excel.' },
-      { n: '4', t: 'Súbela al aula Moodle', d: 'El botón «Entregar en el aula» abre la entrega de esa tarea.', c: 'rc-fin' }
-    ];
+    // Dos paradas (pedido del 04-12: más sencillo y sin empujar a la primera actividad): qué es esto y dónde están las 8
     var R = crearRecorrido({
       clave: 'plantillas-recorrido-portada',
       pagina: main,
       paradas: [
         { centro: true, kicker: 'Cómo funciona esta página', titulo: 'Tus actividades del aula, listas para entregar',
-          seguir: 'Ver cómo →', saltar: 'Ya la conozco',
+          seguir: 'Siguiente →', saltar: 'Ya la conozco',
           cuerpo: function (c) {
-            c.appendChild(h('p', { class: 'rc-d' }, ['En el aula Moodle, cada tema tiene una ', h('b', { text: 'práctica evaluada' }),
-              '. Aquí la desarrollas y la descargas lista para subirla allá.']));
-            c.appendChild(rutaVisual(flujo));
-          } },
-        { el: '.flujo', t: 'Cuatro pasos, siempre los mismos', d: 'Abre, completa, descarga y sube. Esta guía queda aquí arriba por si la olvidas.' },
-        { el: '#grupo-m2-lista', t: 'Una tarjeta por actividad del aula', d: 'Mismo nombre y mismo orden que en el aula: módulo 2, temas 1 a 4. Abajo están las del módulo 3.' },
-        { el: '#entrega-m2-1', t: 'Toca la de tu tema', d: 'Se abre la plantilla: te guía paso a paso y te muestra un ejemplo.' },
-        { el: '#entrega-m2-1 .blanco', t: '¿Prefieres tu computador?', d: 'Baja la plantilla en blanco y complétala en Word o Excel.' },
-        { el: '#entrega-m2-1 .entregar', t: 'Directo a la entrega', d: 'Abre «Agregar entrega» de esa misma tarea en el aula. Cada tarjeta lleva a la suya.' },
-        { el: '.privacidad', t: 'Nada se envía', d: 'Lo que escribes queda guardado en este navegador hasta que lo descargas. Puedes cerrar y volver.' },
-        { centro: true, kicker: 'Y al final', titulo: 'La subes al aula Moodle', seguir: 'Abrir la primera actividad →', saltar: 'Cerrar',
-          alSeguir: function () { R.cerrar(true); location.href = 'entrega-m2-1.html'; return false; },
-          cuerpo: function (c) {
-            c.appendChild(h('figure', { class: 'rc-captura' }, [
-              h('img', { src: '../img/aula-agregar-entrega.jpg', width: 550, height: 340, alt: 'En el aula: el botón «Agregar entrega» y, debajo, el estado de la entrega.' })
-            ]));
+            c.appendChild(h('p', { class: 'rc-d' }, ['Cada tema del aula Moodle tiene una ', h('b', { text: 'práctica evaluada' }),
+              '. Aquí la desarrollas paso a paso y la descargas para subirla allá.']));
             c.appendChild(rutaVisual([
-              { n: '1', t: 'Toca «Entregar en el aula»', d: 'En la tarjeta o al final de la plantilla: abre la entrega de esa tarea.' },
-              { n: '2', t: '¿Te pide entrar?', d: 'Ingresa a ' + AULA + ' con tu usuario y vuelve a tocar el botón.' },
-              { n: '3', t: 'Adjunta tu archivo', d: 'El Word, PDF o Excel que descargaste.' },
-              { n: '↑', t: '«Guardar cambios»', d: 'Listo: queda enviada para revisión.', c: 'rc-fin' }
+              { n: '1', t: 'Abre la de tu tema' }, { n: '2', t: 'Complétala aquí' },
+              { n: '3', t: 'Descárgala' }, { n: '4', t: 'Súbela al aula Moodle', c: 'rc-fin' }
             ], 'rc-compacta'));
-          } }
+          } },
+        { el: '#actividades', t: 'Elige la de tu tema', seguir: 'Ver las actividades',
+          d: 'Son las 8 prácticas del aula: 4 del módulo 2 y 4 del módulo 3. Toca la que te toca, o baja su plantilla en blanco.' }
       ]
     });
     var bt = document.getElementById('ver-recorrido');
@@ -296,7 +276,6 @@
     var G = window.GUIA;
     if (!G || window.RECORRIDO) return;
     var pasosRuta = G.pasos.filter(function (p) { return !p.inicio && !p.final; });
-    var nPrompt = G.conPrompt(), nFichas = G.conFichas();
     var pasoAntes = 0;
     function en(n) { return function () { if (G.actual() !== n) G.ir(n); }; }
 
@@ -306,26 +285,17 @@
       alAbrir: function () { pasoAntes = G.actual(); },
       alCerrar: function (terminado) { G.ir(terminado ? 0 : pasoAntes); },
       paradas: [
-        { centro: true, kicker: 'Cómo funciona esta plantilla', titulo: G.entrega.titulo, seguir: 'Ver cómo se usa →', saltar: 'Ya la conozco',
+        // Cuatro paradas (pedido del 04-12: más sencillo y expedito)
+        { centro: true, kicker: 'Cómo funciona esta plantilla', titulo: G.entrega.titulo, seguir: 'Siguiente →', saltar: 'Ya la conozco',
           cuerpo: function (c) {
-            c.appendChild(h('p', { class: 'rc-d', text: G.entrega.bajada || '' }));
-            c.appendChild(rutaVisual([{ n: '·', t: 'Tus datos', c: 'rc-ini' }]
-              .concat(pasosRuta.map(function (s, i) { return { n: String(i + 1), t: s.t }; }))
-              .concat([{ n: '↓', t: 'Descargas y subes al aula', c: 'rc-fin' }])));
-            c.appendChild(h('p', { class: 'rc-nota', text: pasosRuta.length + ' pasos · unos ' + G.minutos + ' minutos · nada se envía: se guarda en tu navegador.' }));
+            c.appendChild(rutaVisual(pasosRuta.map(function (s, i) { return { n: String(i + 1), t: s.t }; })
+              .concat([{ n: '↓', t: 'Descargas y subes al aula', c: 'rc-fin' }]), 'rc-compacta'));
+            c.appendChild(h('p', { class: 'rc-nota', text: 'Unos ' + G.minutos + ' minutos. Se guarda solo en este navegador.' }));
           } },
-        { preparar: en(0), el: '.g-progreso', t: 'Tu ruta', d: 'Cada círculo es un paso. Se marca con ✓ cuando lo completas; tócalo para ir directo.' },
-        { preparar: en(0), el: '.persona', t: 'Tus datos', d: 'Nombre y cargo: salen impresos en el archivo que entregas.' },
-        { preparar: en(0), el: '.ayuda-ejemplo', t: '¿Sin caso a mano?', d: 'Carga el ejemplo (es ficticio) y cámbialo por tu caso.' },
-        { preparar: en(1), el: '.g-panel', t: 'Qué haces en cada paso', d: 'A la izquierda, la instrucción y cuándo está listo. Lee esto antes de escribir.' },
-        nPrompt > 0 ? { preparar: en(nPrompt), el: '.g-prompt:not([hidden])', t: 'El prompt, ya escrito',
-          d: '«Copiar y abrir» lo copia y abre la IA. Pégalo con Ctrl + V y cambia lo que está en [corchetes] por tu caso.' } : null,
-        { preparar: en(1), el: '.g-escenario .parte.g-activo', t: 'Aquí escribes', d: 'Pega lo que te dio la IA y revísalo. Se guarda solo en este navegador mientras escribes.' },
-        nFichas > 0 ? { preparar: en(nFichas), el: '.g-fichas-pes', t: 'Una ficha por fila', d: 'Completa una ficha y pasa a la siguiente; cada una se marca con ✓.' } : null,
-        { preparar: en(1), el: '.g-nav', t: 'Avanza', d: '«Siguiente» te lleva al paso que sigue. Puedes volver atrás cuando quieras.' },
-        { preparar: en(G.pasos.length - 1), el: '.g-final .cierre', t: 'Descarga y sube', d: 'Al final descargas tu archivo y la lista te avisa si falta algo.' },
-        { preparar: en(G.pasos.length - 1), el: '#ir-entrega', t: 'Directo a tu entrega', d: 'Abre «Agregar entrega» de esta misma tarea en el aula Moodle. Adjunta el archivo y pulsa «Guardar cambios».' },
-        { preparar: en(0), el: '.g-herr', t: 'Tu tiempo y esta ayuda', d: 'Activa la cuenta regresiva de ' + G.minutos + ' minutos si quieres. «Cómo funciona» repite este recorrido.' }
+        { preparar: en(1), el: '.g-panel', t: 'Qué haces', d: 'Cada paso dice qué hacer, cuándo está listo y, si usas IA, trae el prompt para copiar.' },
+        { preparar: en(1), el: '.g-escenario .parte.g-activo', t: 'Aquí escribes', d: 'En gris ves un ejemplo ficticio. Lo que escribes se guarda solo.' },
+        { preparar: en(1), el: '.g-nav', t: 'Avanza o pide ayuda', seguir: 'Empezar',
+          d: '«Siguiente» pasa al paso que sigue. «¿Cómo lo hago?» explica el paso en detalle, con un ejemplo.' }
       ]
     });
   }
