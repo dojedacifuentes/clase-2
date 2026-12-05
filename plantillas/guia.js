@@ -262,9 +262,7 @@
   var reloj = h('button', { type: 'button', class: 'g-reloj', 'aria-live': 'off', title: 'Cuenta regresiva de la entrega' });
   var progreso = h('ol', { class: 'g-progreso', 'aria-label': 'Pasos de la entrega' });
   var vista = h('button', { type: 'button', class: 'g-vista', text: 'Ver todo en una página' });
-  var ayudaBt = h('button', { type: 'button', class: 'g-ayuda', title: 'Ver de nuevo el recorrido por la plantilla',
-    onclick: function () { if (window.RECORRIDO) window.RECORRIDO.abrir(); } }, [h('span', { 'aria-hidden': 'true', text: '?' }), ' Cómo funciona']);
-  var barra = h('div', { class: 'g-barra' }, [progreso, h('div', { class: 'g-herr' }, [ayudaBt, reloj, vista])]);
+  var barra = h('div', { class: 'g-barra' }, [progreso, h('div', { class: 'g-herr' }, [reloj, vista])]);
 
   var contador = h('p', { class: 'g-contador' });
   var titulo = h('h2', { class: 'g-titulo', tabindex: '-1' });
@@ -275,7 +273,7 @@
   var siguiente = h('button', { type: 'button', class: 'btn g-sig', text: 'Siguiente →' });
   var puntos = h('div', { class: 'g-puntos', 'aria-hidden': 'true' });
   var ayudaPaso = h('button', { type: 'button', class: 'g-ayuda-paso', 'aria-haspopup': 'dialog' },
-    [h('span', { 'aria-hidden': 'true', text: '?' }), '¿Cómo lo hago?']);
+    [h('span', { 'aria-hidden': 'true', text: '?' }), '¿Dudas con este paso?']);
   var panel = h('aside', { class: 'g-panel', 'aria-labelledby': 'g-titulo' }, [
     contador, titulo, seccion, que, extra,
     h('div', { class: 'g-nav' }, [ayudaPaso, anterior, siguiente])

@@ -189,7 +189,7 @@
       if (!abierto) return;
       abierto = false;
       clearTimeout(timer);
-      try { localStorage.setItem(cfg.clave, 'visto'); } catch (e) { /* sin almacenamiento */ }
+      try { sessionStorage.setItem(cfg.clave, 'visto'); } catch (e) { /* sin almacenamiento */ }
       pagina.style.transform = '';
       foco.classList.remove('on');
       [velo, foco, tarjeta].forEach(function (x) { x.remove(); });
@@ -227,8 +227,9 @@
     });
 
     var api = { abrir: abrir, cerrar: cerrar };
+    // Se abre por defecto cada vez que se entra (pedido del 04-12); solo no se repite al recargar en la misma pestaña
     var visto = null;
-    try { visto = localStorage.getItem(cfg.clave); } catch (e) { /* sin almacenamiento */ }
+    try { visto = sessionStorage.getItem(cfg.clave); } catch (e) { /* sin almacenamiento */ }
     if (!visto || /[?&]recorrido\b/.test(location.search)) setTimeout(abrir, 350);
     return api;
   }
@@ -265,8 +266,6 @@
           d: 'Son las 8 prácticas del aula: 4 del módulo 2 y 4 del módulo 3. Toca la que te toca, o baja su plantilla en blanco.' }
       ]
     });
-    var bt = document.getElementById('ver-recorrido');
-    if (bt) bt.addEventListener('click', R.abrir);
   }
 
   /* =====================================================================
@@ -295,7 +294,7 @@
         { preparar: en(1), el: '.g-panel', t: 'Qué haces', d: 'Cada paso dice qué hacer, cuándo está listo y, si usas IA, trae el prompt para copiar.' },
         { preparar: en(1), el: '.g-escenario .parte.g-activo', t: 'Aquí escribes', d: 'En gris ves un ejemplo ficticio. Lo que escribes se guarda solo.' },
         { preparar: en(1), el: '.g-nav', t: 'Avanza o pide ayuda', seguir: 'Empezar',
-          d: '«Siguiente» pasa al paso que sigue. «¿Cómo lo hago?» explica el paso en detalle, con un ejemplo.' }
+          d: '«Siguiente» pasa al paso que sigue. ¿Dudas? «?» explica qué hacer en el paso que estás viendo, con un ejemplo.' }
       ]
     });
   }
