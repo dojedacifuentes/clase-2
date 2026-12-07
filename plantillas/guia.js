@@ -41,11 +41,11 @@
       { t: 'Versión 2: cambia una cosa', que: 'Parte de la versión 1 y cambia una sola cosa para arreglar lo que falló.', partes: ['version-2'], ver: 'texto-1', partirDe: 'version-1' },
       { t: 'Pruébala y compara', que: 'Mismos datos, chat nuevo: debe salir con la misma estructura y el mismo tono.', partes: ['texto-2'], aula: [3], ver: 'texto-1' }
     ] },
-    'm2-3': { tipo: 'Presentación en dos páginas', pasos: [
+    'm2-3': { tipo: 'Guion de tu presentación', pasos: [
       { t: 'Audiencia y mensaje', que: 'Quién la verá, qué le importa y la frase que tu presentación tiene que probar.', partes: ['audiencia', 'mensaje'], aula: [0] },
-      { t: 'Esquema de 6 láminas', que: 'Una idea por lámina y un título que diga su conclusión.', partes: ['esquema'], aula: [1], ver: 'mensaje' },
-      { t: 'Depura lo que hizo la IA', que: 'Tres arreglos: lo que había y lo que hiciste. Después armas las láminas.', partes: ['depuracion'], aula: [2, 3] }
-    ] },
+      { t: 'Tus 6 láminas, depuradas', que: 'Pide el borrador a la IA, depúralo y escribe aquí el título y las viñetas de cada lámina.', partes: ['esquema'], aula: [1, 2], ver: 'mensaje' },
+      { t: 'Nota de depuración', que: 'Tres arreglos que hiciste al borrador de la IA: lo que había y lo que hiciste.', partes: ['depuracion'], aula: [2] }
+    ], final: { t: 'Arma tus láminas y súbelas', corto: 'Láminas', que: 'Descarga tu guion, conviértelo en láminas con una IA y sube al aula la presentación en PDF.' } },
     'm2-4': { tipo: 'Planilla comprobada', pasos: [
       { t: 'Tu pregunta', que: 'Algo que hoy calculas a mano en tu planilla, en una línea.', partes: ['pregunta'], aula: [0] },
       { t: 'Tabla de prueba y cálculo a mano', que: 'Arma la tabla en la planilla y anota el resultado que sacaste a mano, antes de pedir la fórmula.', partes: ['tabla-prueba', 'a-mano'], aula: [1], planilla: true },
@@ -80,7 +80,7 @@
       'Una línea sobre el tono y otra sobre lo que corregiste.'],
     'm2-2': ['Dice qué texto repites y a quién va.', 'Tiene secciones, [corchetes] en lo que cambia y el nombre de cada técnica.',
       'Pegaste lo que generó, sin retocarlo.', 'Es la versión 1 con un solo cambio.', 'Pegaste el resultado nuevo, con los mismos datos.'],
-    'm2-3': ['Dice quién la verá y la frase que tiene que probar.', 'Seis láminas; cada título dice su conclusión.',
+    'm2-3': ['Dice quién la verá y la frase que tiene que probar.', 'Seis láminas, cada una con un título que dice su conclusión y hasta 3 viñetas.',
       'Tres arreglos: lo que había y lo que hiciste.'],
     'm2-4': ['Tu pregunta, en una línea.', 'La tabla tiene datos inventados y anotaste el resultado a mano.',
       'Pegaste la fórmula tal como te la dio.', 'Cambiaste un dato y anotaste qué pasó.'],
@@ -126,10 +126,11 @@
         'Resume en una frase con verbo lo que la presentación tiene que probar.'],
         ojo: 'El mensaje es una conclusión («Conviene pedir factura y guía juntas»), no un tema («Facturas»).' },
       { haz: ['Toca «Copiar y abrir Gemini» y cambia los [corchetes] por tu audiencia, tu mensaje y tus datos.',
-        'Guarda el borrador que te dé, sin tocarlo.', 'Pega aquí los 6 títulos: uno por lámina, cada uno con su conclusión.'],
+        'Guarda el borrador que te dé, sin tocarlo.', 'Depúralo: quita lo genérico, lo que no apoya tu mensaje y cada cifra que no viene de tus datos.',
+        'Escribe aquí cada lámina ya depurada: su título y hasta 3 viñetas.'],
         ojo: '«Antecedentes» o «Datos» no dicen nada: el título dice qué muestra la lámina.' },
-      { haz: ['Revisa el borrador de la IA lámina por lámina.', 'Marca lo genérico, lo que no apoya tu mensaje y cada cifra que no viene de tus datos.',
-        'Elige tres arreglos y anota en cada fila lo que había y lo que hiciste.', 'Después arma las láminas en Google Slides o Gamma.'],
+      { haz: ['Compara el borrador de la IA con tus 6 láminas depuradas.',
+        'Elige tres arreglos y anota en cada fila lo que había y lo que hiciste.'],
         ojo: 'Sé concreto: «La lámina 3 tenía un párrafo de cinco líneas; lo pasé a dos viñetas».' }
     ],
     'm2-4': [
@@ -188,6 +189,9 @@
 
   var ruta = RUTA[id];
   if (!ruta) return;
+  if (id === 'm2-3') ruta.final.ayuda = { haz: ['Descarga tu guion en PDF.', 'Súbelo a Gamma, Gemini Canvas, ChatGPT o Claude y pega el pedido.',
+    'Revisa las 8 láminas: sin párrafos, letra grande y sin datos nuevos.', 'Exporta la presentación a PDF y súbela al aula.'],
+    ojo: 'Al aula va la presentación, no el guion.' };
   ruta.pasos.forEach(function (p, k) {
     if (LISTO[id] && LISTO[id][k]) p.listo = LISTO[id][k];
     if (AYUDA[id] && AYUDA[id][k]) p.ayuda = AYUDA[id][k];
@@ -245,7 +249,7 @@
   /* ---------- Los pasos: 0 = antes de empezar; luego los de la ruta; al final, descargar y subir ---------- */
   var pasos = [{ t: 'Tus datos y tu caso', corto: 'Inicio', inicio: true, ayuda: AYUDA_INICIO }]
     .concat(ruta.pasos.map(function (p) { return Object.assign({ corto: p.t }, p); }))
-    .concat([{ t: 'Descarga y sube', corto: 'Descarga', final: true, ayuda: AYUDA_FINAL }]);
+    .concat([Object.assign({ t: 'Descarga y sube', corto: 'Descarga', final: true, ayuda: AYUDA_FINAL }, ruta.final || {})]);
   var total = pasos.length;
   var actual = 0, arrancado = false;
 
@@ -573,7 +577,7 @@
     seccion.textContent = sec ? 'Va en: ' + sec.toLowerCase() : '';
     seccion.hidden = !sec;
     que.textContent = p.inicio ? 'Escribe tu nombre y tu cargo: van en el archivo. Si no tienes un caso a mano, abre los datos de prueba.'
-      : p.final ? 'Revisa lo que falta, descarga tu archivo y súbelo en el aula.' : p.que;
+      : p.final ? (p.que || 'Revisa lo que falta, descarga tu archivo y súbelo en el aula.') : p.que;
     pintarExtra(actual);
     ayudaPaso.hidden = !p.ayuda;
     var f = fichaDelPaso(actual);

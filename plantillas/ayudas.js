@@ -111,11 +111,17 @@
         'audiencia': 'La gerenta de administración: conoce el registro de facturas y le importa que se haga sin atrasos.',
         'mensaje': 'Si pedimos a los proveedores enviar cada factura con su guía de despacho, evitamos llamadas y registramos las facturas sin atraso.',
         'esquema.0.1': 'Si pedimos factura y guía juntas, registramos sin llamadas ni atrasos',
+        'esquema.0.2': 'Hoy: facturas sin guía y llamadas para pedirla\nPropuesta: factura y guía en un mismo envío',
         'esquema.1.1': '7 de las 25 facturas del último mes llegaron sin guía de despacho',
+        'esquema.1.2': 'Lo revisé en el registro de facturas del último mes\nSin guía, la factura queda sin registrar',
         'esquema.2.1': 'Cada guía faltante nos obliga a llamar al proveedor',
+        'esquema.2.2': 'Una llamada por cada guía que falta\nLa factura queda pendiente hasta recibirla',
         'esquema.3.1': 'Propongo pedir a todos los proveedores la factura junto con su guía',
+        'esquema.3.2': 'Un solo envío: factura y guía de despacho\nVale para todos los proveedores',
         'esquema.4.1': 'El cambio requiere solo un correo y una línea en las órdenes de compra',
+        'esquema.4.2': 'Un correo a los proveedores con la nueva regla\nUna línea nueva en cada orden de compra',
         'esquema.5.1': 'Le pido aprobar el cambio para avisar a los proveedores',
+        'esquema.5.2': 'Con su visto bueno, aviso a los proveedores esta semana\nRevisamos el resultado al cierre del mes',
         'depuracion.0.1': 'La lámina 2 se titulaba «Contexto».',
         'depuracion.0.2': 'La cambié por «7 de las 25 facturas del último mes llegaron sin guía de despacho».',
         'depuracion.1.1': 'La lámina 5 decía «Ahorro estimado de 10 horas al mes», un dato que no tengo.',
@@ -134,7 +140,8 @@
             'estos datos. Si necesitas un dato que no te di, escribe [FALTA DATO] en vez de inventarlo.' },
         { texto: 'Depura lo que generó la IA: marca cada lámina genérica, cada viñeta que no apoya el mensaje y cada cifra que no ' +
           'viene de tus datos. Corrige o borra, resuelve cada [FALTA DATO] preguntando, sin inventar, y anota cada arreglo.' },
-        { texto: 'Arma las láminas en Google Slides o en Gamma Free, sin párrafos y con letra de 18 puntos o más, y expórtalas a PDF.' }
+        { texto: 'Descarga tu guion en PDF y súbelo a Gamma, Gemini Canvas, ChatGPT o Claude para que arme las láminas (o ármalas en ' +
+          'Presentaciones de Google). Revisa que no tengan párrafos y que la letra sea de 18 puntos o más, y exporta la presentación a PDF.' }
       ],
       kit: {
         bloques: [

@@ -120,24 +120,27 @@
       {
         id: 'm2-3', modulo: 2, tema: 3, temaNombre: 'Presentaciones con IA',
         titulo: 'Depura una presentación de tu trabajo',
-        archivo: 'Paginas-de-tu-presentacion',
-        paginas: 'dos',
-        bajada: 'Tus 6 láminas las armas en Google Slides o Gamma Free. Aquí preparas lo que va antes y después de ' +
-          'ellas en tu PDF: tu mensaje clave y tu audiencia, y tu nota de depuración.',
+        archivo: 'Guion-de-tu-presentacion',
+        paginas: 'tres',
+        bajada: 'El guion de tu presentación, en tres páginas: tu audiencia y tu mensaje clave, el texto de tus 6 láminas ' +
+          'ya depurado y tu nota de depuración. Lo subes a una IA (Gamma, Gemini Canvas, ChatGPT o Claude) para que arme ' +
+          'las láminas, y exportas la presentación a PDF: ese PDF es el que subes al aula.',
         partes: [
-          { tipo: 'seccion', titulo: 'Página antes de tu primera lámina', nota: 'va primero en tu PDF' },
+          { tipo: 'seccion', titulo: 'Página 1 · Antes de tus láminas', nota: 'será tu primera lámina' },
           { tipo: 'caja', id: 'audiencia', alto: 1.6, titulo: 'Audiencia',
             nota: 'quién va a ver tu presentación y qué le importa' },
           { tipo: 'caja', id: 'mensaje', alto: 1.6, titulo: 'Mensaje clave',
             nota: 'una oración con verbo que afirme algo; cada lámina debe apoyarlo' },
-          { tipo: 'tabla', id: 'esquema', alto: 0.9, soloEnLinea: true, titulo: 'Esquema de tus 6 láminas',
-            nota: 'una idea por lámina y un título que diga su conclusión; la última dice qué le pides a tu audiencia',
+          { tipo: 'seccion', salto: true, titulo: 'Página 2 · Tus 6 láminas', nota: 'la IA convierte cada fila en una lámina' },
+          { tipo: 'tabla', id: 'esquema', alto: 1.5, titulo: 'Tus 6 láminas, ya depuradas',
+            nota: 'un título que diga su conclusión y hasta 3 viñetas de una línea; la lámina 6 dice qué le pides a tu audiencia',
             columnas: [
               { encabezado: '', ancho: 2.4, rotulo: true },
-              { encabezado: 'Título de la lámina', ancho: 15.1 }
+              { encabezado: 'Título (su conclusión)', ancho: 6.4 },
+              { encabezado: 'Viñetas (hasta 3, de una línea)', ancho: 8.7 }
             ],
             filas: filas('Lámina', 6) },
-          { tipo: 'seccion', salto: true, titulo: 'Página después de tu última lámina', nota: 'va al final de tu PDF' },
+          { tipo: 'seccion', salto: true, titulo: 'Página 3 · Después de tus láminas', nota: 'será tu última lámina' },
           { tipo: 'tabla', id: 'depuracion', alto: 2.6, titulo: 'Nota de depuración',
             nota: '3 cosas que arreglaste de lo que generó la IA, como un párrafo que pasaste a viñetas o una cifra sin respaldo que borraste',
             columnas: [
@@ -148,29 +151,39 @@
             filas: filas('Arreglo', 3) }
         ],
         copiar: [
-          { id: 'copiar-esquema', texto: 'Copiar el esquema', partes: ['esquema'], junto: 'esquema',
-            listo: 'Copiaste el esquema: pégalo en Google Slides o en Gamma para armar tus láminas.' },
-          { id: 'copiar-inicio', texto: 'Copiar para la primera lámina', partes: ['audiencia', 'mensaje'],
-            listo: 'Copiaste tu audiencia y tu mensaje clave: pégalos en la primera lámina de tu presentación.' },
-          { id: 'copiar-cierre', texto: 'Copiar para la última lámina', partes: ['depuracion'], conTitulo: true,
-            listo: 'Copiaste tu nota de depuración: pégala en la última lámina de tu presentación.' }
+          { id: 'copiar-ia', texto: 'Copiar el pedido con tu texto', formato: 'laminas', porFila: 'esquema',
+            inicio: 'Audiencia y mensaje clave', partes: ['audiencia', 'mensaje', 'esquema', 'depuracion'],
+            pedido: 'Crea una presentación de 8 láminas con este texto, una lámina por bloque (los bloques van separados ' +
+              'por ---): la 1 con mi audiencia y mi mensaje clave; de la 2 a la 7, mis 6 láminas, cada una con su título y ' +
+              'sus viñetas; la 8 con mi nota de depuración. Usa mi texto tal como está: no agregues datos, cifras ni párrafos.',
+            listo: 'Copiaste el pedido con el texto de tus 8 láminas: pégalo en Gamma, Gemini Canvas, ChatGPT o Claude.' }
         ],
         cierre: {
-          titulo: 'Lleva estas páginas a tu PDF',
+          titulo: 'Convierte tu guion en láminas',
           pasos: [
-            'En tu presentación, agrega una lámina al comienzo y otra al final.',
-            'Copia aquí tu audiencia y tu mensaje clave y pégalos en la primera; copia tu nota de depuración y pégala ' +
-              'en la última. Usa letra de 18 puntos o más.',
-            'Exporta todo junto a un solo PDF: en Google Slides, Archivo › Descargar › Documento PDF; en Gamma, ' +
-              'usa la opción de exportar a PDF.'
+            'Descarga tu guion en PDF con el botón de abajo: trae tus tres páginas en orden.',
+            'Elige una herramienta (abajo), sube tu PDF y pídele: «Crea 8 láminas con mi archivo: la 1 con mi audiencia y ' +
+              'mi mensaje clave; de la 2 a la 7, mis 6 láminas, cada una con su título y sus viñetas; la 8 con mi nota de ' +
+              'depuración. Usa mi texto tal como está: no agregues datos, cifras ni párrafos.» Si no puedes subir el PDF, ' +
+              'toca «Copiar el pedido con tu texto» y pégalo.',
+            'Revisa lo que armó: 8 láminas, sin párrafos, letra de 18 puntos o más y ningún dato que no le diste. Si cambió ' +
+              'algo, corrígelo a mano.',
+            'Exporta la presentación a un solo PDF. Ese PDF, no el guion, es el que subes al aula.'
           ],
-          descargas: '¿Prefieres unir archivos PDF por tu cuenta? Descarga estas dos páginas y ponlas antes y ' +
-            'después de tus láminas.'
+          caminos: [
+            { titulo: 'Gamma', texto: 'Toca «+» en la caja de texto, sube tu PDF y escribe el pedido. Para bajarla: menú «…» › ' +
+              'Exportar › PDF. Plan gratis: 400 créditos una sola vez, hasta 10 láminas por pedido y sello «Made by Gamma».' },
+            { titulo: 'Gemini Canvas', texto: 'En Gemini, elige Canvas, adjunta tu PDF y escribe el pedido. Exporta la ' +
+              'presentación a Presentaciones de Google y, ahí, Archivo › Descargar › Documento PDF.' },
+            { titulo: 'ChatGPT o Claude', texto: 'Adjunta tu PDF y escribe el pedido. Claude, en su plan gratis, puede crear el ' +
+              'archivo .pptx; si te dan solo el texto, pégalo en Presentaciones de Google. Descárgala en PDF.' },
+            { titulo: 'Presentaciones de Google, a mano', texto: 'Crea 8 láminas y copia en cada una su texto desde tu guion. ' +
+              'Archivo › Descargar › Documento PDF.' }
+          ]
         },
-        subir: 'Adjunta tu PDF: un solo archivo con la página de tu mensaje clave y tu audiencia, tus 6 láminas ' +
-          'y tu nota de depuración.',
-        aviso: DATOS + ' Va todo en un solo PDF: la página del mensaje clave antes de tus 6 láminas y esta nota ' +
-          'después de ellas, ' + EN_EL_AULA
+        subir: 'Adjunta el PDF de tu presentación (no el guion): la lámina de tu audiencia y tu mensaje clave, tus 6 ' +
+          'láminas y la lámina de tu nota de depuración.',
+        aviso: DATOS + ' Este guion es para la IA: lo que subes al aula es tu presentación exportada a PDF, ' + EN_EL_AULA
       },
       {
         id: 'm2-4', modulo: 2, tema: 4, temaNombre: 'Planillas de cálculo con IA',

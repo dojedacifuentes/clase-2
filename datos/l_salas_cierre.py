@@ -5,7 +5,7 @@ from comunes import B, c1, ico, notas, seccion, ENTREGAS, AULA, GEMINI
 # Lo esencial de cada entrega para la misión de la sala (de «Lo que vas a hacer» del aula, resumido)
 ESENCIAL = {
     (2, 1): ['Un texto de esta semana, con datos inventados.', 'Para quién es, y dos líneas: tono y registro, y lo que corregiste.'],
-    (2, 2): ['Versión 1 con dos técnicas marcadas.', 'Un solo cambio: versión 2. El texto de cada una.'],
+    (2, 2): ['Versión 1 con dos técnicas marcadas: ejemplos, restricciones o encadenamiento.','Un solo cambio: versión 2. El texto de cada una.'],
     (2, 3): ['Mensaje clave y audiencia; seis láminas.', 'Nota de depuración: tres arreglos (lo que había y lo que hiciste).'],
     (2, 4): ['Tabla de prueba de 5 a 8 filas y cálculo a mano.', 'La fórmula de la IA, la comprobación y el error corregido.'],
     (3, 1): ['Tu pregunta, convertida en dos específicas.', 'Cuatro fuentes con dos herramientas, con su cita.'],
@@ -78,7 +78,7 @@ def plantillas(mod):
     <figure class="card qr anim" style="--d:3"><img src="img/qr-plantillas.png" alt="Código QR que abre la página de plantillas del taller 2"><figcaption>o escanéalo con tu celular</figcaption></figure>
   </div>
   {notas('Cada plantilla trae un ejemplo en gris por campo (y el botón «Cargar ejemplo para editar»), datos de prueba para quien no tenga un caso a mano y, en cada paso, el prompt con «Copiar y abrir Gemini». Se completa en el navegador con las partes exactas de «Lo que entregas» y se descarga en Word o en PDF, lista para subir en «Entrega y revisión docente». Lo que escriben queda solo en su navegador: no se envía a ningún lado. Cada página dice también dónde se sube.',
-         'La del tema 4 del módulo 2 descarga una planilla .xlsx de trabajo; la del tema 3 ayuda con la página del mensaje clave y la nota de depuración, que van dentro del mismo PDF de las láminas.' if mod == 2 else
+         'La del tema 4 del módulo 2 descarga una planilla .xlsx de trabajo. La del tema 3 baja un guion de 3 páginas (mensaje clave y audiencia, las 6 láminas, nota de depuración) que se sube a Gamma, Gemini Canvas, ChatGPT o Claude para armar las láminas; al aula va la presentación exportada a PDF, no el guion.' if mod == 2 else
          'Quien prefiera Word o Google Docs tiene la plantilla en blanco en la misma página. Que cada persona abra la suya antes de entrar a la sala.')}
 </section>'''
 

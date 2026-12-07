@@ -101,24 +101,27 @@ ENTREGAS = [
     {
         'id': 'm2-3', 'modulo': 2, 'tema': 3, 'temaNombre': 'Presentaciones con IA',
         'titulo': 'Depura una presentación de tu trabajo',
-        'archivo': 'Paginas-de-tu-presentacion',
-        'paginas': 'dos',
-        'bajada': 'Tus 6 láminas las armas en Google Slides o Gamma Free. Aquí preparas lo que va antes y después de '
-                  'ellas en tu PDF: tu mensaje clave y tu audiencia, y tu nota de depuración.',
+        'archivo': 'Guion-de-tu-presentacion',
+        'paginas': 'tres',
+        'bajada': 'El guion de tu presentación, en tres páginas: tu audiencia y tu mensaje clave, el texto de tus 6 láminas '
+                  'ya depurado y tu nota de depuración. Lo subes a una IA (Gamma, Gemini Canvas, ChatGPT o Claude) para que arme '
+                  'las láminas, y exportas la presentación a PDF: ese PDF es el que subes al aula.',
         'partes': [
-            {'tipo': 'seccion', 'titulo': 'Página antes de tu primera lámina', 'nota': 'va primero en tu PDF'},
+            {'tipo': 'seccion', 'titulo': 'Página 1 · Antes de tus láminas', 'nota': 'será tu primera lámina'},
             {'tipo': 'caja', 'id': 'audiencia', 'alto': 1.6, 'titulo': 'Audiencia',
              'nota': 'quién va a ver tu presentación y qué le importa'},
             {'tipo': 'caja', 'id': 'mensaje', 'alto': 1.6, 'titulo': 'Mensaje clave',
              'nota': 'una oración con verbo que afirme algo; cada lámina debe apoyarlo'},
-            {'tipo': 'tabla', 'id': 'esquema', 'alto': 0.9, 'soloEnLinea': True, 'titulo': 'Esquema de tus 6 láminas',
-             'nota': 'una idea por lámina y un título que diga su conclusión; la última dice qué le pides a tu audiencia',
+            {'tipo': 'seccion', 'salto': True, 'titulo': 'Página 2 · Tus 6 láminas', 'nota': 'la IA convierte cada fila en una lámina'},
+            {'tipo': 'tabla', 'id': 'esquema', 'alto': 1.5, 'titulo': 'Tus 6 láminas, ya depuradas',
+             'nota': 'un título que diga su conclusión y hasta 3 viñetas de una línea; la lámina 6 dice qué le pides a tu audiencia',
              'columnas': [
                  {'encabezado': '', 'ancho': 2.4, 'rotulo': True},
-                 {'encabezado': 'Título de la lámina', 'ancho': 15.1},
+                 {'encabezado': 'Título (su conclusión)', 'ancho': 6.4},
+                 {'encabezado': 'Viñetas (hasta 3, de una línea)', 'ancho': 8.7},
              ],
              'filas': filas('Lámina', 6)},
-            {'tipo': 'seccion', 'salto': True, 'titulo': 'Página después de tu última lámina', 'nota': 'va al final de tu PDF'},
+            {'tipo': 'seccion', 'salto': True, 'titulo': 'Página 3 · Después de tus láminas', 'nota': 'será tu última lámina'},
             {'tipo': 'tabla', 'id': 'depuracion', 'alto': 2.6, 'titulo': 'Nota de depuración',
              'nota': '3 cosas que arreglaste de lo que generó la IA, como un párrafo que pasaste a viñetas o una cifra sin respaldo que borraste',
              'columnas': [
@@ -128,8 +131,7 @@ ENTREGAS = [
              ],
              'filas': filas('Arreglo', 3)},
         ],
-        'aviso': DATOS + ' Va todo en un solo PDF: la página del mensaje clave antes de tus 6 láminas y esta nota '
-                         'después de ellas, ' + EN_EL_AULA,
+        'aviso': DATOS + ' Este guion es para la IA: lo que subes al aula es tu presentación exportada a PDF, ' + EN_EL_AULA,
     },
     {
         'id': 'm2-4', 'modulo': 2, 'tema': 4, 'temaNombre': 'Planillas de cálculo con IA',

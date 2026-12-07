@@ -439,8 +439,9 @@
   /* Cuántas páginas ocupa el archivo con lo escrito, según lo que pide el aula */
   function textoPaginas(total) {
     var llevas = 'Con lo que llevas, el archivo ocupa ';
-    if (entrega.paginas === 'dos') {
-      return total <= 2 ? { t: 'Con lo que llevas, cada parte cabe en su página.' }
+    var porParte = { dos: 2, tres: 3 }[entrega.paginas];
+    if (porParte) {
+      return total <= porParte ? { t: 'Con lo que llevas, cada parte cabe en su página.' }
         : { t: llevas + total + ' páginas: acorta tus respuestas para que cada parte quepa en una página.', alerta: true };
     }
     if (entrega.paginas === 2) {
@@ -584,8 +585,48 @@
   }
 
   /* ---------- Copiar partes para pegarlas en las láminas ---------- */
+  /* El pedido para la IA con el texto de las láminas, un bloque por lámina separado por --- (entrega del tema 3 del módulo 2) */
+  function textoLaminas(c, valores) {
+    var v = function (k) { return D.limpio(valores[k]); };
+    var una = function (t) { return t.replace(/\s*\n\s*/g, ' '); };
+    var bloques = [], inicio = [], hay = false;
+    function cerrarInicio() { if (inicio.length) { bloques.push([c.inicio].concat(inicio).join('\n')); inicio = []; } }
+    c.partes.forEach(function (idParte) {
+      var parte = entrega.partes.filter(function (p) { return p.id === idParte; })[0];
+      if (!parte) return;
+      if (parte.tipo === 'caja') {
+        var t = v(parte.id);
+        if (t) { hay = true; inicio.push(parte.titulo + ': ' + una(t)); }
+        return;
+      }
+      cerrarInicio();
+      var cols = parte.columnas.map(function (col, j) { return j; }).filter(function (j) { return !parte.columnas[j].rotulo; });
+      if (parte.id === c.porFila) {
+        parte.filas.forEach(function (fila, i) {
+          var tit = una(v(parte.id + '.' + i + '.' + cols[0]));
+          var vin = v(parte.id + '.' + i + '.' + cols[1]).split('\n')
+            .map(function (l) { return l.replace(/^\s*[-•*·–]\s*/, '').trim(); }).filter(Boolean);
+          if (!tit && !vin.length) return;
+          hay = true;
+          bloques.push([tit || fila.rotulo].concat(vin.map(function (l) { return '- ' + l; })).join('\n'));
+        });
+        return;
+      }
+      var lineas = [parte.titulo];
+      parte.filas.forEach(function (fila, i) {
+        var vals = cols.map(function (j) { return una(v(parte.id + '.' + i + '.' + j)); });
+        if (!vals.some(Boolean)) return;
+        hay = true;
+        lineas.push(fila.rotulo + '. ' + cols.map(function (j, k) { return parte.columnas[j].encabezado + ': ' + vals[k]; }).join(' → '));
+      });
+      if (lineas.length > 1) bloques.push(lineas.join('\n'));
+    });
+    cerrarInicio();
+    return hay ? c.pedido + '\n\n' + bloques.join('\n---\n') : '';
+  }
   function textoParaCopiar(c) {
     var valores = leerCampos(), lineas = [], algo = false;
+    if (c.formato === 'laminas') return textoLaminas(c, valores);
     c.partes.forEach(function (idParte) {
       var parte = entrega.partes.filter(function (p) { return p.id === idParte; })[0];
       if (!parte) return;

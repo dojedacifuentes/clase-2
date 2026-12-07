@@ -418,6 +418,32 @@ TECNICAS = [
 ]
 
 
+TRES_TECNICAS = [
+    ('Ejemplos', 'Dos o tres respuestas que ya funcionaron, distintas entre sí.',
+     'ENTRADA: pedido 312, llega el lunes 18.<br>SALIDA: «Su pedido 312 llegará el lunes 18…»'),
+    ('Restricciones', 'Reglas que puedes comprobar: largo, formato, qué no agregar.',
+     'Máximo 90 palabras. Usa solo mis datos. Si falta uno, escribe [FALTA].'),
+    ('Encadenamiento de pasos', 'La tarea en pasos: revisas cada resultado antes de seguir.',
+     '1 · Extrae los hechos<br>2 · Redacta con ellos<br>3 · Revisa contra criterios'),
+]
+
+
+def tres_tecnicas():
+    c = ''.join(f'<article class="card etapa{" clave" if k == 2 else ""} anim" style="--d:{k + 2}"><p class="etapa-n">{k + 1}</p>'
+                f'<h3>{t}</h3><p class="tec-d">{d}</p><p class="mono">{m}</p></article>'
+                for k, (t, d, m) in enumerate(TRES_TECNICAS))
+    return slide('Las tres técnicas de tu actividad', B['m2t2'],
+                 cab('Módulo 2 · Tema 2 · Para tu actividad 2', 'Ejemplos, restricciones y encadenamiento') +
+                 f'\n  <div class="grid-3 tecnicas crece">{c}</div>\n  ' +
+                 '<div class="banda anim" style="--d:6"><span class="ico-b">🏷️</span><p><b>En tu plantilla:</b> usa dos y escribe '
+                 'su nombre donde la usaste, como «RESTRICCIONES:».</p></div>\n  ' +
+                 fuente('Fuentes: Google (2026), «Prompt design strategies»; OpenAI (s. f.).'),
+                 notas('Son las tres técnicas que nombra la actividad 2 («Tu plantilla, versión 1 y versión 2»). La rúbrica pide reconocer dos técnicas marcadas y bien aplicadas: sin el nombre, o con ejemplos casi iguales, queda en parcial.',
+                       'Ejemplos (en inglés, few-shot): parecidos a los casos reales, variados, con el mismo formato y separados de las instrucciones. Para textos breves, partir con dos o tres.',
+                       'Restricciones: las mejores se pueden comprobar. «Que sea breve» no se mide; «máximo 90 palabras» se cuenta. La regla de [FALTA] le da una salida distinta de inventar. La lámina que viene las detalla.',
+                       'Encadenamiento: si la lista de hechos del paso 1 trae un error, lo ves antes de que se convierta en un párrafo bien escrito. «Revisa tu borrador», de la lámina siguiente, es un paso encadenado.'))
+
+
 def tecnicas():
     items = [(t, f'<p class="tp-por">{q}</p><p class="mini-et">Ejemplo</p>{prompt(ej)}<p class="mini-et">Funciona en</p>'
                  f'<div class="lg-fila lg-chica">{"".join(logo(x) for x in hs)}</div>') for t, q, ej, hs in TECNICAS]
@@ -1019,7 +1045,7 @@ def aplicar(lista):
                escribir_con_ia(), l_hacks4.hack1()]
     salida += [portadilla('m2t2', '06', 'Módulo 2 · Tema 2', 'Prompting (segunda parte)', '', ['gemini', 'chatgpt', 'claude'],
                           'v3-sec-prompt', ARMA_PROMPT, lead='Del prompt básico a instrucciones precisas que se reutilizan'),
-               tecnicas(), restricciones(), que_tecnica()]
+               tres_tecnicas(), tecnicas(), restricciones(), que_tecnica()]
     salida += [portadilla('m2t3', '07', 'Módulo 2 · Tema 3', 'Presentaciones con IA', '¿Qué hace que una presentación te aburra?',
                           ['gemini', 'notebook', 'slides', 'gamma'], 'v3-sec-negra', DECK),
                l_v4.crear_presentacion(), benchmark()]
