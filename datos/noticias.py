@@ -79,5 +79,5 @@ def ventana():
 
 
 def para_notas():
-    return ('Abajo a la derecha hay un punto discreto: abre «Noticias de IA» (' + '; '.join(n['titulo'] for n in NOTICIAS) +
+    return ('Abajo a la izquierda hay un punto discreto: abre «Noticias de IA» (' + '; '.join(n['titulo'] for n in NOTICIAS) +
             '). Úsalo mientras se conectan o para abrir la conversación.')

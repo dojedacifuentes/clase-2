@@ -368,8 +368,8 @@ a.lg:not(:has(.lg-n)){padding:4px}
 .popup .pop-ancho .mini-et{margin:0;font:700 11.5px/1.2 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3)}
 .popup .pop-ancho p+p{margin-top:0}
 
-/* Botón discreto de noticias: un punto que late abajo a la derecha */
-.v3-noticias{position:absolute;right:26px;bottom:24px;z-index:3;display:inline-flex;align-items:center;gap:0;padding:8px;border:0;border-radius:999px;background:transparent;color:var(--tx);font:500 13px/1 var(--cuerpo);cursor:pointer;opacity:.4;transition:opacity .3s,background .3s,gap .3s,padding .3s}
+/* Botón discreto de noticias: un punto que late abajo a la izquierda (a la derecha lo tapa la barra de controles) */
+.v3-noticias{position:absolute;left:26px;bottom:24px;z-index:3;display:inline-flex;align-items:center;gap:0;padding:8px;border:0;border-radius:999px;background:transparent;color:var(--tx);font:500 13px/1 var(--cuerpo);cursor:pointer;opacity:.4;transition:opacity .3s,background .3s,gap .3s,padding .3s}
 .v3-noticias i{width:10px;height:10px;border-radius:50%;background:var(--ce);animation:v3-pulso 3.2s ease-out infinite}
 .v3-noticias span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
 .v3-noticias:hover,.v3-noticias:focus-visible{opacity:1;gap:8px;padding:8px 14px 8px 10px;background:rgba(255,255,255,.1);outline:none}
