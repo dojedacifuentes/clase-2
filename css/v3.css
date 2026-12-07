@@ -656,3 +656,37 @@ a.pc-link:hover{background:rgba(var(--ce-rgb),.32);color:#fff}
 .dr-cab{margin-bottom:6px}
 .v3-dr4 .dr-dif{margin-top:10px;padding:9px 14px}
 .pc-q{margin-top:8px}
+
+/* ---------- EMPO, la mascota, acompaña cada hack (07-12) ---------- */
+.hp-col{position:relative}
+.empo{position:absolute;z-index:3;pointer-events:none;height:auto;
+  filter:drop-shadow(0 14px 16px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(var(--fu-rgb),.3))}
+.empo-h{width:92px;left:-6px;top:-92px}
+.empo-h2{width:100px;right:54px;top:52px}
+.empo-gr{width:126px;left:calc(50% + 250px);top:190px}
+.empo-rec{width:116px;left:calc(50% + 338px);top:330px}
+.slide.activa .empo{animation:empo-llega .75s .8s cubic-bezier(.2,1.4,.4,1) both,empo-flota 5.5s 1.6s ease-in-out infinite}
+@keyframes empo-llega{from{opacity:0;transform:translateY(16px) scale(.55) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes empo-flota{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+@media (prefers-reduced-motion:reduce){.slide.activa .empo{animation:none}}
+/* ---------- Portadillas con imagen 3D de Flow (07-12) ----------
+   La imagen ocupa la lámina con su objeto a la derecha; el número y el texto van a la izquierda. */
+.v3-sec .v3-sec-img{opacity:1;filter:none}
+.v3-sec-negra{background:var(--noche)}
+.v3-sec-negra .v3-sec-img,.v3-sec-negra .v3-sec-velo{display:block}
+.v3-sec-velo{background:linear-gradient(90deg,rgba(var(--noche-rgb),.97) 0%,rgba(var(--noche-rgb),.9) 30%,rgba(var(--noche-rgb),.42) 54%,rgba(var(--noche-rgb),0) 72%),
+  linear-gradient(0deg,rgba(var(--noche-rgb),.55),rgba(var(--noche-rgb),0) 30%)}
+.v3-sec .v3-deck,.v3-sec .v3-celdas,.v3-sec .v3-radar{display:none}
+.v3-sec .sec-cont{flex-direction:column;align-items:flex-start;gap:0;max-width:620px}
+.v3-sec .sec-num{font-size:132px;margin:0 0 6px -6px}
+.v3-sec .sec-txt{max-width:600px}
+.v3-sec .titulo-xl{font-size:58px;line-height:1.04}
+.v3-sec .lead{font-size:22px}
+.slide.activa.v3-sec .v3-sec-img{animation:v3-kb3d 22s ease-in-out infinite alternate}
+@keyframes v3-kb3d{from{transform:scale(1.03) translate(1%,0)}to{transform:scale(1.1) translate(-1.5%,-1.2%)}}
+/* los logos de las portadillas terminaban invisibles en vivo: «entra» no trae «to» y .v3-flota parte en opacity 0 */
+.slide.activa .v3-flota{opacity:1}
+
+/* ---------- Entrada con profundidad: las piezas llegan girando un poco en 3D (07-12) ---------- */
+@keyframes entra{from{opacity:0;transform:perspective(900px) translateY(18px) rotateX(12deg)}}
+.modo-export .empo{animation:none!important}

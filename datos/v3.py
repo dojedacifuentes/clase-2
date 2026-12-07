@@ -971,6 +971,7 @@ def gracias():
     caras = ''.join(f'<img src="img/equipo-{f}.jpg" alt="{n}" style="--k:{k}">' for k, (f, n, _, _) in enumerate(EQUIPO))
     return f'''<section class="slide v3-gracias" data-titulo="¡Muchas gracias!" data-parte="{B['ci']}" data-pie="no">
   <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="empo empo-gr" src="img/empo-1.webp" alt="" aria-hidden="true" decoding="async">
   <div class="v3-gr">
     <video class="v3-gr-logo solo-web" data-video-lamina autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="video/etech-logo-encendido.webm" type="video/webm"></video>
     <img class="v3-intro-fijo v3-gr-fijo" src="img/etech-logo-encendido-blanco.svg" alt="Empoderatech">
@@ -1070,4 +1071,5 @@ def sala(s):
 
 def receso(s):
     s = re.sub(r'data-minutos="\d+"', 'data-minutos="20"', s)
+    s = re.sub(r'(<section\b[^>]*>)', r'\1<img class="empo empo-rec" src="img/empo-2.webp" alt="" aria-hidden="true" decoding="async">', s, count=1)
     return s.replace('15:00', '20:00').replace('Receso · 15 minutos', 'Receso · 20 minutos')

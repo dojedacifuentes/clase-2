@@ -17,6 +17,11 @@ from comunes import B, ico, notas, fuente
 TOTAL = 4
 
 
+def empo(n, cls='empo-h'):
+    """EMPO, la mascota de Empoderatech, acompaña cada hack (una pose por hack; recortes de su imagen oficial)."""
+    return f'<img class="empo {cls}" src="img/empo-{n}.webp" alt="" aria-hidden="true" decoding="async">'
+
+
 def _prompt(texto):
     return re.sub(r'\[([^\]]+)\]', r'<span class="hp-hueco">[\1]</span>', texto)
 
@@ -26,6 +31,7 @@ def _hack(n, corto, parte, herramienta, titulo, para, ruta, prompt, ojo, visual,
     return f'''<section class="slide hack hp h4" data-titulo="Hack {n}: {corto}" data-parte="{parte}">
   <div class="hp-grid">
     <div class="hp-col">
+      {empo(n)}
       <p class="kicker anim"><span class="hack-chip">⚡ Hack {n} de {TOTAL}</span> {herramienta}</p>
       <h1 class="anim" style="--d:1">{titulo}</h1>
       <p class="hp-entrega anim" style="--d:2"><b>Para qué sirve:</b> {para}</p>
@@ -93,6 +99,7 @@ def hack2(logos):
         f'<p class="mini-et">{donde}</p><h3>{t}</h3><p class="h4-app-d">{d}</p><p class="v3-prompt">{_prompt(p)}</p></article>'
         for k, (i, t, ls, donde, p, d) in enumerate(T))
     return f'''<section class="slide hack h4" data-titulo="Hack 2: la IA dentro de tus programas" data-parte="{B['m2t4']}">
+  {empo(2, 'empo-h2')}
   <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 2 de {TOTAL}</span> Documentos · Hojas de cálculo · Presentaciones</p><h1 class="anim" style="--d:1">La IA ya está dentro de tu documento, tu planilla y tu presentación</h1></header>
   <div class="grid-3 crece">{tarj}</div>
   <div class="banda anim" style="--d:6"><span class="ico-b">✨</span><p><b>Dónde está:</b> el botón de Gemini, dentro de Documentos, Hojas de cálculo y Presentaciones de Google. Pide un plan de Google Workspace o Google AI que lo incluya.</p></div>

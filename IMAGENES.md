@@ -49,3 +49,34 @@ lo que va en el PPTX y el PDF.
 
 Portada antigua, actividad, colega, tazas, taco, akita, robot, red neuronal, desafíos y el artículo de Vaswani y otros:
 ver los pedidos en `references/imagenes.md` de la skill `presentacion-web-clase`.
+
+
+# Imágenes del taller 2 (07-12-2026)
+
+Google Flow, proyecto «dic 07 - 05:23», modelo Nano Banana 2.1, 16:9 (1376 × 768), sin costo de puntos. Se bajaron en
+WebP y se guardaron en JPG (calidad 84) con el nombre de la imagen anterior de cada portadilla (la anterior queda en el
+historial de git). Todas comparten este estilo, al final del pedido:
+
+> The left half of the frame is empty dark negative space. Glossy white ceramic and frosted glass materials, glowing
+> magenta-pink and electric blue neon edge lights, subtle volumetric haze, soft reflections on a dark glossy floor,
+> shallow depth of field, high detail. No text, no letters, no numbers, no logos, no people.
+
+Y parten con «Cinematic 3D render, dark premium tech aesthetic. Deep black-navy background. On the right half of the frame:».
+
+| Portadilla | Archivo | Objeto (lo que cambia en el pedido) |
+|---|---|---|
+| M2 · Tema 1 · Redacción | `tema-redaccion.jpg` | a floating 3D envelope opening, three frosted-glass message cards rising out of it with abstract glowing lines, a slim beam of light rewriting one line |
+| M2 · Tema 2 · Prompting | `tema-prompting.jpg` | a chain of four frosted-glass cube modules snapping together like puzzle blocks, each with a glowing abstract symbol, joined by threads of light |
+| M2 · Tema 3 · Presentaciones | `tema-presentaciones.jpg` | a fanned stack of translucent glass presentation slides, the front one with an abstract glowing bar chart and a large circle |
+| M2 · Tema 4 · Planillas | `tema-planillas.jpg` | an isometric spreadsheet grid of glass cells, some rising as glowing 3D columns, one cell emitting a vertical beam |
+| M3 · Tema 1 · Herramientas | `tema-herramientas.jpg` | a glass magnifying lens over a glowing wireframe globe of nodes, a scanning beam and radar rings on the floor |
+| M3 · Tema 2 · Contrastar | `tema-contrastar.jpg` | three glass documents sending beams of light that converge into one faceted crystal, a check-mark of light above |
+| M3 · Tema 3 · Informe | `tema-informe.jpg` | scattered glass cards organizing into a hierarchical tree diagram connected by glowing lines |
+| M3 · Tema 4 · Privacidad | `tema-privacidad.jpg` | a glass shield with a glowing padlock in front of a spreadsheet whose rows are blurred under redaction bars |
+
+## EMPO en los hacks, el receso y el cierre
+
+`img/empo-1.webp` a `empo-4.webp`: las cuatro poses de la imagen oficial de EMPO (fondo negro), recortadas con
+transparencia sin redibujarlo (script `empo_recorte.py` de la sesión: silueta por umbral + brillo como alfa para el
+halo). Pose 1 (presenta): hack 1 y «¡Gracias!»; pose 2 (brazos arriba): hack 2 y receso; pose 3 (piensa): hack 3;
+pose 4 (guiño): hack 4.
