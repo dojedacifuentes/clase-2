@@ -97,6 +97,35 @@
       ],
     },
   ];
+  // Hoy (módulos 2 y 3): qué se hace en cada tema, dicho en corto desde su aprendizaje esperado.
+  // La imagen, las herramientas y el número de lámina salen de la portadilla de cada tema en esta presentación.
+  const HACE = {
+    1: ['Correos, minutas e informes ajustados a quien los lee',
+      'Ejemplos, restricciones y encadenamiento de prompts',
+      'Del mensaje clave y la audiencia a las láminas',
+      'Fórmulas hechas con IA y comprobadas antes de usarlas'],
+    2: ['Buscadores con citas y asistentes sobre tus fuentes',
+      'Contrastar y sintetizar varias fuentes con criterio',
+      'Un informe breve con fuentes citadas y mensajes clave',
+      'Evaluar lo que entrega la IA y los riesgos de privacidad'],
+  };
+  function portadilla(k, j) {
+    const sec = document.querySelector(`.escenario > .slide.seccion[data-parte^="M${k + 1} · Tema ${j + 1} ·"]`);
+    if (!sec) return null;
+    const img = sec.querySelector('.v3-sec-img, .fondo-img');
+    const lgs = Array.from(sec.querySelectorAll('.v3-flotas a.lg')).slice(0, 4).map((a) => {
+      const c = a.cloneNode(true);
+      const n = c.querySelector('.lg-n');
+      const nom = n ? n.textContent.trim() : (a.getAttribute('aria-label') || '');
+      if (n) n.remove();
+      c.classList.add('cur-lg');
+      c.title = `Abrir ${nom}`;
+      c.setAttribute('aria-label', `Abrir ${nom}`);
+      return c.outerHTML;
+    }).join('');
+    const todas = Array.from(document.querySelectorAll('.escenario > .slide'));
+    return { n: todas.indexOf(sec), img: img ? img.getAttribute('src') : '', lgs };
+  }
   const TOTAL = MODULOS.reduce((n, m) => n + m.ae.length, 0);   // 22
   const PASO_ONDA = 45;   // ms entre un cuadrito y el siguiente (igual que en el css)
   const INICIO_ONDA = 260;
@@ -115,7 +144,7 @@
     <p class="inst-et cur-et">El curso · ${MODULOS.length} módulos</p>
     <ol class="cur-mods">
       ${MODULOS.map((m, k) => `<li><button type="button" class="cur-mod" data-k="${k}" aria-pressed="false" style="--i:${k}">
-        <span class="cur-n">${k + 1}</span>
+        <span class="cur-n cur-th" style="background-image:url('img/banner-modulo-${k + 1}.jpg')"><b>${k + 1}</b></span>
         <span class="cur-nom">${esc(m.nombre)}</span>
         <span class="cur-pips" aria-hidden="true">${m.ae.map((_, j) => `<i style="--j:${j}"></i>`).join('')}</span>
         ${m.hoy ? '<span class="cur-aqui">Estás aquí</span>' : ''}
@@ -132,6 +161,7 @@
     <div class="cur-cuerpo">
       <h2 class="cur-tit"><span class="cur-modn"></span><span class="cur-nombre"></span></h2>
       <p class="cur-preg"></p>
+      <p class="cur-cols" aria-hidden="true"><span>Tema · qué harás · con qué herramientas <em>(clic en el tema: ir a su lámina)</em></span><span>Tu entrega en el aula</span></p>
       <ol class="cur-aes" aria-label="Aprendizajes esperados del módulo y su entrega en el aula"></ol>
       <p class="cur-pie"><svg class="i"><use href="#i-folder-open"/></svg><span>Cada entrega se sube en el aula, en su tema: <b>«Entrega y revisión docente»</b>.</span></p>
     </div>
@@ -184,13 +214,26 @@
         $('.cur-modn').textContent = `Módulo ${k + 1}`;
         $('.cur-nombre').textContent = m.nombre;
         $('.cur-preg').textContent = m.pregunta;
-        lista.innerHTML = m.ae.map(([t, e, tx], j) => `<li style="--j:${j}"><button type="button" class="cur-ae" aria-expanded="false">
+        const rico = Boolean(HACE[k]);
+        panel.classList.toggle('rico', rico);
+        lista.innerHTML = m.ae.map(([t, e, tx], j) => {
+          const p = rico ? portadilla(k, j) : null;
+          if (p && p.n >= 0) return `<li class="cur-fila" style="--j:${j}">
+          <button type="button" class="cur-ir" data-n="${p.n}" title="Ir a la lámina ${p.n + 1}">
+            <span class="cur-ir-img"${p.img ? ` style="background-image:url('${p.img}')"` : ''}><span class="cur-ae-n">${j + 1}</span><span class="cur-lam">Lámina ${p.n + 1}</span></span>
+            <span class="cur-ir-txt"><span class="cur-ae-t">${esc(t)}</span><span class="cur-hace">${esc(HACE[k][j])}</span></span>
+          </button>
+          <span class="cur-lgs">${p.lgs}</span>
+          <span class="cur-ent"><svg class="i"><use href="#i-upload"/></svg><span><span class="sr">Su entrega: </span>${esc(e)}</span></span>
+        </li>`;
+          return `<li style="--j:${j}"><button type="button" class="cur-ae" aria-expanded="false">
           <span class="cur-ae-n">${j + 1}</span>
           <span class="cur-ae-t">${esc(t)}</span>
           <span class="cur-flecha" aria-hidden="true"><i></i></span>
           <span class="cur-ent"><svg class="i"><use href="#i-upload"/></svg><span><span class="sr">Su entrega: </span>${esc(e)}</span></span>
           <span class="cur-ae-tx"><span>${esc(tx)}</span></span>
-        </button></li>`).join('');
+        </button></li>`;
+        }).join('');
         panel.classList.remove('anima');
         if (animar && !ctx.reducido()) { void panel.offsetWidth; panel.classList.add('anima'); }
         $('.cur-aviso').textContent = `Módulo ${k + 1}: ${m.nombre}. ${m.ae.length} aprendizajes esperados y ${m.ae.length} entregas en el aula.`;
@@ -220,6 +263,8 @@
         if (b) abrir(Number(b.dataset.k));
       });
       lista.addEventListener('click', (e) => {
+        const ir = e.target.closest('.cur-ir');
+        if (ir) { location.hash = String(Number(ir.dataset.n) + 1); return; }
         const b = e.target.closest('.cur-ae');
         if (!b) return;
         const estaba = b.getAttribute('aria-expanded') === 'true';

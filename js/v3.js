@@ -1,7 +1,7 @@
 /* =====================================================================
    VERSIÓN 3 · piezas interactivas nuevas del taller 2 (datos/v3.py)
      · Pestañas (.v3-tabs): un clic en una etiqueta muestra su panel.
-     · Combinador (.v3-combo): «Para» × «Por» muestra uno de los doce textos y arma el prompt.
+     · Combinador (.v3-combo): «Para» × «Por» × «Cercanía» muestra uno de los 36 mensajes, el mapa de empatía y arma el prompt.
      · Al entrar a una lámina, pestañas y combinador vuelven a su primera opción.
    ===================================================================== */
 (function () {
@@ -23,20 +23,33 @@
   function actualizar(k) {
     const a = k.querySelector('[data-grupo="a"] .on');
     const f = k.querySelector('[data-grupo="f"] .on');
+    const c = k.querySelector('[data-grupo="c"] .on');
     if (!a || !f) return;
-    k.querySelectorAll('[data-combo]').forEach((t) => {
-      const on = t.dataset.combo === `${a.dataset.v3Opt}|${f.dataset.v3Opt}`;
+    const clave = [a, f, c].filter(Boolean).map((x) => x.dataset.v3Opt).join('|');
+    const ver = (t, on) => {
+      const antes = !t.hidden;
       t.hidden = !on;
-      if (on) { t.classList.remove('entra'); void t.offsetWidth; t.classList.add('entra'); }
-    });
+      if (on && !antes) { t.classList.remove('entra'); void t.offsetWidth; t.classList.add('entra'); }
+    };
+    k.querySelectorAll('[data-combo]').forEach((t) => ver(t, t.dataset.combo === clave));
+    k.querySelectorAll('[data-emp]').forEach((t) => ver(t, t.dataset.emp === a.dataset.v3Opt));
+    if (c) k.querySelectorAll('[data-cer]').forEach((t) => ver(t, t.dataset.cer === c.dataset.v3Opt));
     const pr = k.querySelector('.cmb-prompt');
-    if (pr) {
-      const para = a.textContent.trim().toLowerCase();
-      const quien = para === 'jefatura' ? 'mi jefatura' : (para === 'equipo' ? 'mi equipo' : `un ${para}`);
-      pr.textContent = `Escribe ${f.dataset.extra}, para ${quien}, ${a.dataset.extra}, sobre este hecho: […]`;
+    if (!pr) return;
+    if (k.dataset.cmb) {
+      // Tres elecciones: el prompt lleva el canal, la persona, la relación y lo que le importa (del mapa de empatía)
+      let d = null;
+      try { d = JSON.parse(k.dataset.cmb); } catch (e) { d = null; }
+      if (d && c) {
+        const quien = d.a[a.dataset.v3Opt];
+        pr.textContent = `Escribe ${d.f[f.dataset.v3Opt]} para ${quien.quien}. Relación: ${d.c[c.dataset.v3Opt]}. Le importa ${quien.importa}. Hecho: […]`;
+      }
+      return;
     }
+    const para = a.textContent.trim().toLowerCase();
+    const quien = para === 'jefatura' ? 'mi jefatura' : (para === 'equipo' ? 'mi equipo' : `un ${para}`);
+    pr.textContent = `Escribe ${f.dataset.extra}, para ${quien}, ${a.dataset.extra}, sobre este hecho: […]`;
   }
-
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-v3-tab]');
     if (b) { verTab(b.closest('.v3-tabs'), b.dataset.v3Tab); return; }
@@ -47,11 +60,18 @@
     }
   });
 
+  // Las tarjetas que abren una ventana (role="button") también responden a Enter y Espacio
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const b = e.target.closest && e.target.closest('[role="button"][data-popup]');
+    if (b) { e.preventDefault(); e.stopPropagation(); b.click(); }
+  }, true);
+
   // Al volver a una lámina, todo parte desde la primera opción
   function reiniciar(slide) {
     slide.querySelectorAll('.v3-tabs').forEach((g) => verTab(g, '0'));
     slide.querySelectorAll('.v3-combo').forEach((k) => {
-      k.querySelectorAll('.cmb-g').forEach((g) => g.querySelectorAll('[data-v3-opt]').forEach((x, i) => x.classList.toggle('on', i === 0)));
+      k.querySelectorAll('.cmb-g').forEach((g) => { const ini = g.querySelector('[data-ini]'); g.querySelectorAll('[data-v3-opt]').forEach((x, i) => x.classList.toggle('on', ini ? x === ini : i === 0)); });
       actualizar(k);
     });
   }

@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Versión 3 del taller 2 (revisión lámina por lámina del 03-12-2026).
 
 Parte de la versión acotada (acotada.py) y la rehace según la revisión del relator:
@@ -18,6 +18,9 @@ import html as _h
 import re
 
 import l_hacks
+import l_hacks4
+import l_versiones
+import noticias
 import referencias
 from comunes import B, AULA, ico, notas, fuente
 
@@ -103,10 +106,16 @@ NUEVAS_REFS = [
     ('Anthropic (s. f.)', 'What are artifacts', 'Anthropic. (s. f.{L}). <i>What are artifacts and how do I use them?</i> Claude Help Center. https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them'),
     ('Bhundiya (2025)', None, 'Bhundiya, H. (2025, 17 de marzo). <i>How to write effective emails</i>. MIT AeroAstro Communication Lab. https://mitcommlab.mit.edu/aeroastro/2025/03/17/how-to-write-effective-emails/'),
     ('European Broadcasting Union (2025)', None, 'European Broadcasting Union. (2025, 22 de octubre). <i>News integrity in AI assistants: An international PSM study</i>. https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste'),
+    ('Gamestorming (s. f.)', None, 'Gamestorming. (s. f.). <i>Empathy map</i>. https://gamestorming.com/empathy-mapping/'),
     ('Google (s. f.)', 'How Search organizes information', 'Google. (s. f.{L}). <i>How Search organizes information</i>. Google Search. https://www.google.com/search/howsearchworks/how-search-works/organizing-information/'),
     ('Google (s. f.)', 'Generate a slide deck', 'Google. (s. f.{L}). <i>Generate a slide deck</i>. Ayuda de Gemini Notebook. https://support.google.com/notebooklm/answer/16757456'),
     ('Google (s. f.)', 'Upload & analyze files in Gemini Apps', 'Google. (s. f.{L}). <i>Upload &amp; analyze files in Gemini Apps</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/14903178'),
     ('Google (s. f.)', 'Use AI Mode in Google Search', 'Google. (s. f.{L}). <i>Get AI-powered responses with AI Mode in Google Search</i>. Ayuda de la Búsqueda de Google. https://support.google.com/websearch/answer/16011537'),
+    ('Google (s. f.)', 'Write &amp; edit with Gemini in Docs', 'Google. (s. f.{L}). <i>Write &amp; edit with Gemini in Docs</i>. Ayuda de Editores de Documentos de Google. https://support.google.com/docs/answer/13447609'),
+    ('Google (s. f.)', 'Collaborate with Gemini in Google Sheets', 'Google. (s. f.{L}). <i>Collaborate with Gemini in Google Sheets</i>. Ayuda de Editores de Documentos de Google. https://support.google.com/docs/answer/14218565'),
+    ('Google (s. f.)', 'Collaborate with Gemini in Google Slides', 'Google. (s. f.{L}). <i>Collaborate with Gemini in Google Slides</i>. Ayuda de Editores de Documentos de Google. https://support.google.com/docs/answer/14207419'),
+    ('Google (s. f.)', 'Programa acciones en las Apps con Gemini', 'Google. (s. f.{L}). <i>Programa acciones en las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/16316416?hl=es-419'),
+    ('OpenAI (2026)', 'Scheduled tasks in ChatGPT', 'OpenAI. (2026{L}). <i>Scheduled tasks in ChatGPT</i>. OpenAI Help Center. https://help.openai.com/en/articles/10291617-chatgpt-tasks'),
     ('Google (s. f.)', 'Transición de Gems a habilidades', 'Google. (s. f.{L}). <i>Transición de Gems a habilidades</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/18560919?hl=es-419'),
     ('Hagar et al. (2025)', None, 'Hagar, N., Agustianto, K. y Diakopoulos, N. (2025). <i>Not wrong, but untrue: LLM overconfidence in document-based queries</i>. arXiv. https://arxiv.org/abs/2509.25498'),
     ('Jaźwińska y Chandrasekar (2025)', None, 'Jaźwińska, K. y Chandrasekar, A. (2025, 6 de marzo). We compared eight AI search engines. They\'re all bad at citing news. <i>Columbia Journalism Review</i>. https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php'),
@@ -154,8 +163,11 @@ def intro():
     <p class="v3-intro-s anim" style="--d:4">Taller 2 · Redactar e investigar con IA</p>
     <p class="v3-intro-f anim" style="--d:5">{ico('calendar')}<span>Lunes 7 de diciembre · 18:00 a 22:00</span></p>
   </div>
+  {noticias.boton()}
+  {noticias.ventana()}
   {notas('Lámina de espera: déjala a la vista mientras se conectan (el logo se enciende en loop). El reloj de la clase parte al avanzar.',
-         'Saluda a quienes van llegando por su nombre y pide que escriban en el chat desde dónde se conectan.')}
+         'Saluda a quienes van llegando por su nombre y pide que escriban en el chat desde dónde se conectan.',
+         noticias.para_notas())}
 </section>'''
 
 
@@ -197,7 +209,7 @@ def gancho():
     </article>
   </div>
   {notas('Gancho de 2 minutos. Lee la respuesta en voz alta y pide que voten A, B o C en el chat. Inicia el reloj (clic o T) y marca la que eligió la mayoría.',
-         'Es una respuesta real: la habilidad de Gemini del hack 2, probada el 03-12-2026 con un centro médico ficticio. Las instrucciones decían «si un dato no está abajo, di que lo consultarás». Sin esa línea, la IA tiende a completar con lo que le parece probable.',
+         'Es una respuesta real: una habilidad de Gemini probada el 03-12-2026 con un centro médico ficticio. Las instrucciones decían «si un dato no está abajo, di que lo consultarás». Sin esa línea, la IA tiende a completar con lo que le parece probable.',
          'Pregunta abierta para cerrar: ¿alguna vez una IA te respondió algo que no sabía como si lo supiera? Que una o dos personas lo cuenten.')}
 </section>'''
 
@@ -222,7 +234,7 @@ def metodo():
   <div class="banda anim" style="--d:6"><span class="ico-b">📌</span><p><b>Las reglas de siempre:</b> solo datos inventados · se aprueba con 60 puntos · tienes un reenvío.</p></div>''',
                  notas('Muestra la plantilla en vivo (clic en la captura): datos, ejemplo en gris, «Cargar ejemplo para editar», los pasos con «Copiar y abrir Gemini», la cuenta de 11 minutos y la descarga en Word o PDF.',
                        'Son las reglas del módulo 1: rúbrica de tres criterios (45, 45 y 10 %), nota y comentario en hasta 3 días hábiles. Con datos reales queda en 0 puntos y se reenvía.',
-                       'En cada tema verán su actividad con su plantilla; se hacen todas en las salas.'))
+                       'Las cuatro actividades de cada módulo se explican juntas al final del módulo, en la lámina «Misión», justo antes de la sala donde se hacen.'))
 
 
 def herramientas():
@@ -250,6 +262,7 @@ def actividad_intro(s):
     s = re.sub(r'<div class="banda anim" style="--d:9">.*?</div>',
                '<div class="banda anim" style="--d:9"><span class="ico-b">🔁</span><p><b>Cómo trabajamos:</b> veo los cuatro temas de un módulo, hacen sus cuatro actividades en una sala de 60 minutos y las compartimos. Dos veces.</p></div>',
                s, count=1, flags=re.S)
+    s = s.replace('Cada tema termina en su entrega.', 'Se explican al final de cada módulo, en la lámina «Misión», antes de la sala.')
     return s
 
 
@@ -342,46 +355,15 @@ def decisiones():
                        '<b>Para conversar:</b> pide que escriban en el chat cuál se les olvida más. Suele ganar «acción y plazo»: pregunta qué pasa cuando falta (te responden con preguntas o no responden).'))
 
 
-COMBOS = {
-    ('jefatura', 'correo'): 'Asunto: OC 4512 llega el jueves: propongo mover el hormigonado\n\nPatricia: Aceros del Sur confirmó que el fierro de la OC 4512 llega el jueves 10, no el martes. Propongo mover el hormigonado al viernes: cuesta menos que tener la cuadrilla detenida.\n\n¿Lo apruebas hoy antes de las 17:00?',
-    ('jefatura', 'whatsapp'): 'Patricia, el fierro (OC 4512) llega el jueves, no el martes. Propongo mover el hormigonado al viernes. ¿Me das el OK hoy antes de las 17:00? 🙏',
-    ('jefatura', 'llamada'): '1. El fierro de la OC 4512 llega el jueves.\n2. Propongo mover el hormigonado al viernes.\n3. Necesito tu aprobación hoy para avisar a la cuadrilla.',
-    ('proveedor', 'correo'): 'Asunto: OC 4512 · entrega el jueves 10-12\n\nEstimado Sr. Vera:\nTomamos nota del cambio de entrega al jueves 10-12. Le pedimos confirmar el despacho a las 8:00 y avisarnos con 48 horas si hubiera otro atraso, como acordamos.\n\nSaludos cordiales,\nCamila Soto',
-    ('proveedor', 'whatsapp'): 'Buenos días, Sr. Vera. Recibido: la OC 4512 llega el jueves 10-12. ¿Nos confirma el despacho a las 8:00? Gracias.',
-    ('proveedor', 'llamada'): '1. Confirmo que la OC 4512 llega el jueves 10-12.\n2. Necesitamos el despacho a las 8:00.\n3. Si hay otro atraso, avísenos con 48 horas.',
-    ('cliente', 'correo'): 'Asunto: Su departamento · la fecha de entrega se mantiene\n\nEstimada Sra. Lagos:\nUna entrega de materiales se movió dos días. Le confirmamos que la fecha de entrega de su departamento no cambia.\n\nSi tiene dudas, estamos en el 2 2345 6789.',
-    ('cliente', 'whatsapp'): 'Hola, Sra. Lagos. Le contamos que un material llega dos días después. La fecha de entrega de su departamento se mantiene. Cualquier duda, aquí estamos.',
-    ('cliente', 'llamada'): '1. Un material llega dos días después.\n2. La fecha de entrega de su departamento no cambia.\n3. Le avisaremos cualquier novedad.',
-    ('equipo', 'correo'): 'Asunto: Hormigonado pasa al viernes (si se aprueba hoy)\n\nEquipo: el fierro llega el jueves. Si Patricia aprueba, hormigonamos el viernes a las 8:00.\nLuis, ¿puedes reorganizar la cuadrilla del miércoles?\n\nConfirmo a las 17:30.',
-    ('equipo', 'whatsapp'): 'Equipo 👷 el fierro llega el jueves. Si se aprueba, hormigonado el viernes 8:00. Luis, ¿reorganizas el miércoles? Confirmo 17:30.',
-    ('equipo', 'llamada'): '1. El fierro llega el jueves.\n2. Hormigonado probable el viernes a las 8:00.\n3. Luis reorganiza el miércoles; confirmo a las 17:30.',
-}
-AUD = [('jefatura', 'Jefatura', 'formal y directo'), ('proveedor', 'Proveedor', 'de usted, cordial y firme'),
-       ('cliente', 'Cliente', 'cercano y sin códigos internos'), ('equipo', 'Equipo', 'cercano y con tareas')]
-CAN = [('correo', 'Correo', 'un correo con asunto, máximo 80 palabras'), ('whatsapp', 'WhatsApp', 'un WhatsApp de máximo 3 líneas'),
-       ('llamada', 'Llamada', 'un guion de llamada en 3 puntos')]
-
-
 def combinador():
-    a = ''.join(f'<button type="button" class="cmb-op{" on" if i == 0 else ""}" data-v3-opt="{k}" data-extra="{x}">{n}</button>' for i, (k, n, x) in enumerate(AUD))
-    c = ''.join(f'<button type="button" class="cmb-op{" on" if i == 0 else ""}" data-v3-opt="{k}" data-extra="{x}">{n}</button>' for i, (k, n, x) in enumerate(CAN))
-    sal = ''.join(f'<div class="cmb-txt" data-combo="{ak}|{ck}"{"" if (ak, ck) == ("jefatura", "correo") else " hidden"}>{_h.escape(t)}</div>'
-                  for (ak, ck), t in COMBOS.items())
-    return slide('Un mensaje, doce versiones', B['m2t1'], f'''<header class="cab"><p class="kicker anim">Módulo 2 · Tema 1 · Elige y mira cómo cambia</p><h1 class="anim" style="--d:1">Un mensaje, doce versiones</h1></header>
-  <div class="v3-combo crece anim" style="--d:2">
-    <div class="cmb-lado">
-      <p class="cmb-sit"><b>El hecho:</b> el fierro de la OC 4512 llega el jueves y no el martes.</p>
-      <p class="mini-et">Para</p><div class="cmb-g" data-grupo="a">{a}</div>
-      <p class="mini-et">Por</p><div class="cmb-g" data-grupo="f">{c}</div>
-      <p class="mini-et">El prompt</p><p class="v3-prompt cmb-prompt">Escribe un correo con asunto, máximo 80 palabras, para mi jefatura, formal y directo, sobre este hecho: […]</p>
-    </div>
-    <div class="cmb-salida card">{sal}<p class="cmb-pie">Ejemplo escrito para la clase · datos ficticios</p></div>
-  </div>
-  {charla('Pídele al grupo una combinación (por ejemplo, «cliente por WhatsApp») y la mostramos.', 4)}''',
-                 notas('Elige «Para» y «Por»: el texto de la derecha cambia y el prompt de abajo se arma solo. Son doce combinaciones escritas para la clase (no son resultados de una IA): sirven para ver qué cambia de una audiencia a otra.',
-                       'Fíjate en lo que cambia: al cliente no le decimos «OC 4512»; a la jefatura le pedimos una decisión con hora; al equipo le damos tareas con nombre.',
-                       '<b>Para conversar:</b> pide combinaciones en el chat y muéstralas. Después pasa a la lámina de micrófono abierto.'))
-
+    """«Un mismo hecho, 36 mensajes»: para quién × por dónde × con cuánta cercanía (datos en l_versiones.py)."""
+    return slide('Un mismo hecho, 36 mensajes', B['m2t1'], f'''<header class="cab"><p class="kicker anim">Módulo 2 · Tema 1 · Elige y mira cómo cambia</p><h1 class="anim" style="--d:1">Un mismo hecho, 36 mensajes</h1></header>
+  {l_versiones.cuerpo()}
+  {fuente('Fuente del mapa de empatía: Gamestorming (s. f.). Versión reducida para la clase.')}''',
+                 notas('Tres elecciones: para quién, por dónde y con cuánta cercanía. El mensaje del centro cambia, el mapa de empatía de la derecha muestra a quién le escribes y el prompt de abajo se arma solo. Son 36 mensajes escritos para la clase (no son resultados de una IA), con personas y datos ficticios.',
+                       'El mapa de empatía (Gamestorming, s. f.) pregunta qué piensa, siente, dice, hace y oye la persona; aquí va reducido a cuatro casillas: qué piensa, qué le preocupa, qué necesita de ti y qué hará al leerte. La última línea del prompt («Le importa…») sale de ese mapa: es lo que más cambia el resultado.',
+                       'Fíjate en lo que cambia: al cliente no le decimos «OC 4512»; a la jefatura le pedimos una decisión con hora; al equipo le damos tareas con nombre. Con la cercanía cambian el saludo, el trato (usted o tú), el largo y los emojis; el hecho y la acción pedida no cambian.',
+                       '<b>Para conversar:</b> pide combinaciones en el chat y muéstralas. Buena pregunta: ¿qué pasa si le mando a la gerenta nueva el WhatsApp «de confianza»? Después pasa a la lámina de micrófono abierto.'))
 
 def conversemos(parte, titulo, q, pistas, nts):
     pis = ''.join(f'<span class="cv-pista anim" style="--d:{k + 3}">{p}</span>' for k, p in enumerate(pistas))
@@ -862,7 +844,7 @@ def mitos_privacidad():
                  '<div class="banda anim" style="--d:6"><span class="ico-b">🛡️</span><p><b>Antes de usarla:</b> apaga el entrenamiento, usa el chat temporal y no des 👍 en conversaciones sensibles.</p></div>\n  ' +
                  fuente('Fuentes: OpenAI (2026), «How your data is used»; Google (2026), «Centro de privacidad de las Apps con Gemini».'),
                  notas('Tres afirmaciones de 15 segundos: «mito» o «realidad» en el chat. Las tres son mito.',
-                       '<b>Para conversar:</b> ¿qué cambiarías hoy en tu configuración? Pide que lo hagan en vivo: en ChatGPT, Controles de datos; en Gemini, Actividad en las Apps de Gemini.'))
+                       '<b>Para conversar:</b> ¿qué cambiarías hoy en tu configuración? Pide que lo hagan en vivo: en ChatGPT, Controles de datos; en Gemini, «Historial de Gemini».'))
 
 
 # ================================================================ HACKS Y ACTIVIDADES
@@ -919,6 +901,56 @@ def actividad(n, mod, tema, nombre, lista):
                        f'Texto completo de «Lo que entregas» del aula: {re.sub(r"<[^>]+>", "", txt)}'))
 
 
+# ---------------------------------------------------------------- misión: las cuatro actividades del módulo, como botones
+# Pedido del 07-12-2026: los anuncios de actividad salen del recorrido de cada tema y pasan a la lámina «Misión» del
+# módulo, como botones que abren qué hacer → qué entregar → dónde se sube (con el enlace a su tarea en Moodle).
+# Tareas «Entrega y revisión docente» del curso 2 (ids leídos en el aula el 04-12-2026).
+TAREAS = {(2, 1): 325, (2, 2): 326, (2, 3): 327, (2, 4): 328, (3, 1): 329, (3, 2): 330, (3, 3): 331, (3, 4): 332}
+MOODLE = 'https://formacion.empoderatech.com/mod/assign/view.php?id='
+
+
+def mision4(mod, lista):
+    from comunes import ENTREGAS, GEMINI
+    from l_salas_cierre import ESENCIAL, ICONOS
+    parte = B['s1'] if mod == 2 else B['s2']
+    tarj, vent = [], []
+    for k, (m, t, tema, practica) in enumerate(e for e in ENTREGAS if e[0] == mod):
+        n = k + 1 + (0 if mod == 2 else 4)
+        a, b = ESENCIAL[(m, t)]
+        txt, crit = _entrega(lista, practica)
+        cr = ''.join(f'<span class="act-cr"><b>{p}</b>{re.sub(r"<[^>]+>", "", c)}</span>' for p, c in crit)
+        tarj.append(f'''<article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:{k + 1}" role="button" tabindex="0" data-popup="act-{m}-{t}" aria-label="Actividad {n}: {practica}. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico">{ico(ICONOS[(m, t)])}</span><p class="mis4-n">Actividad {n}</p><h3>{practica}</h3><ul><li>{a}</li><li>{b}</li></ul><span class="v3-mis-ver">{ico('mouse-pointer-click')}Abrir la actividad</span></article>''')
+        vent.append(f'''<template id="pop-act-{m}-{t}"><div class="pop-ancho pa">
+    <p class="kicker">Actividad {n} de 8 · Módulo {m} · Tema {t} · {tema}</p>
+    <h3>{practica}</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ul><li>{a}</li><li>{b}</li></ul>
+        <a class="btn sec" href="plantillas/entrega-m{m}-{t}.html" target="_blank" rel="noopener">{ico('pen-line')}<span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">{txt}</p><div class="act-crs"><p class="mini-et">Cómo se evalúa</p>{cr}</div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo {m} → Tema {t} → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios».</p>
+        <a class="btn" href="{MOODLE}{TAREAS[(m, t)]}" target="_blank" rel="noopener">{ico('graduation-cap')}<span>Abrir la tarea en Moodle</span></a></li>
+    </ol>
+  </div></template>''')
+    perplexity = '' if mod == 2 else f'<a class="btn sec" href="https://www.perplexity.ai/" target="_blank" rel="noopener">{ico("search")}<span>Abrir Perplexity</span></a>'
+    roles = ('En la sala: una persona facilita, otra comparte su avance y otra revisa con la rúbrica.' if mod == 2
+             else 'Los roles rotan: otras personas facilitan, comparten y revisan.')
+    return f'''<section class="slide v3-mis" data-titulo="Misión: entregas del módulo {mod}" data-parte="{parte}">
+  <header class="cab"><p class="kicker">Salas · Módulo {mod} · Cuatro actividades, una por tema · Clic en cada una</p><h1>Misión: tus cuatro entregas del módulo {mod}</h1></header>
+  <div class="grid-4 crece">
+    {''.join(tarj)}
+  </div>
+  <div class="mis4-pie anim" style="--d:5">
+    <p>{ico('clock')}<span>Una hora: unos 13 minutos por actividad · los últimos 8, revisión cruzada con la rúbrica</span></p>
+    <div class="acciones"><a class="btn" href="{AULA}" target="_blank" rel="noopener">{ico('graduation-cap')}<span>Abrir el aula</span></a><a class="btn sec" href="{GEMINI}" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a>{perplexity}</div>
+  </div>
+  <p class="mis4-roles">{roles}</p>
+  {''.join(vent)}
+  {notas(f'Aquí se explican las cuatro actividades del módulo {mod}, una por tema: clic en cada tarjeta y se abre qué hacer, qué entregar y dónde se sube. Un minuto por actividad.',
+         'En cada ventana: «Abrir la plantilla guiada» muestra el paso 1 con el ejemplo y el prompt listo; «Abrir la tarea en Moodle» lleva a su «Entrega y revisión docente» (pide iniciar sesión en el aula).',
+         'El orden sugerido es el de los temas; si alguien ya tiene avanzada una, que siga con la que le falta. Solo datos de prueba: nada de nombres, RUT ni montos reales.')}
+</section>'''
+
+
 # ================================================================ CIERRE
 def aprendimos():
     A = [('✍️', 'Escribir', 'Siete decisiones antes de escribir.'), ('🎯', 'Pedir', 'Técnicas y restricciones precisas.'),
@@ -955,6 +987,10 @@ def gracias():
 # ================================================================ ARMADO
 def aplicar(lista):
     """lista: las láminas de la versión acotada (con marcadores <!--EXP:…-->). Devuelve la versión 3."""
+    import l_v4
+    for r in l_v4.REFS:
+        if r not in NUEVAS_REFS:
+            NUEVAS_REFS.append(r)
     registrar_refs()
     por = {}
     for s in lista:
@@ -964,12 +1000,12 @@ def aplicar(lista):
     def t(x):
         return por[x]
 
-    def sin_q(s):
-        return s
+    def sin_hacks(s):
+        return s.replace('Después vienen los hacks de este módulo (un minuto cada uno, para usarlos en la sala) y se abren las salas.', 'Después se abren las salas.')
     E = l_hacks  # noqa
 
     salida = [intro(), t('Portada'), equipo(), gancho(), t('¿Dónde estamos?'), ruta(t('La ruta de hoy')),
-              actividad_intro(t('Hoy te llevas ocho entregas')), metodo(), herramientas()]
+              actividad_intro(t('Hoy te llevas ocho entregas')), metodo()]
 
     # Módulo 2
     salida += [portadilla('m2t1', '05', 'Módulo 2 · Tema 1', 'Redacción y comunicación con IA',
@@ -979,40 +1015,36 @@ def aplicar(lista):
                            ['Le pego un correo mío de ejemplo', 'Le digo «de usted»', 'Le pido tres versiones', 'Lo dicto con la voz'],
                            notas('Micrófono abierto, 2 minutos: que dos o tres personas cuenten su técnica. Las pistas son ejemplos para destrabar si nadie parte.',
                                  'Anota en voz alta las técnicas que aparezcan: varias son las del tema 2 (ejemplos, restricciones, plantilla).')),
-               escribir_con_ia(), hack_en_tema(1), actividad(1, 2, 1, 'un texto de tu semana, revisado antes de enviarlo', lista)]
+               escribir_con_ia(), l_hacks4.hack1()]
     salida += [portadilla('m2t2', '06', 'Módulo 2 · Tema 2', 'Prompting (segunda parte)', '', ['gemini', 'chatgpt', 'claude'],
                           'v3-sec-prompt', ARMA_PROMPT, lead='Del prompt básico a instrucciones precisas que se reutilizan'),
-               tecnicas(), restricciones(), que_tecnica(), hack_en_tema(2), actividad(2, 2, 2, 'tu plantilla, versión 1 y versión 2', lista)]
+               tecnicas(), restricciones(), que_tecnica()]
     salida += [portadilla('m2t3', '07', 'Módulo 2 · Tema 3', 'Presentaciones con IA', '¿Qué hace que una presentación te aburra?',
                           ['gemini', 'notebook', 'slides', 'gamma'], 'v3-sec-negra', DECK),
-               crear_presentacion(), benchmark(), automatizar(), hack_en_tema(3),
-               actividad(3, 2, 3, 'depura una presentación de tu trabajo', lista)]
+               l_v4.crear_presentacion(), benchmark()]
     salida += [portadilla('m2t4', '08', 'Módulo 2 · Tema 4', 'Planillas de cálculo con IA', '', ['sheets', 'gemini', 'chatgpt', 'claude'],
                           'v3-sec-celdas', CELDAS, lead='Que la IA lea, cree y explique tu planilla; tú compruebas'),
-               ias_planilla(), formas_archivo(), hack_en_tema(4), actividad(4, 2, 4, 'una fórmula para tu planilla, comprobada', lista)]
+               ias_planilla(), formas_archivo(), l_hacks4.hack2(logos)]
     # Salas 1
     demo = [s for s in lista if 'data-titulo="Demostración en vivo' in s]
     plen = [s for s in lista if 'data-titulo="Plenaria: módulo' in s]
-    salida += [t('Misión: entregas del módulo 2'), demo[0], t('Abre tus plantillas: módulo 2'),
+    salida += [mision4(2, lista), sin_hacks(demo[0]), t('Abre tus plantillas: módulo 2'),
                sala(t('A trabajar: módulo 2')), plen[0], receso(t('Receso'))]
     # Módulo 3
     salida += [portadilla('m3t1', '09', 'Módulo 3 · Tema 1', 'Herramientas de IA para investigar',
                           '¿Dónde buscas primero cuando necesitas averiguar algo?', ['gemini', 'notebook', 'perplexity', 'google'], 'v3-sec-radar', RADAR),
-               no_es_buscador(), deep_research(), tipos_fuentes(), que_haces(), hack_en_tema(5),
-               actividad(5, 3, 1, 'una pregunta real de tu cargo', lista)]
+               no_es_buscador(), l_v4.deep_research(), l_hacks4.hack3(), tipos_fuentes(), que_haces()]
     salida += [portadilla('m3t2', '10', 'Módulo 3 · Tema 2', 'Recopilar, validar y sintetizar',
                           'Si tres páginas dicen lo mismo, ¿ya está comprobado?', ['notebook', 'gemini', 'google']),
-               valida(), cuanto_se_equivoca(), hack_en_tema(6), actividad(6, 3, 2, 'contrasta lo que levantaste en tu trabajo', lista)]
+               valida(), cuanto_se_equivoca()]
     salida += [portadilla('m3t3', '11', 'Módulo 3 · Tema 3', 'Organizar y presentar información',
                           'Tu jefatura tiene dos minutos: ¿qué debería leer primero?', ['docs', 'gemini', 'napkin', 'claude']),
-               formatos(), herramienta_formato(), flujo_investigar(), tablero(), hack_en_tema(7),
-               actividad(7, 3, 3, 'un informe breve para tu jefatura', lista)]
+               formatos(), herramienta_formato(), flujo_investigar(), tablero()]
     salida += [portadilla('m3t4', '12', 'Módulo 3 · Tema 4', 'Análisis crítico y privacidad', '¿Qué nunca pegarías en un chat de IA?',
                           ['chatgpt', 'gemini', 'claude', 'copilot']),
-               politicas(), mitos_privacidad(), '<!--EXP:privacidad-->', t('Las reglas en Chile, hoy'), hack_en_tema(8),
-               actividad(8, 3, 4, 'el mapa de la información de tu cargo', lista)]
+               mitos_privacidad(), l_v4.politicas_caso(), '<!--EXP:privacidad-->', t('Las reglas en Chile, hoy'), l_hacks4.hack4()]
     # Salas 2 y cierre
-    salida += [t('Misión: entregas del módulo 3'), demo[-1],
+    salida += [mision4(3, lista), sin_hacks(demo[-1]),
                t('Abre tus plantillas: módulo 3'), sala(t('A trabajar: módulo 3')), plen[-1],
                aprendimos(), t('Lo que nos llevamos'), gracias()]
     return [x for x in salida if x]
@@ -1023,7 +1055,7 @@ def ruta(s):
                notas('Recorre la ruta: 11 minutos de apertura; una primera parte con los cuatro temas del módulo 2 (35 minutos), una hora de sala para sus cuatro actividades y una plenaria corta; receso de 20 minutos; una segunda parte igual con el módulo 3, y 5 minutos de cierre. Terminamos a las 22:00.',
                      'En cada tema hay preguntas al chat, votaciones y un momento para conversar: ¡ten el chat y el micrófono a mano!'),
                s, count=1, flags=re.S)
-    return s.replace('El encargo y las reglas', 'Equipo, método y herramientas')
+    return s.replace('El encargo y las reglas', 'Equipo y método')
 
 
 def sala(s):

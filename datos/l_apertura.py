@@ -77,7 +77,7 @@ def donde():
       </article>'''
     s = s[:i] + tarjeta + s[j:]
     nueva = notas(
-        '<b>El curso en un vistazo:</b> haz clic en un módulo (o presiona 1 a 6; Enter pasa al siguiente) y aparecen sus aprendizajes esperados, cada uno unido a su entrega en el aula. Un clic en un aprendizaje esperado muestra su enunciado completo.',
+        '<b>El curso en un vistazo:</b> haz clic en un módulo (o presiona 1 a 6; Enter pasa al siguiente) y aparecen sus aprendizajes esperados, cada uno unido a su entrega en el aula. En los módulos 2 y 3 (hoy), cada tema trae su imagen, qué se hace en él, sus herramientas y su entrega: un clic en la imagen o en el título lleva a la portadilla del tema en esta presentación, y cada logo abre su herramienta en otra pestaña. En los demás módulos, un clic en un aprendizaje esperado muestra su enunciado completo.',
         'Dilo en simple: seis módulos y 22 aprendizajes esperados; por cada uno hay una entrega en el aula, en su tema («Entrega y revisión docente»). El taller 1 vio el módulo 1; hoy vemos los módulos 2 y 3: ocho temas y ocho entregas.',
         'Las preguntas de los módulos 2 y 3 son las de sus retos en el aula (Andrés y Rosa), y las fotos son sus banners.',
         'Competencias: el módulo 2 apunta a comunicar por escrito y en presentaciones con apoyo de IA, cuidando la audiencia y la exactitud; el módulo 3, a investigar y analizar información con IA, validando fuentes y cuidando la privacidad.')

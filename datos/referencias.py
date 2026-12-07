@@ -71,7 +71,7 @@ def _usadas_en(html):
     for k, (cita, corto, _) in enumerate(REFS):
         autor, anio = re.match(r'(.*) \((.*)\)$', cita).groups()
         if corto:
-            patron = re.escape(f'{autor} (') + re.escape(anio) + r'(?:-?[a-j])?\), «' + re.escape(corto)
+            patron = re.escape(f'{autor} (') + re.escape(anio) + r'(?:-?[a-t])?\), «' + re.escape(corto)
             if re.search(patron, fuentes):
                 usadas.add(k)
         elif cita in fuentes or (autor == 'Kranzberg' and 'Kranzberg' in html):
@@ -90,7 +90,7 @@ def _letras():
     for cita, ks in grupos.items():
         if len(ks) > 1:
             for n, k in enumerate(sorted(ks, key=lambda i: REFS[i][1].lower())):
-                letra[k] = '-' + 'abcdefghij'[n] if '(s. f.)' in cita else 'abcdefghij'[n]
+                letra[k] = '-' + 'abcdefghijklmnopqrst'[n] if '(s. f.)' in cita else 'abcdefghijklmnopqrst'[n]
     return letra
 
 
@@ -103,7 +103,7 @@ def normalizar_citas(html):
         autor, anio = re.match(r'(.*) \((.*)\)$', cita).groups()
         nueva = f'{autor} ({anio}{letra.get(k, "")})'
         # sin letra o con una letra cualquiera, seguida del título entre comillas
-        patron = re.escape(f'{autor} (') + re.escape(anio) + r'(?:-?[a-j])?\), «' + re.escape(corto)
+        patron = re.escape(f'{autor} (') + re.escape(anio) + r'(?:-?[a-t])?\), «' + re.escape(corto)
         html = re.sub(patron, lambda m: f'{nueva}, «{corto}', html)
     return html
 
