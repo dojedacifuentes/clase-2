@@ -5,7 +5,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 C1 = (RAIZ.parent / 'clase-1' / 'index.html').read_text(encoding='utf-8')
-C1S = re.findall(r'(<section[^>]*>.*?</section>)', C1, flags=re.S)
+# Sin la lámina de espera de EMPO (21-12), para que los números de c1() sigan siendo los del taller 1.
+C1S = [s for s in re.findall(r'(<section[^>]*>.*?</section>)', C1, flags=re.S) if 'class="slide espera"' not in s]
 
 
 def c1(n):

@@ -159,6 +159,8 @@ def main():
 
 {cola.replace('<svg width="0"', comentario + '<svg width="0"', 1)}'''
     html = cabecera() + '\n' + body
+    import relator  # lámina de espera con EMPO, datos del relator en la portada y su ficha en el equipo (21-12)
+    html = relator.aplicar(html)
     (RAIZ / 'index.html').write_text(html, encoding='utf-8')
     n = len(re.findall(r'<section class="slide', html))
     print(f'index.html armado: {n} láminas')
